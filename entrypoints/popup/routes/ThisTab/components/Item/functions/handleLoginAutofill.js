@@ -6,9 +6,10 @@
 
 import { sendMessageToAllFrames, popupIsInSeparateWindow, closeWindowIfNotInSeparateWindow, encryptValueForTransmission, resolveCrossDomainPermissions, aggregateLoginAutofillResponses } from '@/partials/functions';
 import injectCSIfNotAlready from '@/partials/contentScript/injectCSIfNotAlready';
+import applyMaskedPasswordToAutofill from '@/partials/functions/applyMaskedPasswordToAutofill';
 import protectActionDataPassword from '@/entrypoints/background/utils/protectActionDataPassword';
 import { acquireAutofillTab, showT2Toast, showGenericToast } from './autofillPopupShared';
-import { PULL_REQUEST_TYPES } from '@/constants';
+import { AUTOFILL_RESULT_CODES, PULL_REQUEST_TYPES } from '@/constants';
 import Login from '@/models/itemModels/Login';
 
 /**
@@ -41,6 +42,7 @@ const handleLoginAutofill = async (item, navigate) => {
   let passwordDecrypt = true;
   let pageHasPasswordInputs = false;
   let hasPasswordInAnyFrame = false;
+  let inputCheckResults = null;
 
   if (isHighlySecret) {
     let canAutofill = false;
@@ -52,6 +54,7 @@ const handleLoginAutofill = async (item, navigate) => {
         target: REQUEST_TARGETS.CONTENT
       });
 
+      inputCheckResults = inputTests;
       canAutofillPassword = inputTests.some(input => input.canAutofillPassword);
       const canAutofillUsername = inputTests.some(input => input.canAutofillUsername);
       canAutofill = canAutofillPassword || canAutofillUsername;
@@ -103,12 +106,12 @@ const handleLoginAutofill = async (item, navigate) => {
   // Highly Secret already probed every frame above; only the other tiers need the extra scan.
   if (!isHighlySecret) {
     try {
-      const inputCheckResults = await sendMessageToAllFrames(tab.id, {
+      inputCheckResults = await sendMessageToAllFrames(tab.id, {
         action: REQUEST_ACTIONS.CHECK_AUTOFILL_INPUTS,
         target: REQUEST_TARGETS.CONTENT
       });
 
-      hasPasswordInAnyFrame = inputCheckResults?.some(r => r.canAutofillPassword) || false;
+      hasPasswordInAnyFrame = inputCheckResults?.some(r => r?.canAutofillPassword) || false;
     } catch (e) {
       await CatchError(e);
     }
@@ -149,7 +152,7 @@ const handleLoginAutofill = async (item, navigate) => {
     decryptedPassword = '';
   }
 
-  const actionData = {
+  const builtActionData = {
     action: REQUEST_ACTIONS.AUTOFILL,
     username: item.content.username,
     target: REQUEST_TARGETS.CONTENT,
@@ -160,10 +163,20 @@ const handleLoginAutofill = async (item, navigate) => {
   };
 
   if (passwordDecrypt) {
-    actionData.password = encryptedValueB64;
+    builtActionData.password = encryptedValueB64;
   }
 
   encryptedValueB64 = null;
+
+  // Masked password fields get only the characters they ask for; the whole password stays in the popup.
+  const maskedResult = await applyMaskedPasswordToAutofill(builtActionData, inputCheckResults);
+
+  if (maskedResult.status !== 'ok') {
+    showToast(getMessage('error_autofill_failed'), 'error');
+    return;
+  }
+
+  const actionData = maskedResult.actionData;
 
   try {
     const resolution = await resolveCrossDomainPermissions(tab.id, 'login', {
@@ -266,6 +279,12 @@ const handleLoginAutofill = async (item, navigate) => {
   } else {
     if (isHighlySecret && !hasPassword) {
       showToast(getMessage('this_tab_can_t_autofill_t2_failed'), 'info');
+
+      return;
+    }
+
+    if (res.some(frameResponse => frameResponse?.code === AUTOFILL_RESULT_CODES.PASSWORD_NOT_FILLED)) {
+      showToast(getMessage('this_tab_autofill_password_not_filled'), 'info');
 
       return;
     }

@@ -78,5 +78,9 @@
   "notification_autofill_failed_open_popup": {
     "message": "Öffne das Pop-up, um unausgefüllte Details manuell einzugeben.",
     "description": "Message for the notification when autofill failed, suggesting to open popup for manual copy"
+  },
+  "notification_send_autofill_to_tab_password_not_filled_message": {
+    "message": "Das gespeicherte Passwort passt nicht in die Passwortfelder dieser Seite. Gib es manuell ein.",
+    "description": "Message for the notification when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   }
 }

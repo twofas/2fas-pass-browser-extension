@@ -23,6 +23,7 @@ import checkInitialInputsValues from './prompt/checkInitialInputsValues';
 import flushPendingInputs, { BEACON_URL } from './prompt/flushPendingInputs';
 import sendPromptInputs from './prompt/sendPromptInputs';
 import createLocalKeyFreshnessCheck from './prompt/createLocalKeyFreshnessCheck';
+import withoutMaskedPasswordBoxes from './prompt/withoutMaskedPasswordBoxes';
 
 /**
 * Idle time after which the first interaction fetches the local key again (the key rotates on every lock).
@@ -94,7 +95,7 @@ export default defineContentScript({
     const checkLocalKey = createLocalKeyFreshnessCheck(localKey, LOCAL_KEY_IDLE_CHECK);
 
     const documentShadowRoots = getShadowRoots();
-    const passwordInputs = getPasswordInputs(documentShadowRoots, { includeRevealed: true });
+    const passwordInputs = withoutMaskedPasswordBoxes(getPasswordInputs(documentShadowRoots, { includeRevealed: true }), documentShadowRoots);
     const passwordForms = passwordInputs
       .map(input => input.closest('form'))
       .filter(Boolean);
@@ -120,7 +121,7 @@ export default defineContentScript({
     const trackNewInputs = () => {
       try {
         const shadowRoots = getShadowRoots();
-        const newPasswordInputs = getPasswordInputs(shadowRoots, { includeRevealed: true });
+        const newPasswordInputs = withoutMaskedPasswordBoxes(getPasswordInputs(shadowRoots, { includeRevealed: true }), shadowRoots);
         const newPasswordForms = newPasswordInputs
           .map(input => input.closest('form'))
           .filter(Boolean);

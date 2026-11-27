@@ -6,6 +6,7 @@
 
 import getPasswordInputs from '@/partials/inputFunctions/getPasswordInputs';
 import getUsernameInputs from '@/partials/inputFunctions/getUsernameInputs';
+import getMaskedPasswordGroups from '@/partials/inputFunctions/getMaskedPasswordGroups';
 import getShadowRoots from './getShadowRoots';
 
 /**
@@ -16,7 +17,8 @@ import getShadowRoots from './getShadowRoots';
 * fields" — they all run this same code. The shadow DOM is scanned once and the result
 * is shared with both getters, instead of each getter re-traversing the whole tree.
 * Password fields revealed by a "show password" toggle (type="text") count as password inputs.
-* @return {{passwordInputs: HTMLInputElement[], passwordForms: HTMLFormElement[], usernameInputs: HTMLInputElement[]}} The resolved login inputs.
+* The boxes of a masked password (partial password) are password inputs too, and are also returned as groups.
+* @return {{passwordInputs: HTMLInputElement[], passwordForms: HTMLFormElement[], usernameInputs: HTMLInputElement[], maskedPasswordGroups: Object[]}} The resolved login inputs.
 */
 const getLoginInputs = () => {
   const shadowRoots = getShadowRoots();
@@ -25,8 +27,9 @@ const getLoginInputs = () => {
     .map(input => input.closest('form'))
     .filter(Boolean);
   const usernameInputs = getUsernameInputs(passwordForms, shadowRoots);
+  const maskedPasswordGroups = getMaskedPasswordGroups(shadowRoots);
 
-  return { passwordInputs, passwordForms, usernameInputs };
+  return { passwordInputs, passwordForms, usernameInputs, maskedPasswordGroups };
 };
 
 export default getLoginInputs;

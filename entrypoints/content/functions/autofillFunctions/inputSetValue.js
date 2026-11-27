@@ -13,12 +13,13 @@ import animateAutofilledInput from './animateAutofilledInput';
 * @param {string} value - The value to set for the input element.
 * @param {Object} options - Optional configuration object.
 * @param {boolean} options.respectSkipAttribute - Whether to respect the twofas-pass-skip attribute (default: true).
+* @param {boolean} options.checkVisibility - Whether to skip an input isVisible rejects (default: true); off only for callers that checked the input themselves.
 * @return {void}
 */
 const inputSetValue = (el, value, options = {}) => {
-  const { respectSkipAttribute = true } = options;
+  const { respectSkipAttribute = true, checkVisibility = true } = options;
 
-  if (!isVisible(el)) {
+  if (checkVisibility && !isVisible(el)) {
     return;
   }
 

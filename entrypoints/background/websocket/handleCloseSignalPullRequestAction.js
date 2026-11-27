@@ -13,6 +13,7 @@ import focusTabForDialog from '@/partials/functions/focusTabForDialog';
 import injectCSIfNotAlready from '@/partials/contentScript/injectCSIfNotAlready';
 import wsNotify from './wsNotify.js';
 import protectActionDataPassword from '../utils/protectActionDataPassword';
+import applyMaskedPasswordToAutofill from '@/partials/functions/applyMaskedPasswordToAutofill';
 import protectCardActionData from '../utils/protectCardActionData';
 import handleAutofillWithPermission from '../utils/handleAutofillWithPermission';
 import handleAutofillCardWithPermission from '../utils/handleAutofillCardWithPermission';
@@ -42,7 +43,6 @@ const handleCloseSignalPullRequestAction = async (newSessionId, identifiers, clo
 
   if (closeData?.action === 'autofill') {
     const tabId = state.data.tabId;
-    const actionData = closeData.actionData;
 
     try {
       await injectCSIfNotAlready(tabId, REQUEST_TARGETS.CONTENT);
@@ -51,17 +51,33 @@ const handleCloseSignalPullRequestAction = async (newSessionId, identifiers, clo
     }
 
     let hasPasswordInAnyFrame = false;
+    let inputCheckResults = null;
 
     try {
-      const inputCheckResults = await sendMessageToAllFrames(tabId, {
+      inputCheckResults = await sendMessageToAllFrames(tabId, {
         action: REQUEST_ACTIONS.CHECK_AUTOFILL_INPUTS,
         target: REQUEST_TARGETS.CONTENT
       });
 
-      hasPasswordInAnyFrame = inputCheckResults?.some(r => r.canAutofillPassword) || false;
+      hasPasswordInAnyFrame = inputCheckResults?.some(r => r?.canAutofillPassword) || false;
     } catch (e) {
       await CatchError(e);
     }
+
+    // Masked password fields get only the characters they ask for; the fetched password stays in the background.
+    const maskedResult = await applyMaskedPasswordToAutofill(closeData.actionData, inputCheckResults);
+
+    if (maskedResult.status !== 'ok') {
+      wsNotify('toast', { message: getMessage('this_tab_can_t_autofill_t2_failed'), type: 'info' });
+
+      if (closeData.windowClose) {
+        await closePopupWindow();
+      }
+
+      return true;
+    }
+
+    const actionData = maskedResult.actionData;
 
     actionData.hasPasswordInAnyFrame = hasPasswordInAnyFrame;
 

@@ -7,5 +7,6 @@
 export const AUTOFILL_RESULT_CODES = /* @__PURE__ */ Object.freeze({
   NO_INPUT_FIELDS: 'noInputFields', // content → background/popup: frame has no fillable inputs for the request
   NO_CREDENTIALS: 'noCredentials', // content → background: request carried neither username nor password
-  CROSS_DOMAIN_DENIED: 'crossDomainDenied' // content → background/popup: cross-domain iframe autofill not permitted
+  CROSS_DOMAIN_DENIED: 'crossDomainDenied', // content → background/popup: cross-domain iframe autofill not permitted
+  PASSWORD_NOT_FILLED: 'passwordNotFilled' // content → background/popup: password fields found, but the password does not fit them (maxlength, masked password positions)
 });

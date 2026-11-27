@@ -363,6 +363,10 @@
     "message": "Open popup to copy unfilled details manually",
     "description": "Message for the notification when autofill failed, suggesting to open popup for manual copy"
   },
+  "notification_send_autofill_to_tab_password_not_filled_message": {
+    "message": "The saved password does not fit the password fields on this page. Enter it manually.",
+    "description": "Message for the notification when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
+  },
   "placeholder_name": {
     "message": "Type your Item name",
     "description": "Placeholder text for the name input field"
@@ -2746,6 +2750,10 @@
   "this_tab_copy_disabled_no_uri": {
     "message": "No URL stored in this Item",
     "description": "Tooltip on disabled copy button when the item has no URL"
+  },
+  "this_tab_autofill_password_not_filled": {
+    "message": "The saved password does not fit the password fields on this page. Enter it manually.",
+    "description": "Message shown when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   },
   "all_items_list_no_search_results": {
     "message": "No search results. Please try again.",

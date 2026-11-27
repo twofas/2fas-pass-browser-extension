@@ -194,5 +194,9 @@
   "this_tab_copy_disabled_no_uri": {
     "message": "In diesem Element ist keine URL gespeichert",
     "description": "Tooltip on disabled copy button when the item has no URL"
+  },
+  "this_tab_autofill_password_not_filled": {
+    "message": "Das gespeicherte Passwort passt nicht in die Passwortfelder dieser Seite. Gib es manuell ein.",
+    "description": "Message shown when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   }
 }
