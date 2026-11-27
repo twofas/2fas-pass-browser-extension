@@ -8,3 +8,4 @@ export { default as onTabActivated } from './onTabActivated';
 export { default as onTabCreated } from './onTabCreated';
 export { default as onTabRemoved } from './onTabRemoved';
 export { default as onTabUpdated } from './onTabUpdated';
+export { default as onFrameNavigationCompleted } from './onFrameNavigationCompleted';

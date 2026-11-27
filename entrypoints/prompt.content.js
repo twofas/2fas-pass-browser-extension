@@ -149,7 +149,8 @@ export default defineContentScript({
     /**
     * Tells the background that the user submitted a login form, so the request sent right after it counts as a login
     * even when the page transforms the password before sending it. Sent before the page's own handlers run; call it
-    * after flushAndSendPending, which tracks the inputs added since the last scan.
+    * after flushAndSendPending, which tracks the inputs added since the last scan. The submit time lets the background
+    * tell a request sent from the submit from one the page sent while the user was still typing.
     * @param {Element} target - The submit control, field or form.
     * @return {void}
     */
@@ -160,7 +161,8 @@ export default defineContentScript({
 
       browser.runtime.sendMessage({
         action: REQUEST_ACTIONS.PROMPT_SUBMIT_INTENT,
-        target: REQUEST_TARGETS.BACKGROUND_PROMPT
+        target: REQUEST_TARGETS.BACKGROUND_PROMPT,
+        submittedAt: Date.now()
       }).catch(() => {});
     };
 

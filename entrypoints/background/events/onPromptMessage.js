@@ -99,7 +99,8 @@ const onPromptMessage = (request, sender, sendResponse, tabsInputData) => {
           return true;
         }
 
-        // The origin and the time come from the browser, never from the page.
+        // The origin and the time come from the browser, never from the page. The reported submittedAt can only narrow
+        // the match (recordSubmitIntent ignores a value outside the background's own window).
         const tabId = sender.tab.id;
         const time = Date.now();
         let origin = null;
@@ -115,7 +116,7 @@ const onPromptMessage = (request, sender, sendResponse, tabsInputData) => {
               return;
             }
 
-            recordSubmitIntent(tabId, origin, time);
+            recordSubmitIntent(tabId, origin, time, request?.submittedAt);
             sendResponse({ status: 'ok' });
           })
           .catch(e => { sendResponse({ status: 'error', message: e.message }); });

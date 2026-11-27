@@ -34,6 +34,34 @@ describe('submitIntents', () => {
     expect(hasRecentSubmitIntent(1, ORIGIN, T - 2000)).toBe(false);
   });
 
+  // reddit.com checks the typed login (check_is_oidc_required) while the user types the password. That request carries
+  // the login and succeeds; when the user pressed Enter less than a second later, it was taken for the login request
+  // and a save prompt appeared although the real login request was rejected.
+  it('does not count a request that started before the submit event the content script reported', () => {
+    recordSubmitIntent(1, ORIGIN, T + 230, T + 200);
+
+    expect(hasRecentSubmitIntent(1, ORIGIN, T)).toBe(false);
+    expect(hasRecentSubmitIntent(1, ORIGIN, T + 120)).toBe(true);
+    expect(hasRecentSubmitIntent(1, ORIGIN, T + 210)).toBe(true);
+  });
+
+  it('ignores a reported event time that is later than the background received the submit or far before it', () => {
+    recordSubmitIntent(1, ORIGIN, T + 500, T + 900);
+    expect(hasRecentSubmitIntent(1, ORIGIN, T)).toBe(true);
+
+    recordSubmitIntent(1, ORIGIN, T + 500, T - 60_000);
+    expect(hasRecentSubmitIntent(1, ORIGIN, T)).toBe(true);
+
+    recordSubmitIntent(1, ORIGIN, T + 500, 'soon');
+    expect(hasRecentSubmitIntent(1, ORIGIN, T)).toBe(true);
+  });
+
+  it('never widens the window with a reported event time', () => {
+    recordSubmitIntent(1, ORIGIN, T + 5000, T + 4990);
+
+    expect(hasRecentSubmitIntent(1, ORIGIN, T)).toBe(false);
+  });
+
   it('does not count a submit of another tab or another origin', () => {
     recordSubmitIntent(1, ORIGIN, T);
 

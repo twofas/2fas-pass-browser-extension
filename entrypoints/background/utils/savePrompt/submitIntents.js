@@ -18,7 +18,14 @@ export const SUBMIT_INTENT_WINDOW_MS = 3000;
 const SUBMIT_INTENT_LATE_MS = 1000;
 
 /**
-* The last login form submit of each tab ({ origin, time }), kept in memory only.
+* How long before the submit event a request may start and still come from that submit: a page handler running before
+* the content script's capture listener (window capture phase) starts the request a moment earlier.
+* @type {number}
+*/
+const SUBMIT_EVENT_TOLERANCE_MS = 100;
+
+/**
+* The last login form submit of each tab ({ origin, time, eventTime }), kept in memory only.
 * @type {Map<number, Object>}
 */
 const submitIntents = new Map();
@@ -28,14 +35,19 @@ const submitIntents = new Map();
 * @param {number} tabId - The ID of the tab.
 * @param {string} origin - The origin of the frame with the form.
 * @param {number} [time=Date.now()] - The time the submit was reported, in milliseconds.
+* @param {number} [eventTime] - The time of the submit event as the content script saw it, in milliseconds. It can only
+* narrow the match (a request started before the submit does not come from it), so a value outside the time the
+* report needed to arrive is ignored.
 * @return {void}
 */
-export const recordSubmitIntent = (tabId, origin, time = Date.now()) => {
+export const recordSubmitIntent = (tabId, origin, time = Date.now(), eventTime) => {
   if (!tabId || !origin) {
     return;
   }
 
-  submitIntents.set(tabId, { origin, time });
+  const validEventTime = Number.isFinite(eventTime) && eventTime <= time && eventTime >= time - SUBMIT_INTENT_WINDOW_MS;
+
+  submitIntents.set(tabId, { origin, time, eventTime: validEventTime ? eventTime : null });
 };
 
 /**
@@ -56,7 +68,17 @@ export const hasRecentSubmitIntent = (tabId, origin, requestTime) => {
     return false;
   }
 
-  return intent.time >= requestTime - SUBMIT_INTENT_WINDOW_MS && intent.time <= requestTime + SUBMIT_INTENT_LATE_MS;
+  if (intent.time < requestTime - SUBMIT_INTENT_WINDOW_MS || intent.time > requestTime + SUBMIT_INTENT_LATE_MS) {
+    return false;
+  }
+
+  // The late margin is there for a request sent from the submit itself, not for one the page sent while the user was
+  // still typing (reddit.com checks the login that way).
+  if (intent.eventTime !== null && requestTime < intent.eventTime - SUBMIT_EVENT_TOLERANCE_MS) {
+    return false;
+  }
+
+  return true;
 };
 
 /**
