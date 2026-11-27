@@ -531,7 +531,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.8.14;
+				MARKETING_VERSION = 1.8.15;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -568,7 +568,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.8.14;
+				MARKETING_VERSION = 1.8.15;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -608,7 +608,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.8.14;
+				MARKETING_VERSION = 1.8.15;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -651,7 +651,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.8.14;
+				MARKETING_VERSION = 1.8.15;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
