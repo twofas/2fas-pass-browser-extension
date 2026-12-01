@@ -242,7 +242,8 @@ const startConnectPush = async deviceId => {
     }
 
     cancelCurrentAction();
-    const toastMessage = await networkTest('error_general');
+    const isSocketError = e?.code === TwoFasError.internalErrors.websocketError.code;
+    const toastMessage = await networkTest(isSocketError ? 'error_server_connection' : 'error_general');
     await CatchError(e);
     return { status: 'error', message: getMessage(toastMessage) };
   }

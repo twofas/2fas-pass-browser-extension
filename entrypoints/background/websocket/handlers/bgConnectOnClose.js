@@ -75,7 +75,7 @@ const bgConnectOnClose = async (event, data) => {
         break;
       }
 
-      const toastMessage = await networkTest('error_general');
+      const toastMessage = await networkTest(event.code === 1006 ? 'error_server_connection' : 'error_general');
 
       if (data?.path === SOCKET_PATHS.CONNECT.QR) {
         wsState.socketError = true;

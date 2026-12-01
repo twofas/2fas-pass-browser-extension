@@ -12,7 +12,7 @@
 const networkTest = async defaultErrorMessage => {
   let toastMessage = defaultErrorMessage;
 
-  if (navigator?.onLine && navigator?.onLine === false) {
+  if (navigator?.onLine === false) {
     toastMessage = 'error_no_network_connection';
   } else {
     let apiTest;

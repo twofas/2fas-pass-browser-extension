@@ -71,6 +71,10 @@
     "message": "Błąd połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.",
     "description": "Error message displayed when a connection error occurs"
   },
+  "error_server_connection": {
+    "message": "Nie można połączyć z serwerem 2FAS. Sprawdź połączenie.",
+    "description": "Error message displayed when the extension cannot open a connection to the 2FAS server"
+  },
   "error_error_message_copy_failed": {
     "message": "Nie udało się skopiować treści błędu do schowka.",
     "description": "Error message displayed when copying the error message to the clipboard fails"

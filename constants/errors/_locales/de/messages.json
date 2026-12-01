@@ -71,6 +71,10 @@
     "message": "Verbindungsfehler. Bitte überprüfe deine Internetverbindung und versuche es erneut.",
     "description": "Error message displayed when a connection error occurs"
   },
+  "error_server_connection": {
+    "message": "Keine Verbindung zum 2FAS-Server. Überprüfe deine Verbindung.",
+    "description": "Error message displayed when the extension cannot open a connection to the 2FAS server"
+  },
   "error_error_message_copy_failed": {
     "message": "Fehler beim Kopieren der Fehlermeldung in die Zwischenablage.",
     "description": "Error message displayed when copying the error message to the clipboard fails"
