@@ -19,6 +19,7 @@ import isExpirationDateInvalid from '@/entrypoints/popup/components/PaymentCardE
 import isSecurityCodeInvalid from '@/entrypoints/popup/components/PaymentCardSecurityCodeInput/validateSecurityCode';
 import isSecurityCodeTooLong from '@/entrypoints/popup/components/PaymentCardSecurityCodeInput/isSecurityCodeTooLong';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong } from '@/partials/functions/itemTextLength';
 
 const Name = lazy(() => import('@/entrypoints/popup/routes/Details/components/Name'));
 const CardHolder = lazy(() => import('@/entrypoints/popup/routes/Details/components/CardHolder'));
@@ -57,13 +58,13 @@ function PaymentCardDetailsView(props) {
     if (data.nameEditable) {
       if (!values?.content?.name?.trim()) {
         errors.name = getMessage('details_name_required');
-      } else if (values.content.name.trim().length > 255) {
+      } else if (isItemTextTooLong(values.content.name)) {
         errors.name = getMessage('details_name_max_length');
       }
     }
 
     if (data.cardHolderEditable) {
-      if (values?.content?.cardHolder && values.content.cardHolder.trim().length > 255) {
+      if (isItemTextTooLong(values?.content?.cardHolder)) {
         errors.cardHolder = getMessage('details_cardholder_max_length');
       }
     }

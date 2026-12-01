@@ -15,6 +15,7 @@ import updateItem from '../functions/updateItem';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong, limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 function WifiSsid (props) {
   const { getMessage } = useI18n();
@@ -28,12 +29,12 @@ function WifiSsid (props) {
   const isSsidInvalid = useMemo(() => {
     const ssid = data?.item?.content?.ssid;
 
-    if (!ssid || ssid.length === 0) {
+    if (!data?.ssidEditable || !ssid || ssid.length === 0) {
       return false;
     }
 
-    return ssid.length > 255;
-  }, [data?.item?.content?.ssid]);
+    return isItemTextTooLong(ssid);
+  }, [data?.ssidEditable, data?.item?.content?.ssid]);
 
   const handleCopySsid = useCallback(async ssid => {
     if (!ssid || ssid.length === 0) {
@@ -112,6 +113,7 @@ function WifiSsid (props) {
               ref={inputRef}
               className={isSsidInvalid ? pI.inputTextError : ''}
               onChange={e => {
+                limitInputCharacters(e.target);
                 input.onChange(e);
                 handleSsidChange(e);
               }}

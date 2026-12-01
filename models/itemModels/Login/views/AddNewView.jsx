@@ -27,6 +27,7 @@ import { PULL_REQUEST_TYPES, REQUEST_STRING_ACTIONS } from '@/constants';
 import { getLoginStringField, getLoginPasswordField } from '@/entrypoints/popup/routes/AddNew/functions/loginFormValues';
 import Login from '@/models/itemModels/Login';
 import { useI18n } from '@/partials/context/I18nContext';
+import { limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 const additionalVariants = {
   hidden: { maxHeight: '0px' },
@@ -392,6 +393,7 @@ function LoginAddNewView() {
                       disabled={data?.onMobile ? 'disabled' : ''}
                       placeholder={getMessage('placeholder_username')}
                       onChange={e => {
+                        limitInputCharacters(e.target);
                         input.onChange(e);
                         setData('username', e.target.value);
                       }}

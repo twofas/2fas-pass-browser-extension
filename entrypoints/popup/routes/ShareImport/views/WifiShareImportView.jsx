@@ -16,6 +16,7 @@ import Wifi from '@/models/itemModels/Wifi';
 import { PULL_REQUEST_TYPES } from '@/constants';
 import AdvancedSelect from '@/partials/components/AdvancedSelect';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong, limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 const DEFAULT_SECURITY_TYPE = 'wpa2';
 
@@ -46,11 +47,11 @@ function WifiShareImportView () {
 
     if (!values?.name?.trim()) {
       errors.name = getMessage('add_new_validate_wifi_name_required');
-    } else if (values.name.trim().length > 255) {
+    } else if (isItemTextTooLong(values.name)) {
       errors.name = getMessage('add_new_validate_wifi_name_length');
     }
 
-    if (values?.ssid && values.ssid.trim().length > 255) {
+    if (isItemTextTooLong(values?.ssid)) {
       errors.ssid = getMessage('add_new_validate_wifi_ssid_length');
     }
 
@@ -128,6 +129,7 @@ function WifiShareImportView () {
                   autoComplete='off'
                   autoCapitalize='off'
                   onChange={e => {
+                    limitInputCharacters(e.target);
                     input.onChange(e);
                     setData('name', e.target.value);
                   }}
@@ -154,6 +156,7 @@ function WifiShareImportView () {
                   autoComplete='off'
                   autoCapitalize='off'
                   onChange={e => {
+                    limitInputCharacters(e.target);
                     input.onChange(e);
                     setData('ssid', e.target.value);
                   }}

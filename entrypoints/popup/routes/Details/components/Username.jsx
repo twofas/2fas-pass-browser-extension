@@ -16,6 +16,7 @@ import updateItem from '../functions/updateItem';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong, limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 const usernameMobileVariants = {
   hidden: { maxHeight: '0px' },
@@ -39,12 +40,12 @@ function Username (props) {
   const isUsernameInvalid = useMemo(() => {
     const username = data?.item?.content?.username;
 
-    if (!username || username.length === 0) {
+    if (!data?.usernameEditable || data?.usernameMobile || !username || username.length === 0) {
       return false;
     }
 
-    return username.length > 255;
-  }, [data?.item?.content?.username]);
+    return isItemTextTooLong(username);
+  }, [data?.usernameEditable, data?.usernameMobile, data?.item?.content?.username]);
 
   const handleCopyUsername = useCallback(async username => {
     if (!username || username.length === 0) {
@@ -135,6 +136,7 @@ function Username (props) {
               ref={inputRef}
               className={isUsernameInvalid ? pI.inputTextError : ''}
               onChange={e => {
+                limitInputCharacters(e.target);
                 input.onChange(e);
                 handleUsernameChange(e);
               }}
