@@ -28,9 +28,9 @@ const openSafariDownloadTab = () => browser.tabs.create({ url: browser.runtime.g
 
 export const exportLogsToFile = async ({ bytesUsed } = {}) => {
   if (import.meta.env.BROWSER === 'safari') {
-    const stats = await getLogStats().catch(() => null);
+    const stats = await getLogStats();
 
-    if (!stats || stats.entryCount === 0) {
+    if (stats.entryCount === 0) {
       return { exported: false, reason: 'empty' };
     }
 
