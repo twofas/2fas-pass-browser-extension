@@ -4,11 +4,13 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
-/** 
-* Compresses a public key.
+import { getSpkiNamedCurve } from './ecKeySuites';
+
+/**
+* Compresses an SPKI public key (P-256 or P-521, read from the key itself).
 * @async
 * @param {ArrayBuffer} keyAB - ArrayBuffer of the public key to compress.
-* @return {ArrayBuffer} The compressed public key as an ArrayBuffer.
+* @return {ArrayBuffer} The compressed public key as an ArrayBuffer (33 B for P-256, 67 B for P-521).
 */
 const compressPublicKey = async keyAB => {
   if (!keyAB) {
@@ -18,10 +20,16 @@ const compressPublicKey = async keyAB => {
   let keyECDSA, keyRaw;
 
   try {
+    const namedCurve = getSpkiNamedCurve(keyAB);
+
+    if (!namedCurve) {
+      throw new Error('compressPublicKey - unsupported curve');
+    }
+
     keyECDSA = await crypto.subtle.importKey(
       'spki',
       keyAB,
-      { name: 'ECDSA', namedCurve: 'P-256' },
+      { name: 'ECDSA', namedCurve },
       true,
       []
     );

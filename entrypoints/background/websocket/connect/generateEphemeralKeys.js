@@ -7,6 +7,7 @@
 import { v4 as uuidv4 } from 'uuid';
 import getKey from '@/partials/sessionStorage/getKey';
 import compressPublicKey from '@/partials/functions/compressPublicKey';
+import { getPersistentKeySuite } from '@/partials/functions/ecKeySuites';
 
 /** 
 * Function to generate ephemeral keys.
@@ -32,11 +33,13 @@ const generateEphemeralKeys = async () => {
     
     devices.push({ uuid, updatedAt: Date.now() });
     await storage.setItem('local:devices', devices);
-  
+
+    const { namedCurve } = await getPersistentKeySuite();
+
     const keys = await crypto.subtle.generateKey(
       {
         name: 'ECDSA',
-        namedCurve: 'P-256'
+        namedCurve
       },
       true,
       ['sign', 'verify']

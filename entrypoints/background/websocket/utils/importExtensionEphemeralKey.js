@@ -5,6 +5,7 @@
 // See LICENSE file for full terms
 
 import getKey from '@/partials/sessionStorage/getKey';
+import { getPersistentKeySuite } from '@/partials/functions/ecKeySuites';
 
 /** 
 * Imports ephemeral key from the extension's session storage.
@@ -14,14 +15,17 @@ import getKey from '@/partials/sessionStorage/getKey';
 */
 const importExtensionEphemeralKey = async uuid => {
   try {
-    const privateKeyKey = await getKey('ephe_private_key', { uuid });
+    const [privateKeyKey, { namedCurve }] = await Promise.all([
+      getKey('ephe_private_key', { uuid }),
+      getPersistentKeySuite()
+    ]);
     const SK_EPHE_B64 = await storage.getItem(`session:${privateKeyKey}`);
     const SK_EPHE_AB = Base64ToArrayBuffer(SK_EPHE_B64);
-  
+
     const SK_EPHE_ECDH = await crypto.subtle.importKey(
       'pkcs8',
       SK_EPHE_AB,
-      { name: 'ECDH', namedCurve: 'P-256' },
+      { name: 'ECDH', namedCurve },
       false,
       ['deriveBits']
     );

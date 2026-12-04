@@ -6,9 +6,11 @@
 
 import getKey from '@/partials/sessionStorage/getKey';
 import compressPublicKey from '@/partials/functions/compressPublicKey';
+import { getPersistentKeySuite } from '@/partials/functions/ecKeySuites';
 
 /**
-* Function to calculate the signature in fetch.
+* Function to calculate the signature in fetch: ECDSA of the persistent key's suite
+* (P-256 with SHA-256, or P-521 with SHA-512) over the same text in both suites.
 * @async
 * @param {string} sessionId - The session ID.
 * @param {string} deviceId - The device ID.
@@ -17,7 +19,7 @@ import compressPublicKey from '@/partials/functions/compressPublicKey';
 * @return {Promise<string>} The calculated signature.
 */
 const calculateFetchSignature = async (sessionId, deviceId, deviceUUID, timestamp) => {
-  let ephemeralPublicKeyHex, persistentPrivateKey;
+  let ephemeralPublicKeyHex, persistentPrivateKey, suite;
 
   try {
     const storageEphemeralPublicKeyKey = await getKey('ephe_public_key', { uuid: deviceUUID });
@@ -30,12 +32,18 @@ const calculateFetchSignature = async (sessionId, deviceId, deviceUUID, timestam
   }
     
   try {
-    const storagePersistentPrivateKey = await storage.getItem('local:persistentPrivateKey');
+    let storagePersistentPrivateKey;
+
+    [storagePersistentPrivateKey, suite] = await Promise.all([
+      storage.getItem('local:persistentPrivateKey'),
+      getPersistentKeySuite()
+    ]);
+
     const persistentPrivateKeyArrayBuffer = Base64ToArrayBuffer(storagePersistentPrivateKey);
     persistentPrivateKey = await crypto.subtle.importKey(
       'pkcs8',
       persistentPrivateKeyArrayBuffer,
-      { name: 'ECDSA', namedCurve: 'P-256' },
+      { name: 'ECDSA', namedCurve: suite.namedCurve },
       true,
       ['sign']
     );
@@ -50,7 +58,7 @@ const calculateFetchSignature = async (sessionId, deviceId, deviceUUID, timestam
 
   try {
     signature = await crypto.subtle.sign(
-      { name: 'ECDSA', namedCurve: 'P-256', hash: { name: 'SHA-256' } },
+      { name: 'ECDSA', hash: { name: suite.hash } },
       persistentPrivateKey,
       dataArrayBuffer
     );

@@ -12,6 +12,7 @@ import generateSharedSecret from './utils/generateSharedSecret';
 import importSharedSecretKey from './utils/importSharedSecretKey';
 import generateSessionKeyHKDF from './utils/generateSessionKeyHKDF';
 import importSessionKeyForHKDF from './utils/importSessionKeyForHKDF';
+import { EC_KEY_SUITES } from '@/partials/functions/ecKeySuites';
 import TwoFasWebSocket from '.';
 
 /** 
@@ -30,9 +31,10 @@ const handleChallengeAction = async (json, uuid) => {
     Base64ToArrayBuffer(hkdfSalt)
   ]);
 
+  const suite = EC_KEY_SUITES[SK_EPHE_ECDH.algorithm?.namedCurve] || EC_KEY_SUITES['P-256'];
   const sharedSecretAB = await generateSharedSecret(PK_EPHE_MA_ECDH, SK_EPHE_ECDH);
   const sharedSecretKey = await importSharedSecretKey(sharedSecretAB);
-  const sessionKeyHKDF = await generateSessionKeyHKDF(hkdfSaltAB, sharedSecretKey);
+  const sessionKeyHKDF = await generateSessionKeyHKDF(hkdfSaltAB, sharedSecretKey, suite.hash);
   const sessionKeyForHKDF = await importSessionKeyForHKDF(sessionKeyHKDF);
   const sessionKeyAES = await generateAESKey(sessionKeyHKDF);
 

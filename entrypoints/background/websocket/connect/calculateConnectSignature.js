@@ -5,21 +5,26 @@
 // See LICENSE file for full terms
 
 import compressPublicKey from '@/partials/functions/compressPublicKey';
+import { getPersistentKeySuite } from '@/partials/functions/ecKeySuites';
 
-/** 
-* Function to calculate the signature in QR Connect.
+/**
+* Function to calculate the signature in QR Connect: ECDSA of the persistent key's suite
+* (P-256 with SHA-256, or P-521 with SHA-512) over the same text in both suites.
 * @async
 * @param {string} ephemeralPublicKey - The ephemeral public key.
 * @param {string} sessionID - The session ID.
-* @return {Promise<string>} A promise that resolves to the calculated signature.
+* @return {Promise<string>} A promise that resolves to the raw r||s signature in hex.
 */
 const calculateConnectSignature = async (ephemeralPublicKey, sessionID) => {
-  let storagePersistentPublicKeyHex, persistentPrivateKey, storageCompressedPublicKeyAB;
+  let storagePersistentPublicKeyHex, persistentPrivateKey, storageCompressedPublicKeyAB, suite;
 
   try {
-    const [storagePersistentPublicKeyB64, storagePersistentPrivateKey] = await Promise.all([
+    let storagePersistentPublicKeyB64, storagePersistentPrivateKey;
+
+    [storagePersistentPublicKeyB64, storagePersistentPrivateKey, suite] = await Promise.all([
       storage.getItem('local:persistentPublicKey'),
-      storage.getItem('local:persistentPrivateKey')
+      storage.getItem('local:persistentPrivateKey'),
+      getPersistentKeySuite()
     ]);
 
     const [storagePersistentPublicKeyAB, persistentPrivateKeyArrayBuffer] = await Promise.all([
@@ -32,7 +37,7 @@ const calculateConnectSignature = async (ephemeralPublicKey, sessionID) => {
       crypto.subtle.importKey(
         'pkcs8',
         persistentPrivateKeyArrayBuffer,
-        { name: 'ECDSA', namedCurve: 'P-256' },
+        { name: 'ECDSA', namedCurve: suite.namedCurve },
         true,
         ['sign']
       )
@@ -57,7 +62,7 @@ const calculateConnectSignature = async (ephemeralPublicKey, sessionID) => {
 
   try {
     signature = await crypto.subtle.sign(
-      { name: 'ECDSA', namedCurve: 'P-256', hash: { name: 'SHA-256' } },
+      { name: 'ECDSA', hash: { name: suite.hash } },
       persistentPrivateKey,
       dataArrayBuffer
     );

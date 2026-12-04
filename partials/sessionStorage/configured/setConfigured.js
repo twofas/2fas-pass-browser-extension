@@ -5,6 +5,8 @@
 // See LICENSE file for full terms
 
 import getKey from '../getKey';
+import { getPersistentKeySuite } from '@/partials/functions/ecKeySuites';
+import deriveConfiguredKeyBits from './deriveConfiguredKeyBits';
 
 /**
 * Sets the configured value in session storage.
@@ -15,11 +17,12 @@ import getKey from '../getKey';
 const setConfigured = async value => {
   const valueStr = value.toString();
 
-  const [configuredKey, configuredNonceB64, persistentPrivateKeyB64, persistentPublicKeyB64] = await Promise.all([
+  const [configuredKey, configuredNonceB64, persistentPrivateKeyB64, persistentPublicKeyB64, suite] = await Promise.all([
     getKey('configured'),
     getKey('configured_nonce'),
     storage.getItem('local:persistentPrivateKey'),
-    storage.getItem('local:persistentPublicKey')
+    storage.getItem('local:persistentPublicKey'),
+    getPersistentKeySuite()
   ]);
 
   const [configuredNonceAB, persistentPrivateKeyAB, persistentPublicKeyAB] = await Promise.all([
@@ -29,15 +32,11 @@ const setConfigured = async value => {
   ]);
 
   const [persistentPrivateKey, persistentPublicKey] = await Promise.all([
-    crypto.subtle.importKey('pkcs8', persistentPrivateKeyAB, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits'] ),
-    crypto.subtle.importKey('spki', persistentPublicKeyAB, { name: 'ECDH', namedCurve: 'P-256' }, false, [] )
+    crypto.subtle.importKey('pkcs8', persistentPrivateKeyAB, { name: 'ECDH', namedCurve: suite.namedCurve }, false, ['deriveBits'] ),
+    crypto.subtle.importKey('spki', persistentPublicKeyAB, { name: 'ECDH', namedCurve: suite.namedCurve }, false, [] )
   ]);
 
-  const sharedSecret = await crypto.subtle.deriveBits(
-    { name: 'ECDH', namedCurve: 'P-256', public: persistentPublicKey },
-    persistentPrivateKey,
-    256
-  );
+  const sharedSecret = await deriveConfiguredKeyBits(persistentPrivateKey, persistentPublicKey, suite);
 
   const aesKey = await crypto.subtle.importKey(
     'raw',
