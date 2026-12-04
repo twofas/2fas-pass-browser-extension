@@ -20,7 +20,7 @@
     "description": "Validation message when trying to add an empty domain"
   },
   "settings_excluded_domains_add_invalid": {
-    "message": "Nieprawidłowa domena. Spróbuj ponownie.",
+    "message": "Nieprawidłowa domena. Wprowadź prawidłową domenę.",
     "description": "Validation message when the provided domain is invalid"
   },
   "settings_excluded_domains_add_already_ignored": {
@@ -56,7 +56,7 @@
     "description": "Confirmation message when removing a domain from the ignored list"
   },
   "settings_excluded_domains_remove_dialog_message_replace_fallback": {
-    "message": "ta domena",
+    "message": "tę domenę",
     "description": "Fallback text for the domain placeholder in the remove domain confirmation dialog"
   },
   "settings_excluded_domains_remove_dialog_cancel_text": {

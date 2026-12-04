@@ -4,7 +4,7 @@
     "description": "Header for the trusted devices section in settings"
   },
   "settings_devices_description": {
-    "message": "Dies ist eine Liste aller verbundenen Browser-Erweiterungen. Nicht mehr benötigte Erweiterungen kannst du hier entfernen.",
+    "message": "Liste der Geräte, die mit dieser Browser-Erweiterung verbunden sind. Trenne hier die Verbindung zu Geräten, die du nicht mehr verwendest.",
     "description": "Description for managing trusted devices"
   },
   "settings_devices_unknown_platform": {
@@ -32,15 +32,15 @@
     "description": "Label for the last connected column in the trusted devices list"
   },
   "settings_devices_disconnect_title": {
-    "message": "Dieses Gerät entfernen",
+    "message": "Verbindung zu diesem Gerät trennen",
     "description": "Title for the disconnect trusted device button"
   },
   "settings_devices_dialog_message": {
-    "message": "Bist du sicher, dass die dieses Gerät entfernen möchtest?",
+    "message": "Bist du sicher, dass du die Verbindung zu diesem Gerät trennen möchtest?",
     "description": "Confirmation message when disconnecting a trusted device"
   },
   "settings_devices_dialog_submessage_current_device": {
-    "message": "Dies ist dein aktuelles Gerät! Wenn du die Verbindung trennst, werden alle zukünftigen Aktionen, wie das Abrufen von Passworten, blockiert.",
+    "message": "Dies ist dein aktuelles Gerät! Wenn du die Verbindung trennst, werden alle zukünftigen Aktionen, wie das Abrufen von Passwörtern, blockiert.",
     "description": "Warning sub-message when disconnecting the current trusted device"
   },
   "settings_devices_dialog_cancel_text": {

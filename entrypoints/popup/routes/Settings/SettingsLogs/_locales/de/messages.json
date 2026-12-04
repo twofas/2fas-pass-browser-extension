@@ -1,38 +1,38 @@
 {
   "settings_logs_menu_link": {
-    "message": "Send logs",
+    "message": "Logs senden",
     "description": "Settings About menu link to diagnostic logs page"
   },
   "settings_logs_title": {
-    "message": "Diagnostic logs",
+    "message": "Diagnose-Logs",
     "description": "Title of the diagnostic logs settings page"
   },
   "settings_logs_description": {
-    "message": "Diagnostic logs record application events to help support investigate issues. Logs never contain passwords, notes or other item contents — at most they include item identifiers.",
+    "message": "Diagnose-Logs helfen dabei, Probleme in der Erweiterung zu erkennen und zu beheben.\nLogs enthalten niemals Passwörter, Notizen oder andere Inhalte deines Tresors.\nSie enthalten nur technische Informationen, die zur Fehlerbehebung nötig sind, und können Eintragskennungen enthalten.",
     "description": "Explanation of what diagnostic logs contain and their purpose"
   },
   "settings_logs_send_to_team": {
-    "message": "If you're experiencing any issues, please download the logs and send them to the 2FAS Team.",
+    "message": "Wenn bei dir ein Problem auftritt, bittet dich das 2FAS Team eventuell, die Logs zu exportieren und mit ihm zu teilen.",
     "description": "Call to action asking the user to download logs and send them to the 2FAS Team when issues occur"
   },
   "settings_logs_download_button": {
-    "message": "Download logs",
+    "message": "Logs exportieren",
     "description": "Button to export current diagnostic logs as a JSON file"
   },
   "settings_logs_download_success": {
-    "message": "Diagnostic logs exported",
+    "message": "Diagnose-Logs exportiert",
     "description": "Toast shown when logs are exported successfully"
   },
   "settings_logs_download_error": {
-    "message": "Failed to export diagnostic logs",
+    "message": "Fehler beim Exportieren der Diagnose-Logs",
     "description": "Toast shown when log export fails"
   },
   "settings_logs_empty_toast": {
-    "message": "No diagnostic logs to export yet",
+    "message": "Noch keine Diagnose-Logs zum Exportieren vorhanden",
     "description": "Toast shown when user tries to export but there are no logs"
   },
   "settings_logs_safari_hint": {
-    "message": "Klicke auf die Schaltfläche unten, um deine Diagnoseprotokolle zu speichern. Du kannst diesen Tab danach schließen.",
+    "message": "Klicke auf die Schaltfläche unten, um deine Diagnose-Logs zu speichern. Du kannst diesen Tab danach schließen.",
     "description": "Instruction shown on the Safari download helper tab"
   }
 }

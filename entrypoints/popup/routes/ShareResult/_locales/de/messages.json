@@ -16,7 +16,7 @@
     "description": "Toast message shown when link or password is copied"
   },
   "share_result_settings": {
-    "message": "Einstellungen teilen",
+    "message": "Freigabeeinstellungen",
     "description": "Section title for share settings summary on result view"
   },
   "share_result_expiration": {
@@ -28,7 +28,7 @@
     "description": "Label for one-time access in share result summary"
   },
   "share_result_password": {
-    "message": "Passwort geschützt",
+    "message": "Passwortgeschützt",
     "description": "Label for password status in share result summary"
   }
 }

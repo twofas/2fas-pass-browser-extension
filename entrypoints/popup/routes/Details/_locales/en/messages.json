@@ -28,11 +28,11 @@
     "description": "Message indicating that the password is stored only in the user's Vault"
   },
   "details_password_decrypt_error": {
-    "message": "Decrypting password error. Please resync with your mobile app.",
+    "message": "Error decrypting password. Please resync with your mobile app.",
     "description": "Error message displayed when decrypting the password fails"
   },
   "details_secure_note_decrypt_error": {
-    "message": "Decrypting secure note error. Please resync with your mobile app.",
+    "message": "Error decrypting Secure Note. Please resync with your mobile app.",
     "description": "Error message displayed when decrypting the secure note fails"
   },
   "details_delete_header": {
@@ -112,7 +112,7 @@
     "description": "Title for the fetch highly secret data link"
   },
   "details_sif_not_fetched": {
-    "message": "This data is only available on your mobile app. Click the \"Fetch\" button at the top of this window to retrieve it.",
+    "message": "This data is only available in your mobile app. Click the \"Fetch\" button at the top of this window to retrieve it.",
     "description": "Message indicating that the highly secret data has not been fetched yet"
   },
   "details_notes_placeholder": {
@@ -136,7 +136,7 @@
     "description": "Label for the card number field in payment card details"
   },
   "details_card_number_decrypt_error": {
-    "message": "Decrypting card number error. Please resync with your mobile app.",
+    "message": "Error decrypting card number. Please resync with your mobile app.",
     "description": "Error message displayed when decrypting the card number fails"
   },
   "details_toggle_card_number_visibility": {
@@ -148,7 +148,7 @@
     "description": "Label for the expiration date field in payment card details"
   },
   "details_expiration_date_decrypt_error": {
-    "message": "Decrypting expiration date error.",
+    "message": "Error decrypting expiration date.",
     "description": "Error message displayed when decrypting the expiration date fails"
   },
   "details_toggle_expiration_date_visibility": {
@@ -164,7 +164,7 @@
     "description": "Label for the security code field in payment card details"
   },
   "details_security_code_decrypt_error": {
-    "message": "Decrypting security code error.",
+    "message": "Error decrypting security code.",
     "description": "Error message displayed when decrypting the security code fails"
   },
   "details_toggle_security_code_visibility": {
@@ -176,7 +176,7 @@
     "description": "Validation message indicating that the cardholder field is required"
   },
   "details_cardholder_max_length": {
-    "message": "Cardholder must be less than 256 characters.",
+    "message": "Cardholder name must be less than 256 characters.",
     "description": "Validation message indicating the maximum length for the cardholder field"
   },
   "details_cardholder_copied": {
@@ -244,11 +244,11 @@
     "description": "Validation message indicating the maximum length for the Wi-Fi notes field"
   },
   "details_wifi_password_decrypt_error": {
-    "message": "Decrypting Wi-Fi password error. Please resync with your mobile app.",
+    "message": "Error decrypting Wi-Fi password. Please resync with your mobile app.",
     "description": "Error message displayed when decrypting the Wi-Fi password fails"
   },
   "details_wifi_show_qr": {
-    "message": "Show QR Code",
+    "message": "Show QR code",
     "description": "Link to show Wi-Fi QR code for scanning"
   },
   "details_wifi_toggle_password_visibility": {

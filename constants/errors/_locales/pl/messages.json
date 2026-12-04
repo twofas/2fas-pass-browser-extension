@@ -56,7 +56,7 @@
     "description": "Error shown when the mobile device disconnects"
   },
   "error_timeout": {
-    "message": "Przekroczono limit czasu połączenia.",
+    "message": "Przekroczono limit czasu z powodu braku aktywności.",
     "description": "Error message displayed when an operation times out due to inactivity"
   },
   "error_feature_wrong_data": {

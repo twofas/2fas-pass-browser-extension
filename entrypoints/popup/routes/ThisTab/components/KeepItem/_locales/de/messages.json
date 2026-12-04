@@ -4,11 +4,11 @@
     "description": "Header message in popup after fetching login data for autofill"
   },
   "keep_item_popup_keep": {
-    "message": "Für 3 Minuten speichern",
+    "message": "3 Minuten behalten",
     "description": "Button label to keep the fetched password for a limited time"
   },
   "keep_item_popup_dont_keep": {
-    "message": "Nicht speichern",
+    "message": "Nicht behalten",
     "description": "Button label to not keep the fetched password for a limited time"
   }
 }

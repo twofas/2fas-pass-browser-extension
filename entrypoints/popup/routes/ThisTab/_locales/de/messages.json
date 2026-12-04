@@ -4,7 +4,7 @@
     "description": "Header for the section displaying matching login items"
   },
   "this_tab_matching_logins_header_no_logins": {
-    "message": "Keine deiner Einträge passen",
+    "message": "Keiner deiner Einträge passt",
     "description": "Message displayed when no login items match the current tab"
   },
   "this_tab_all_logins_header": {
@@ -24,27 +24,27 @@
     "description": "Button label to forget the saved password for a login item"
   },
   "this_tab_more_forget_secure_note": {
-    "message": "Diese Notiz vergessen",
+    "message": "Notiz vergessen",
     "description": "Button label to forget the saved secure note"
   },
   "this_tab_more_forget_payment_card": {
-    "message": "Diese Karte vergessen",
+    "message": "Karte vergessen",
     "description": "Button label to forget the saved payment card"
   },
   "this_tab_more_uris": {
-    "message": "Website URL(s):",
+    "message": "Website-URL(s):",
     "description": "Label for displaying associated website URLs of a login item"
   },
   "this_tab_copy_to_clipboard": {
-    "message": "In die Zwischenablage kopieren",
+    "message": "Kopieren",
     "description": "Button label to copy data to the clipboard"
   },
   "this_tab_autofill_success": {
-    "message": "Automatisches Ausfüllen erfolgreich",
+    "message": "Erfolgreich ausgefüllt",
     "description": "Message displayed when autofill operation is successful"
   },
   "this_tab_autofill_no_password": {
-    "message": "Der Benutzername wurde automatisch ausgefüllt, es wurde jedoch kein Passwort gefunden",
+    "message": "Nutzername ausgefüllt, aber kein Passwort gefunden",
     "description": "Message displayed when no password is found for autofill"
   },
   "this_tab_autofill_fetch_password": {
@@ -60,7 +60,7 @@
     "description": "Message shown when autofill isn't possible, suggesting manual copy-paste"
   },
   "this_tab_can_t_autofill_t2": {
-    "message": "Die Browser-Erweiterung konnte nicht automatisch ausfüllen. Rufe die Informationen ab und kopiere sie bitte manuell.",
+    "message": "Die Browser-Erweiterung kann nicht automatisch ausfüllen. Rufe die Eintragsdaten ab und füge sie manuell ein.",
     "description": "Message shown when autofill isn't possible, suggesting fetching details manually"
   },
   "this_tab_can_t_autofill_t2_failed": {
@@ -68,7 +68,7 @@
     "description": "Message displayed when autofill operation fails or is incomplete"
   },
   "this_tab_can_t_find_inputs": {
-    "message": "Es wurde kein Eingabefeld gefunden, daher konnten keine Einträge eingefügt werden.",
+    "message": "Kein Eingabefeld gefunden. Die Eintragsdaten können nicht automatisch ausgefüllt werden.",
     "description": "Message shown when input fields for autofill can't be found"
   },
   "this_tab_copy_password": {
@@ -80,7 +80,7 @@
     "description": "Button label to fetch the password from the mobile app"
   },
   "this_tab_copy_username": {
-    "message": "Nutzernamen kopieren",
+    "message": "Nutzername kopieren",
     "description": "Button label to copy the username to the clipboard"
   },
   "this_tab_copy_text": {
@@ -92,7 +92,7 @@
     "description": "Button label to copy the name of an item to the clipboard"
   },
   "this_tab_fetch_text": {
-    "message": "Notiz abfragen",
+    "message": "Notiz abrufen",
     "description": "Button label to fetch the text from the mobile app"
   },
   "this_tab_copy_card_number": {
@@ -104,11 +104,11 @@
     "description": "Button label to fetch the card info from the mobile app"
   },
   "this_tab_copy_card_security_code": {
-    "message": "Sicherheitsnummer kopieren",
+    "message": "Prüfnummer kopieren",
     "description": "Button label to copy the security code to the clipboard"
   },
   "this_tab_fetch_card_security_code": {
-    "message": "Sicherheitscode abrufen",
+    "message": "Prüfnummer abrufen",
     "description": "Button label to fetch the security code from the mobile app"
   },
   "this_tab_more_actions": {
@@ -116,11 +116,11 @@
     "description": "Label for a dropdown or menu containing additional actions"
   },
   "this_tab_autofill_fetch_card_data": {
-    "message": "Der Name des Karteninhabers wurde automatisch ausgefüllt. Rufe die Kartendetails vom Gerät ab, um den Autovorgang abzuschließen.",
+    "message": "Inhabername ausgefüllt. Rufe die Kartendaten vom Gerät ab, um das Ausfüllen abzuschließen.",
     "description": "Message displayed when cardholder name is autofilled for a Highly Secret item that requires fetching card data from device"
   },
   "this_tab_autofill_no_card_data_available": {
-    "message": "Nur der Kartenbesitzende konnte automatisch ausgefüllt werden.",
+    "message": "Nur der Name des/der Karteninhaber*in konnte automatisch ausgefüllt werden.",
     "description": "Message displayed when only cardholder name was autofilled because no encrypted card data exists"
   },
   "this_tab_autofill_partial": {
@@ -128,11 +128,11 @@
     "description": "Message displayed when autofill partially succeeded but some fields could not be filled"
   },
   "this_tab_copy_wifi_password": {
-    "message": "WLAN-Passwort kopieren",
+    "message": "Wi-Fi-Passwort kopieren",
     "description": "Button label to copy the Wi-Fi password to the clipboard"
   },
   "this_tab_fetch_wifi_password": {
-    "message": "WLAN-Passwort abfragen",
+    "message": "Wi-Fi-Passwort abrufen",
     "description": "Button label to fetch the Wi-Fi password from the mobile app"
   },
   "this_tab_copy_ssid": {
@@ -140,11 +140,11 @@
     "description": "Button label to copy the Wi-Fi SSID to the clipboard"
   },
   "this_tab_more_forget_wifi_password": {
-    "message": "WLAN-Passwort vergessen",
+    "message": "Dieses Wi-Fi-Passwort vergessen",
     "description": "Button label to forget the saved Wi-Fi password"
   },
   "this_tab_more_show_qr": {
-    "message": "Netzwerk QR-Code anzeigen",
+    "message": "Netzwerk-QR-Code anzeigen",
     "description": "Button label to show a QR code for the Wi-Fi network"
   },
   "this_tab_qr_dialog_title": {
@@ -152,47 +152,47 @@
     "description": "Title text shown in the WiFi QR code dialog above the network name"
   },
   "this_tab_more_share": {
-    "message": "Diesen Eintrag teilen",
+    "message": "Eintrag teilen",
     "description": "Button label in dropdown menu to share an item via 2FAS Share"
   },
   "this_tab_copy_disabled_no_username": {
-    "message": "In diesem Element ist kein Benutzername gespeichert",
+    "message": "Kein Nutzername gespeichert",
     "description": "Tooltip on disabled copy button when the item has no username"
   },
   "this_tab_copy_disabled_no_password": {
-    "message": "In diesem Element ist kein Passwort gespeichert",
+    "message": "Kein Passwort gespeichert",
     "description": "Tooltip on disabled copy button when the item has no password"
   },
   "this_tab_copy_disabled_no_name": {
-    "message": "In diesem Element ist kein Name gespeichert",
+    "message": "Kein Name gespeichert",
     "description": "Tooltip on disabled copy button when the item has no name"
   },
   "this_tab_copy_disabled_no_ssid": {
-    "message": "In diesem Element ist kein Netzwerkname (SSID) gespeichert",
+    "message": "Kein Netzwerkname (SSID) gespeichert",
     "description": "Tooltip on disabled copy button when the Wi-Fi item has no SSID"
   },
   "this_tab_copy_disabled_no_text": {
-    "message": "In dieser Notiz ist kein Text gespeichert",
+    "message": "Kein Text gespeichert",
     "description": "Tooltip on disabled copy button when the secure note has no text"
   },
   "this_tab_copy_disabled_no_card_number": {
-    "message": "In diesem Element ist keine Kartennummer gespeichert",
+    "message": "Keine Kartennummer gespeichert",
     "description": "Tooltip on disabled copy button when the payment card has no card number"
   },
   "this_tab_copy_disabled_no_security_code": {
-    "message": "In diesem Element ist kein Sicherheitscode gespeichert",
+    "message": "Keine Kartenprüfnummer gespeichert",
     "description": "Tooltip on disabled copy button when the payment card has no security code"
   },
   "this_tab_copy_disabled_no_expiration_date": {
-    "message": "In diesem Element ist kein Ablaufdatum gespeichert",
+    "message": "Kein Ablaufdatum gespeichert",
     "description": "Tooltip on disabled copy button when the payment card has no expiration date"
   },
   "this_tab_copy_disabled_no_card_holder": {
-    "message": "In diesem Element ist kein Karteninhaber gespeichert",
+    "message": "Kein Inhabername gespeichert",
     "description": "Tooltip on disabled copy button when the payment card has no cardholder name"
   },
   "this_tab_copy_disabled_no_uri": {
-    "message": "In diesem Element ist keine URL gespeichert",
+    "message": "Keine URL gespeichert",
     "description": "Tooltip on disabled copy button when the item has no URL"
   },
   "this_tab_autofill_password_not_filled": {

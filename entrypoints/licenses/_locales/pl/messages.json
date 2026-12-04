@@ -4,7 +4,7 @@
     "description": "Page title of the open source licenses page"
   },
   "licenses_page_description": {
-    "message": "Biblioteki, narzędzia i fonty open source użyte do zbudowania 2FAS Pass Browser Extension VERSION, z pełnymi tekstami licencji.",
+    "message": "Biblioteki, narzędzia i fonty open source użyte do zbudowania rozszerzenia przeglądarki 2FAS Pass VERSION, z pełnymi tekstami licencji.",
     "description": "Description under the title of the open source licenses page; VERSION is the extension version"
   },
   "licenses_summary_label": {

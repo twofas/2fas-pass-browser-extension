@@ -1,18 +1,18 @@
 {
   "settings_rate_us_chrome": {
-    "message": "Rate us in Chrome Web Store",
+    "message": "Rate us in the Chrome Web Store",
     "description": "Prompt to rate the extension in the Chrome Web Store"
   },
   "settings_rate_us_firefox": {
-    "message": "Rate us in Firefox Browser Add-ons",
+    "message": "Rate us in the Firefox Browser Add-ons",
     "description": "Prompt to rate the extension in Firefox Browser Add-ons"
   },
   "settings_rate_us_edge": {
-    "message": "Rate us in Microsoft Edge Add-ons",
+    "message": "Rate us in the Microsoft Edge Add-ons",
     "description": "Prompt to rate the extension in Microsoft Edge Add-ons"
   },
   "settings_rate_us_safari": {
-    "message": "Rate us in App Store",
+    "message": "Rate us in the App Store",
     "description": "Prompt to rate the extension in the App Store"
   },
   "settings_about_header": {
@@ -20,11 +20,11 @@
     "description": "Header for the about section in settings"
   },
   "settings_about_thank_you": {
-    "message": "Thank you for using 2FAS Pass, \na Source-available project with cybersecurity at its heart.",
+    "message": "Thank you for using 2FAS Pass,\na source-available project with cybersecurity at its heart.",
     "description": "Thank you message for users of the 2FAS Pass extension"
   },
   "settings_about_thank_you_subheader": {
-    "message": "We do not keep your data. \nWe have no servers.",
+    "message": "We do not keep your data.\nWe have no servers.",
     "description": "Subheader emphasizing the privacy and security of the extension"
   },
   "settings_about_thank_you_description": {

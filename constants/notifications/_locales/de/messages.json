@@ -32,11 +32,11 @@
     "description": "Message shown when autofill isn't supported on browser internal pages"
   },
   "notification_settings_save_success": {
-    "message": "Änderungen wurde erfolgreich gespeichert",
+    "message": "Änderungen wurden erfolgreich gespeichert",
     "description": "Notification shown when settings are saved successfully"
   },
   "notification_idle_lock_premium_only": {
-    "message": "\"Nur bei Neustart“ ist eine Premium-Funktion. Hol dir den Unlimited Plan in der App.",
+    "message": "„Nur beim Neustart“ ist eine Premium-Funktion. Hol dir den Unlimited-Plan in der mobilen App.",
     "description": "Notification message when the idle lock feature is unlimited plan only"
   },
   "notification_test_title": {
@@ -52,7 +52,7 @@
     "description": "Title for the notification when no username and password are found"
   },
   "notification_shortcut_autofill_no_username_and_password_message": {
-    "message": "Kein Benutzername oder Passwort gefunden",
+    "message": "Kein Nutzername oder Passwort gefunden",
     "description": "Message for the notification when no username and password are found"
   },
   "notification_extension_name_update_success": {
@@ -60,11 +60,11 @@
     "description": "Notification message when the extension name is successfully updated"
   },
   "notification_uri_copied": {
-    "message": "URI wurde in die Zwischenablage kopiert",
+    "message": "URI kopiert",
     "description": "Notification message when the URI is successfully copied to the clipboard"
   },
   "notification_error_message_copied": {
-    "message": "Fehlermeldung in die Zwischenablage kopiert",
+    "message": "Fehlermeldung kopiert",
     "description": "Notification message when the error message is successfully copied to the clipboard"
   },
   "autofill_cross_domain_warning_popup": {
@@ -72,11 +72,11 @@
     "description": "Warning shown in confirm dialog when autofill is attempted on a page with cross-domain iframes containing inputs"
   },
   "notification_autofill_partial_title": {
-    "message": "Teilweise automatisches Ausfüllen",
+    "message": "Teilweise automatisch ausgefüllt",
     "description": "Title for the notification when autofill only partially succeeded"
   },
   "notification_autofill_failed_open_popup": {
-    "message": "Öffne das Pop-up, um unausgefüllte Details manuell einzugeben.",
+    "message": "Öffne das Pop-up, um nicht ausgefüllte Daten manuell zu kopieren",
     "description": "Message for the notification when autofill failed, suggesting to open popup for manual copy"
   },
   "notification_send_autofill_to_tab_password_not_filled_message": {

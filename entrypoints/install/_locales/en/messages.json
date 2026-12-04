@@ -8,7 +8,7 @@
     "description": "Subtitle on the left card indicating extension and mobile app work together"
   },
   "install_extension_requires_mobile": {
-    "message": "The extension requires \nthe 2FAS Pass mobile app.",
+    "message": "The extension requires\nthe 2FAS Pass mobile app.",
     "description": "Description explaining the mobile app requirement"
   },
   "install_dont_have_app": {
@@ -48,7 +48,7 @@
     "description": "The underlined word in step 2 heading, shown with decorative underline"
   },
   "install_step2_description": {
-    "message": "Complete the connection process in the 2FAS \nPass mobile app and start using it right away.",
+    "message": "Complete the connection process in the\n2FAS Pass mobile app and start using it right away.",
     "description": "Description text for step 2 explaining next steps"
   },
   "install_get_mobile_app": {
@@ -56,7 +56,7 @@
     "description": "Button label for downloading the mobile app"
   },
   "install_point_camera": {
-    "message": "Point camera at the QR Code",
+    "message": "Point the camera at the QR code",
     "description": "Tooltip text instructing the user to point their camera at the QR code"
   },
   "install_download_ios_app": {

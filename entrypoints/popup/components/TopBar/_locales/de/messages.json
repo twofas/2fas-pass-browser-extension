@@ -12,7 +12,7 @@
     "description": "Button to add a new item"
   },
   "top_bar_create_new": {
-    "message": "Neue erstellen",
+    "message": "Neu erstellen",
     "description": "Link to create a new item of a specific type"
   }
 }

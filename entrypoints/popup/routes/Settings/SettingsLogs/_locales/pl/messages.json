@@ -8,11 +8,11 @@
     "description": "Title of the diagnostic logs settings page"
   },
   "settings_logs_description": {
-    "message": "Logi rejestrują zdarzenia aplikacji, aby pomóc w analizie problemów. Logi nigdy nie zawierają haseł, notatek ani innej zawartości elementów — co najwyżej zawierają identyfikatory elementów.\n\nLogi diagnostyczne pomagają zidentyfikować i rozwiązać problemy związane z rozszerzeniem.\nLogi nigdy nie zawierają haseł, notatek ani innych elementów przechowywanych w sejfie.\nZawierają wyłącznie informacje techniczne niezbędne do rozwiązywania problemów i mogą zawierać identyfikatory elementów.",
+    "message": "Logi diagnostyczne pomagają zidentyfikować i rozwiązać problemy związane z rozszerzeniem.\nLogi nigdy nie zawierają haseł, notatek ani innych elementów przechowywanych w sejfie.\nZawierają wyłącznie informacje techniczne niezbędne do rozwiązywania problemów i mogą zawierać identyfikatory elementów.",
     "description": "Explanation of what diagnostic logs contain and their purpose"
   },
   "settings_logs_send_to_team": {
-    "message": "W razie jakichkolwiek problemów zespół 2FAS może poprosić Cię o wyeksportowanie i udostępnienie logów.",
+    "message": "W razie jakichkolwiek problemów zespół 2FAS może poprosić cię o wyeksportowanie i udostępnienie logów.",
     "description": "Call to action asking the user to download logs and send them to the 2FAS Team when issues occur"
   },
   "settings_logs_download_button": {

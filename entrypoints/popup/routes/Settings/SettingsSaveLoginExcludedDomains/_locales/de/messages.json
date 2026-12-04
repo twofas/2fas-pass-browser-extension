@@ -1,6 +1,6 @@
 {
   "settings_excluded_domains_description": {
-    "message": "2FAS Pass wird für die folgenden Domains \nnicht vorschlagen,\nneue Einträge hinzuzufügen",
+    "message": "2FAS Pass schlägt für die folgenden Domains \nnicht vor, neue Einträge hinzuzufügen.",
     "description": "Explains that excluded domains won't prompt for adding new logins"
   },
   "settings_excluded_domains_empty": {
@@ -8,7 +8,7 @@
     "description": "Message displayed when no domains are excluded"
   },
   "settings_excluded_domains_remove": {
-    "message": "Entferne ausgewählte Domains von der Ignorieren-Liste.",
+    "message": "Entferne die ausgewählte Domain von der Ignorierliste.",
     "description": "Button label to remove a domain from the excluded list"
   },
   "settings_excluded_domains_remove_toast": {
@@ -28,7 +28,7 @@
     "description": "Validation message when trying to add a domain that is already in the ignored list"
   },
   "settings_excluded_domains_add_success": {
-    "message": "Domain erfolgreich zur Ignorierliste hinzugefügt ",
+    "message": "Domain erfolgreich zur Ignorierliste hinzugefügt",
     "description": "Message displayed when a domain is successfully added to the ignored list"
   },
   "settings_excluded_domains_add_domain_text": {
@@ -40,7 +40,7 @@
     "description": "Label for the button to add another domain to the ignored list"
   },
   "settings_excluded_domains_add_input_placeholder": {
-    "message": "Gib die zu ignorierende Domain ein:",
+    "message": "Zu ignorierende Domain",
     "description": "Placeholder text for the input field to add a new domain to the ignored list"
   },
   "settings_excluded_domains_add_submit_title": {
@@ -48,11 +48,11 @@
     "description": "Title for the button to submit a new domain to the ignored list"
   },
   "settings_excluded_domains_add_cancel_title": {
-    "message": "Aufhören, diese Domain zu ignorieren",
+    "message": "Ignorieren dieser Domain abbrechen",
     "description": "Title for the button to cancel ignoring a new domain to the ignored list"
   },
   "settings_excluded_domains_remove_dialog_message": {
-    "message": "Bist du dir sicher, dass du die Domain DOMAIN von der Ignorierenliste entfernen möchtest?",
+    "message": "Bist du dir sicher, dass du DOMAIN von der Liste der ignorierten Domains entfernen möchtest?",
     "description": "Confirmation message when removing a domain from the ignored list"
   },
   "settings_excluded_domains_remove_dialog_message_replace_fallback": {

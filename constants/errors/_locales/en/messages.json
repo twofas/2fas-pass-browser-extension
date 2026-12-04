@@ -8,7 +8,7 @@
     "description": "Error message displayed when the EXT_PLATFORM variable is not defined"
   },
   "error_general_setting": {
-    "message": "Error, changes couldn't be saved",
+    "message": "Error: changes couldn't be saved",
     "description": "Generic error message displayed when saving settings fails"
   },
   "error_getting_theme_value": {
@@ -20,7 +20,7 @@
     "description": "Error message displayed when retrieving the service key fails"
   },
   "error_auto_clear_clipboard_permission_denied": {
-    "message": "Permission to read clipboard denied. Auto clear clipboard feature disabled.",
+    "message": "Permission to read clipboard denied. Auto-clear clipboard feature disabled.",
     "description": "Error message displayed when clipboard read permission is denied"
   },
   "error_saving_extension_name": {

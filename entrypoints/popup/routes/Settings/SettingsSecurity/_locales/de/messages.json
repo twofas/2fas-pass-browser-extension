@@ -1,10 +1,10 @@
 {
   "settings_safe_browsing": {
-    "message": "Aktiviere \" Safe Browsing\" in Chrome",
+    "message": "Aktiviere „Safe Browsing“ in Chrome",
     "description": "Option to enable safe browsing in Chrome"
   },
   "settings_safe_browsing_reports": {
-    "message": "Schicke \"Safe browsing\" Reporte an Chrome",
+    "message": "Sende „Safe Browsing“-Berichte an Chrome",
     "description": "Option to send safe browsing reports to Chrome"
   },
   "settings_only_on_restart": {
@@ -40,11 +40,11 @@
     "description": "Header for the idle lock settings"
   },
   "settings_idle_lock_description": {
-    "message": "Wähe eine Zeit, nach welcher die Browser-Erweiterung sich automatisch sperrt.",
+    "message": "Wähle die Zeit, nach der sich die Browser-Erweiterung automatisch sperrt, wenn du sie nicht verwendest.",
     "description": "Description for configuring idle lock behavior"
   },
   "settings_idle_lock_premium_inactive": {
-    "message": "„Nur beim Neustart“ erfordert den Unlimited Plan. Bis deine mobile App ihn bestätigt, sperrt sich die Browser-Erweiterung nach MINUTES Minuten Inaktivität.",
+    "message": "„Nur beim Neustart“ erfordert den Unlimited-Plan. Bis deine mobile App ihn bestätigt, sperrt sich die Browser-Erweiterung nach MINUTES Minuten Inaktivität.",
     "description": "Hint shown when \"Only on restart\" is stored but no active unlimited plan is confirmed, so the idle lock falls back to MINUTES minutes"
   },
   "settings_idle_lock_tooltip_1": {
@@ -84,11 +84,11 @@
     "description": "Header for the cross-domain iframe autofill settings"
   },
   "settings_cross_domain_description": {
-    "message": "    Domains mit benutzerdefiniertem automatischen Ausfüllen.",
+    "message": "Domains mit benutzerdefinierten Einstellungen für das automatische Ausfüllen.",
     "description": "Description explaining the cross-domain iframe autofill security feature"
   },
   "settings_cross_domain_button": {
-    "message": "Domains automatisch ausfüllen",
+    "message": "Domain-Regeln",
     "description": "Link text to navigate to the cross-domain autofill settings page"
   }
 }

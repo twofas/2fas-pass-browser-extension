@@ -36,7 +36,7 @@
     "description": "Notification shown when settings are saved successfully"
   },
   "notification_idle_lock_premium_only": {
-    "message": "Opcja „Tylko przy ponownym uruchomieniu” jest funkcją premium. Ulepsz plan do unlimited w aplikacji mobilnej.",
+    "message": "Opcja „Tylko po restarcie” jest funkcją premium. Przejdź na plan Unlimited w aplikacji mobilnej.",
     "description": "Notification message when the idle lock feature is unlimited plan only"
   },
   "notification_test_title": {

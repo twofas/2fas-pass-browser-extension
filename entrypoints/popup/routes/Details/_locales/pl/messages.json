@@ -28,11 +28,11 @@
     "description": "Message indicating that the password is stored only in the user's Vault"
   },
   "details_password_decrypt_error": {
-    "message": "Nie udało się odszyfrować hasła. Synchronizuj rozszerzenie z aplikacją mobilną.",
+    "message": "Nie udało się odszyfrować hasła. Zsynchronizuj ponownie rozszerzenie z aplikacją mobilną.",
     "description": "Error message displayed when decrypting the password fails"
   },
   "details_secure_note_decrypt_error": {
-    "message": "Nie udało się odszyfrować bezpiecznej notatki. Synchronizuj rozszerzenie z aplikacją mobilną.",
+    "message": "Nie udało się odszyfrować notatki. Zsynchronizuj ponownie rozszerzenie z aplikacją mobilną.",
     "description": "Error message displayed when decrypting the secure note fails"
   },
   "details_delete_header": {
@@ -40,7 +40,7 @@
     "description": "Header for the delete login confirmation section"
   },
   "details_delete": {
-    "message": "Usuń go z sejfu",
+    "message": "Usuń ten element z sejfu",
     "description": "Button label to delete the item from the Vault"
   },
   "details_name_required": {
@@ -56,7 +56,7 @@
     "description": "Validation message indicating the maximum length for the username field"
   },
   "details_item_not_found": {
-    "message": "Wystąpił błąd. Nie znaleziono elementu. Synchronizuj z aplikacją mobilną i spróbuj ponownie.",
+    "message": "Wystąpił błąd. Nie znaleziono elementu. Zsynchronizuj rozszerzenie z aplikacją mobilną i spróbuj ponownie.",
     "description": "Error shown when the requested item is not found, suggesting reconnection"
   },
   "details_security_type": {
@@ -136,7 +136,7 @@
     "description": "Label for the card number field in payment card details"
   },
   "details_card_number_decrypt_error": {
-    "message": "Nie udało się odszyfrować numeru karty. Synchronizuj rozszerzenie z aplikacją mobilną.",
+    "message": "Nie udało się odszyfrować numeru karty. Zsynchronizuj ponownie rozszerzenie z aplikacją mobilną.",
     "description": "Error message displayed when decrypting the card number fails"
   },
   "details_toggle_card_number_visibility": {
@@ -212,7 +212,7 @@
     "description": "Validation message indicating that the security code field is required"
   },
   "details_security_code_invalid": {
-    "message": "Kod bezpieczeństwa musi mieć conajmniej 3 lub 4 znaki.",
+    "message": "Kod bezpieczeństwa musi składać się z 3 lub 4 cyfr.",
     "description": "Validation message indicating that the security code must be 3 or 4 digits"
   },
   "details_security_code_too_long": {
@@ -220,11 +220,11 @@
     "description": "Warning message displayed when the security code has 4 digits but the detected card issuer requires 3 digits"
   },
   "details_secure_note_text_max_length": {
-    "message": "Notatka musi mieć mniej niż 16384 znaków.",
+    "message": "Notatka musi mieć mniej niż 16 384 znaki.",
     "description": "Validation message indicating the maximum length for the secure note text field"
   },
   "details_additional_info_max_length": {
-    "message": "Dodatkowe informacje muszą mieć mniej niż 16384 znaków.",
+    "message": "Dodatkowe informacje muszą mieć mniej niż 16 384 znaki.",
     "description": "Validation message indicating the maximum length for the additional info field"
   },
   "details_header_wifi": {
@@ -240,11 +240,11 @@
     "description": "Validation message indicating the maximum length for the SSID field"
   },
   "details_wifi_notes_max_length": {
-    "message": "Notatki muszą mieć mniej niż 16385 znaków.",
+    "message": "Notatki muszą mieć mniej niż 16 385 znaków.",
     "description": "Validation message indicating the maximum length for the Wi-Fi notes field"
   },
   "details_wifi_password_decrypt_error": {
-    "message": "Nie udało się odszyfrować hasła Wi-Fi. Synchronizuj rozszerzenie z aplikacją mobilną.",
+    "message": "Nie udało się odszyfrować hasła Wi-Fi. Zsynchronizuj ponownie rozszerzenie z aplikacją mobilną.",
     "description": "Error message displayed when decrypting the Wi-Fi password fails"
   },
   "details_wifi_show_qr": {

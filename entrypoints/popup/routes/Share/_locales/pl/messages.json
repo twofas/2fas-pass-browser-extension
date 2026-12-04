@@ -12,7 +12,7 @@
     "description": "Label for the link expiration time setting"
   },
   "share_expiration_desc": {
-    "message": "Jeśli link wygaśnie przed użyciem, będziesz musiał wygenerować nowy.",
+    "message": "Jeśli link wygaśnie przed użyciem, trzeba będzie wygenerować nowy.",
     "description": "Description for the link expiration time setting"
   },
   "share_expiry_5min": {
@@ -68,7 +68,7 @@
     "description": "Label for the share submit button"
   },
   "share_submitting": {
-    "message": "Udostępnianie...",
+    "message": "Udostępnianie…",
     "description": "Label for the share button while submitting"
   },
   "share_error_encrypt": {

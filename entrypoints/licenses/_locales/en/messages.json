@@ -4,7 +4,7 @@
     "description": "Page title of the open source licenses page"
   },
   "licenses_page_description": {
-    "message": "Open source libraries, tools and fonts used to build 2FAS Pass Browser Extension VERSION, with their full license texts.",
+    "message": "Open source libraries, tools and fonts used to build the 2FAS Pass Browser Extension VERSION, with their full license texts.",
     "description": "Description under the title of the open source licenses page; VERSION is the extension version"
   },
   "licenses_summary_label": {
