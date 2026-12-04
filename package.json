@@ -95,7 +95,7 @@
   },
   "resolutions": {
     "flatted": "^3.5.1",
-    "**/multimatch/minimatch": "^11.0.10",
+    "multimatch/minimatch": "^11.0.10",
     "node-forge": "^1.4.4",
     "js-yaml": "^4.3.2",
     "immutable": "^5.2.1",
@@ -104,7 +104,8 @@
     "shell-quote": "^1.12.0",
     "adm-zip": "^0.6.1",
     "tmp": "^0.2.7",
-    "**/node-notifier/uuid": "^14.0.3",
+    "node-notifier/uuid": "^14.0.3",
     "image-size": "^2.3.0"
-  }
+  },
+  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba"
 }
