@@ -31,12 +31,13 @@ const writeProjectFile = (relativePath, content = 'x') => {
  * Runs the module's zip:start hook against a fake WXT instance.
  * @param {Object} options - Options.
  * @param {boolean} options.zipSources - Whether the browser zips sources.
- * @return {Promise<string[]>} The resulting excludeSources list.
+ * @param {string} [options.mode] - Build mode.
+ * @return {Promise<Object>} The resulting zip config.
  */
-const runZipStart = async ({ zipSources }) => {
+const runZipStartConfig = async ({ zipSources, mode = 'production' }) => {
   const hooks = {};
   const wxt = {
-    config: { zip: { zipSources, sourcesRoot: root, excludeSources: ['**/node_modules'] } },
+    config: { mode, zip: { zipSources, sourcesRoot: root, excludeSources: ['**/node_modules'] } },
     hook: (name, callback) => {
       hooks[name] = callback;
     }
@@ -45,7 +46,18 @@ const runZipStart = async ({ zipSources }) => {
   excludeGitIgnoredSources.setup(wxt);
   await hooks['zip:start'](wxt);
 
-  return wxt.config.zip.excludeSources;
+  return wxt.config.zip;
+};
+
+/**
+ * Runs the module's zip:start hook against a fake WXT instance.
+ * @param {Object} options - Options passed to runZipStartConfig.
+ * @return {Promise<string[]>} The resulting excludeSources list.
+ */
+const runZipStart = async options => {
+  const zipConfig = await runZipStartConfig(options);
+
+  return zipConfig.excludeSources;
 };
 
 /**
@@ -134,5 +146,12 @@ describe('modules/2.excludeGitIgnoredSources', () => {
     const excludeSources = await runZipStart({ zipSources: false });
 
     expect(excludeSources).toEqual(['**/node_modules']);
+  });
+
+  it('skips the sources zip in development builds', async () => {
+    const zipConfig = await runZipStartConfig({ zipSources: true, mode: 'development' });
+
+    expect(zipConfig.zipSources).toBe(false);
+    expect(zipConfig.excludeSources).toEqual(['**/node_modules']);
   });
 });

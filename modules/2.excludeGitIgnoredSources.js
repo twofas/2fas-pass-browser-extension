@@ -49,6 +49,10 @@ const listGitIgnoredPaths = root => {
 export default defineWxtModule({
   setup (wxt) {
     wxt.hook('zip:start', wxt => {
+      if (wxt.config.mode === 'development') {
+        wxt.config.zip.zipSources = false;
+      }
+
       if (!wxt.config.zip.zipSources) {
         return;
       }
