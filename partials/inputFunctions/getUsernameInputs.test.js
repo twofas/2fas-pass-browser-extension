@@ -43,6 +43,7 @@ const makeInput = ({ type = 'text', name = '', id = '', order = 0 }) => ({
   id,
   order,
   getAttribute: () => null,
+  matches: () => true,
   compareDocumentPosition: other => (other.order > order ? 4 : 2),
   closest: () => null
 });

@@ -31,15 +31,25 @@ const getIgnoredTypes = () => {
 
 /**
 * Returns the combined username selector string, computed once and cached for the content script lifetime.
-* @return {string} The full username CSS selector.
+* The ignored types are not appended to every selector: with ~1700 selectors that made a selector of ~750 KB,
+* which took the CSS engine hundreds of milliseconds per query. They are checked on the matches instead
+* (isNotIgnoredType), which selects the same elements.
+* @return {string} The username CSS selector.
 */
 const getUserNameSelector = () => {
   if (cachedUserNameSelector === null) {
-    cachedUserNameSelector = userNameSelectors().map(selector => selector + getIgnoredTypes()).join(', ');
+    cachedUserNameSelector = userNameSelectors().join(', ');
   }
 
   return cachedUserNameSelector;
 };
+
+/**
+* Checks if an element is not excluded by the ignored input types.
+* @param {Element} element - The element to check.
+* @return {boolean} True if the element is not of an ignored type.
+*/
+const isNotIgnoredType = element => element.matches(`*${getIgnoredTypes()}`);
 
 /**
 * Filters out inputs that contain denied keywords in their name, id, or parent elements, password fields
@@ -134,7 +144,7 @@ const matchesUsernameInput = (input, labelMap) => {
 * @return {HTMLInputElement[]} The array of username input elements found.
 */
 const getUsernameInputsFromRoot = (rootNode, userNameSelector) => {
-  const userNameInputs = Array.from(rootNode.querySelectorAll(userNameSelector));
+  const userNameInputs = Array.from(rootNode.querySelectorAll(userNameSelector)).filter(isNotIgnoredType);
   const allInputs = rootNode.querySelectorAll(`input${getIgnoredTypes()}`);
   const labelMap = new Map();
 
