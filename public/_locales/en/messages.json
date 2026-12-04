@@ -8,7 +8,7 @@
     "description": "Error message displayed when the EXT_PLATFORM variable is not defined"
   },
   "error_general_setting": {
-    "message": "Error, changes couldn't be saved",
+    "message": "Error: changes couldn't be saved",
     "description": "Generic error message displayed when saving settings fails"
   },
   "error_getting_theme_value": {
@@ -20,7 +20,7 @@
     "description": "Error message displayed when retrieving the service key fails"
   },
   "error_auto_clear_clipboard_permission_denied": {
-    "message": "Permission to read clipboard denied. Auto clear clipboard feature disabled.",
+    "message": "Permission to read clipboard denied. Auto-clear clipboard feature disabled.",
     "description": "Error message displayed when clipboard read permission is denied"
   },
   "error_saving_extension_name": {
@@ -70,6 +70,10 @@
   "error_connection_error": {
     "message": "Connection error. Please check your Internet connection and try again.",
     "description": "Error message displayed when a connection error occurs"
+  },
+  "error_server_connection": {
+    "message": "Can't connect to the 2FAS server. Check your connection.",
+    "description": "Error message displayed when the extension cannot open a connection to the 2FAS server"
   },
   "error_error_message_copy_failed": {
     "message": "Failed to copy error message to clipboard.",
@@ -308,11 +312,11 @@
     "description": "Message for the notification when there is no active tab for autofill"
   },
   "notification_shortcut_autofill_internal_page_title": {
-    "message": "Browser Internal page",
+    "message": "Browser Internal Page",
     "description": "Title for the notification when autofill is attempted on a browser internal page"
   },
   "notification_shortcut_autofill_internal_page_message": {
-    "message": "Sorry, but we can't autofill on Browser Internal Pages",
+    "message": "Sorry, but we can't autofill on Browser Internal Pages.",
     "description": "Message shown when autofill isn't supported on browser internal pages"
   },
   "notification_settings_save_success": {
@@ -320,7 +324,7 @@
     "description": "Notification shown when settings are saved successfully"
   },
   "notification_idle_lock_premium_only": {
-    "message": "\"Only on restart\" is a premium feature. Upgrade to the unlimited plan in your mobile app.",
+    "message": "\"Only on restart\" is a premium feature. Upgrade to the Unlimited plan in your mobile app.",
     "description": "Notification message when the idle lock feature is unlimited plan only"
   },
   "notification_test_title": {
@@ -600,7 +604,7 @@
     "description": "Message displayed when no login items match the current domain in the context menu"
   },
   "background_contextMenuConfigured_add_account": {
-    "message": "Add account...",
+    "message": "Add account…",
     "description": "Option in the context menu to add a new account for the current domain"
   },
   "background_contextMenuConfigured_cards": {
@@ -608,7 +612,7 @@
     "description": "Submenu title for payment cards in the context menu"
   },
   "background_contextMenuNotConfigured_connect": {
-    "message": "Connect with the 2FAS Pass mobile app...",
+    "message": "Connect with the 2FAS Pass mobile app…",
     "description": "Option to connect the extension with the 2FAS Pass mobile app"
   },
   "background_get_browser_info_on": {
@@ -648,7 +652,7 @@
     "description": "Header asking if the user wants to save a new login item"
   },
   "content_save_prompt_update_header": {
-    "message": "Do you want to save the changes done to this Item?",
+    "message": "Do you want to save the changes made to this Item?",
     "description": "Header asking if the user wants to update an existing login item"
   },
   "content_save_prompt_don_t_ask": {
@@ -700,7 +704,7 @@
     "description": "Dropdown option to always autofill on this domain without asking"
   },
   "content_cross_domain_dialog_always_autofill_description": {
-    "message": "Allow autofill automatically on this page",
+    "message": "Always autofill on this page",
     "description": "Description for the always autofill dropdown option"
   },
   "content_cross_domain_dialog_never_autofill": {
@@ -752,7 +756,7 @@
     "description": "Subtitle on the left card indicating extension and mobile app work together"
   },
   "install_extension_requires_mobile": {
-    "message": "The extension requires \nthe 2FAS Pass mobile app.",
+    "message": "The extension requires\nthe 2FAS Pass mobile app.",
     "description": "Description explaining the mobile app requirement"
   },
   "install_dont_have_app": {
@@ -792,7 +796,7 @@
     "description": "The underlined word in step 2 heading, shown with decorative underline"
   },
   "install_step2_description": {
-    "message": "Complete the connection process in the 2FAS \nPass mobile app and start using it right away.",
+    "message": "Complete the connection process in the\n2FAS Pass mobile app and start using it right away.",
     "description": "Description text for step 2 explaining next steps"
   },
   "install_get_mobile_app": {
@@ -800,7 +804,7 @@
     "description": "Button label for downloading the mobile app"
   },
   "install_point_camera": {
-    "message": "Point camera at the QR Code",
+    "message": "Point the camera at the QR code",
     "description": "Tooltip text instructing the user to point their camera at the QR code"
   },
   "install_download_ios_app": {
@@ -816,7 +820,7 @@
     "description": "Page title of the open source licenses page"
   },
   "licenses_page_description": {
-    "message": "Open source libraries, tools and fonts used to build 2FAS Pass Browser Extension VERSION, with their full license texts.",
+    "message": "Open source libraries, tools and fonts used to build the 2FAS Pass Browser Extension VERSION, with their full license texts.",
     "description": "Description under the title of the open source licenses page; VERSION is the extension version"
   },
   "licenses_summary_label": {
@@ -1044,7 +1048,7 @@
     "description": "Header for the tooltip explaining the purpose of the Identicon"
   },
   "bottom_bar_security_icon_tooltip_text": {
-    "message": "Make sure you see it every time you use \nthe 2FAS Pass Browser Extension.",
+    "message": "Make sure you see it every time you use\nthe 2FAS Pass Browser Extension.",
     "description": "Reminds the user to verify their Identicon for security purposes"
   },
   "top_bar_locked": {
@@ -1084,7 +1088,7 @@
     "description": "Validation message displayed when the Card Name field exceeds 255 characters"
   },
   "add_new_validate_cardholder_length": {
-    "message": "Cardholder must be less than 256 characters.",
+    "message": "Cardholder name must be less than 256 characters.",
     "description": "Validation message displayed when the Cardholder field exceeds 255 characters"
   },
   "add_new_validate_card_number_invalid": {
@@ -1124,19 +1128,19 @@
     "description": "Label for the Wi-Fi security type dropdown in the add new Wi-Fi form"
   },
   "add_new_header_login": {
-    "message": "Adding a new Login to \n2FAS Pass",
+    "message": "Adding a new Login to\n2FAS Pass",
     "description": "Header for the section to add a new Login item"
   },
   "add_new_header_payment_card": {
-    "message": "Adding a new Payment Card to \n2FAS Pass",
+    "message": "Adding a new Payment Card to\n2FAS Pass",
     "description": "Header for the section to add a new Payment Card item"
   },
   "add_new_header_secure_note": {
-    "message": "Adding a new Secure Note to \n2FAS Pass",
+    "message": "Adding a new Secure Note to\n2FAS Pass",
     "description": "Header for the section to add a new Secure Note item"
   },
   "add_new_header_wifi": {
-    "message": "Adding a new Wi-Fi to \n2FAS Pass",
+    "message": "Adding a new Wi-Fi to\n2FAS Pass",
     "description": "Header for the section to add a new Wi-Fi item"
   },
   "add_new_subheader": {
@@ -1156,7 +1160,7 @@
     "description": "Explains the option to enter login and password in the browser extension and save it to the mobile app"
   },
   "blocked_text": {
-    "message": "This view is blocked. \nPlease use the external popup.",
+    "message": "This view is blocked.\nPlease use the external popup.",
     "description": "This view is blocked. Please use the external popup."
   },
   "blocked_button": {
@@ -1164,11 +1168,11 @@
     "description": "Button label to open the external popup."
   },
   "connect_header": {
-    "message": "Tap \"Connect\" in the 2FAS Pass mobile app to scan the QR Code.",
+    "message": "Tap \"Connect\" in the 2FAS Pass mobile app to scan the QR code.",
     "description": "Header instructing the user to tap Connect in the mobile app to scan the QR code"
   },
   "connect_description": {
-    "message": "Do this when you first launch the browser extension to securely connect it with your mobile app.",
+    "message": "Do this when you first launch the Browser Extension to securely connect it with your mobile app.",
     "description": "Explains the need to scan the QR code for secure access during each browser launch"
   },
   "connect_add_new_device": {
@@ -1176,7 +1180,7 @@
     "description": "Button text shown on the empty device select view that opens the QR code view"
   },
   "connect_connecting": {
-    "message": "Connecting...",
+    "message": "Connecting…",
     "description": "Message displayed while the connection process is ongoing"
   },
   "connect_connection_opened": {
@@ -1184,7 +1188,7 @@
     "description": "Message displayed when the connection is successfully opened"
   },
   "connect_push_cancelled": {
-    "message": "Connection cancelled in the mobile app.",
+    "message": "Connection canceled in the mobile app.",
     "description": "Message displayed when the connection is cancelled by the user from the mobile app"
   },
   "connect_device_select_header": {
@@ -1200,7 +1204,7 @@
     "description": "Button text for adding another device"
   },
   "connect_push_animation_description": {
-    "message": "To finish connecting, \nplease approve the request on your device.",
+    "message": "To finish connecting,\nplease approve the request on your device.",
     "description": "Description for the push notification animation"
   },
   "connect_push_trouble": {
@@ -1224,7 +1228,7 @@
     "description": "Header for the device new view when no devices are connected"
   },
   "connect_device_new_subtitle": {
-    "message": "Connect the browser extension with the 2FAS Pass mobile app",
+    "message": "Connect the Browser Extension with the 2FAS Pass mobile app",
     "description": "Subtitle explaining the purpose of connecting the extension with the mobile app"
   },
   "connect_device_new_connect_button": {
@@ -1260,11 +1264,11 @@
     "description": "Message indicating that the password is stored only in the user's Vault"
   },
   "details_password_decrypt_error": {
-    "message": "Decrypting password error. Please resync with your mobile app.",
+    "message": "Error decrypting password. Please resync with your mobile app.",
     "description": "Error message displayed when decrypting the password fails"
   },
   "details_secure_note_decrypt_error": {
-    "message": "Decrypting secure note error. Please resync with your mobile app.",
+    "message": "Error decrypting Secure Note. Please resync with your mobile app.",
     "description": "Error message displayed when decrypting the secure note fails"
   },
   "details_delete_header": {
@@ -1344,7 +1348,7 @@
     "description": "Title for the fetch highly secret data link"
   },
   "details_sif_not_fetched": {
-    "message": "This data is only available on your mobile app. Click the \"Fetch\" button at the top of this window to retrieve it.",
+    "message": "This data is only available in your mobile app. Click the \"Fetch\" button at the top of this window to retrieve it.",
     "description": "Message indicating that the highly secret data has not been fetched yet"
   },
   "details_notes_placeholder": {
@@ -1368,7 +1372,7 @@
     "description": "Label for the card number field in payment card details"
   },
   "details_card_number_decrypt_error": {
-    "message": "Decrypting card number error. Please resync with your mobile app.",
+    "message": "Error decrypting card number. Please resync with your mobile app.",
     "description": "Error message displayed when decrypting the card number fails"
   },
   "details_toggle_card_number_visibility": {
@@ -1380,7 +1384,7 @@
     "description": "Label for the expiration date field in payment card details"
   },
   "details_expiration_date_decrypt_error": {
-    "message": "Decrypting expiration date error.",
+    "message": "Error decrypting expiration date.",
     "description": "Error message displayed when decrypting the expiration date fails"
   },
   "details_toggle_expiration_date_visibility": {
@@ -1396,7 +1400,7 @@
     "description": "Label for the security code field in payment card details"
   },
   "details_security_code_decrypt_error": {
-    "message": "Decrypting security code error.",
+    "message": "Error decrypting security code.",
     "description": "Error message displayed when decrypting the security code fails"
   },
   "details_toggle_security_code_visibility": {
@@ -1408,7 +1412,7 @@
     "description": "Validation message indicating that the cardholder field is required"
   },
   "details_cardholder_max_length": {
-    "message": "Cardholder must be less than 256 characters.",
+    "message": "Cardholder name must be less than 256 characters.",
     "description": "Validation message indicating the maximum length for the cardholder field"
   },
   "details_cardholder_copied": {
@@ -1476,11 +1480,11 @@
     "description": "Validation message indicating the maximum length for the Wi-Fi notes field"
   },
   "details_wifi_password_decrypt_error": {
-    "message": "Decrypting Wi-Fi password error. Please resync with your mobile app.",
+    "message": "Error decrypting Wi-Fi password. Please resync with your mobile app.",
     "description": "Error message displayed when decrypting the Wi-Fi password fails"
   },
   "details_wifi_show_qr": {
-    "message": "Show QR Code",
+    "message": "Show QR code",
     "description": "Link to show Wi-Fi QR code for scanning"
   },
   "details_wifi_toggle_password_visibility": {
@@ -1547,12 +1551,20 @@
     "message": "Check your mobile device",
     "description": "Subheader explaining that the user should approve the request on their mobile phone"
   },
+  "fetch_push_open_app_header": {
+    "message": "Open the 2FAS Pass app\nto approve the request",
+    "description": "Header shown when the push notification could not be delivered and the user has to open the mobile app"
+  },
+  "fetch_push_open_app_subheader": {
+    "message": "The request is waiting in the app",
+    "description": "Subheader shown when the push notification could not be delivered; the request waits in the mobile app"
+  },
   "fetch_push_waiting_for_mobile": {
-    "message": "Waiting for mobile response...",
+    "message": "Waiting for mobile response…",
     "description": "Message displayed while waiting for a response from the mobile app"
   },
   "fetch_connection_error_header": {
-    "message": "Connection error! \nTry again later.",
+    "message": "Connection error!\nTry again later.",
     "description": "Error message displayed when there is a connection issue"
   },
   "fetch_token_unregistered_header": {
@@ -1560,7 +1572,7 @@
     "description": "Error message displayed when the FCM token is unregistered"
   },
   "fetch_connection_timeout_header": {
-    "message": "Timed out \ndue to inactivity.",
+    "message": "Timed out\ndue to inactivity.",
     "description": "Error message displayed when the connection times out due to inactivity"
   },
   "fetch_continue_updating_header": {
@@ -1608,7 +1620,7 @@
     "description": "Toast message displayed when a new login item is successfully added"
   },
   "fetch_new_login_added_t1_toast": {
-    "message": "New Item added in Tier 1 (only in the mobile app)",
+    "message": "New Top Secret Item added (available only in the mobile app)",
     "description": "Toast shown when a new login is added in tier 1, available only in the mobile app"
   },
   "fetch_new_login_added_in_another_vault_toast": {
@@ -1616,7 +1628,7 @@
     "description": "Toast shown when a new login is added in another vault"
   },
   "fetch_new_login_cancel_toast": {
-    "message": "Item adding canceled",
+    "message": "Adding Item canceled",
     "description": "Toast message displayed when the user cancels adding a new login item"
   },
   "fetch_generic_request_accept_toast": {
@@ -1652,7 +1664,7 @@
     "description": "Toast message displayed when the user cancels updating a login item"
   },
   "fetch_update_login_added_in_t1_toast": {
-    "message": "Item updated in tier 1 (only in mobile app)",
+    "message": "Top Secret Item updated (available only in the mobile app)",
     "description": "Toast shown when a login is updated in tier 1, available only in the mobile app"
   },
   "fetch_update_login_added_in_another_vault_toast": {
@@ -1696,7 +1708,7 @@
     "description": "Checkbox label for including special characters"
   },
   "password_generator_use_password": {
-    "message": "Use this Password",
+    "message": "Use this password",
     "description": "Button text to use the generated password"
   },
   "password_generator_password_too_short": {
@@ -1732,27 +1744,27 @@
     "description": "Firefox: numbered steps, one per line (separated by \\n). Keep the menu and setting names exactly as Firefox shows them."
   },
   "private_access_copy_info": {
-    "message": "If you don't want to allow it, copy the username and password from the list of items and paste them yourself.",
+    "message": "If you don't want to allow it, copy the username and password from the list of Items and paste them yourself.",
     "description": "Alternative shown below the steps: copy the credentials from the item list instead of allowing the extension."
   },
   "private_access_go_to_list": {
-    "message": "Go to the list of items",
+    "message": "Go to the list of Items",
     "description": "Button label that opens the list of items in the popup."
   },
   "settings_rate_us_chrome": {
-    "message": "Rate us in Chrome Web Store",
+    "message": "Rate us in the Chrome Web Store",
     "description": "Prompt to rate the extension in the Chrome Web Store"
   },
   "settings_rate_us_firefox": {
-    "message": "Rate us in Firefox Browser Add-ons",
+    "message": "Rate us in the Firefox Browser Add-ons",
     "description": "Prompt to rate the extension in Firefox Browser Add-ons"
   },
   "settings_rate_us_edge": {
-    "message": "Rate us in Microsoft Edge Add-ons",
+    "message": "Rate us in the Microsoft Edge Add-ons",
     "description": "Prompt to rate the extension in Microsoft Edge Add-ons"
   },
   "settings_rate_us_safari": {
-    "message": "Rate us in App Store",
+    "message": "Rate us in the App Store",
     "description": "Prompt to rate the extension in the App Store"
   },
   "settings_about_header": {
@@ -1760,11 +1772,11 @@
     "description": "Header for the about section in settings"
   },
   "settings_about_thank_you": {
-    "message": "Thank you for using 2FAS Pass, \na Source-available project with cybersecurity at its heart.",
+    "message": "Thank you for using 2FAS Pass,\na source-available project with cybersecurity at its heart.",
     "description": "Thank you message for users of the 2FAS Pass extension"
   },
   "settings_about_thank_you_subheader": {
-    "message": "We do not keep your data. \nWe have no servers.",
+    "message": "We do not keep your data.\nWe have no servers.",
     "description": "Subheader emphasizing the privacy and security of the extension"
   },
   "settings_about_thank_you_description": {
@@ -1876,7 +1888,7 @@
     "description": "Confirm button text in the remove domain confirmation dialog"
   },
   "settings_cross_domains_untrusted_description": {
-    "message": "Cross-domain autofill will never happen \nfor the following domains.",
+    "message": "Cross-domain autofill will never happen\nfor the following domains.",
     "description": "Explains that untrusted domains will always be blocked from cross-domain autofill"
   },
   "settings_cross_domains_untrusted_empty": {
@@ -2000,7 +2012,7 @@
     "description": "Title of the diagnostic logs settings page"
   },
   "settings_logs_description": {
-    "message": "Diagnostic logs help identify and fix issues in the extension.\nLogs never include passwords, notes, or other vault contents.\nThey only contain technical information needed for troubleshooting and may include item identifiers.",
+    "message": "Diagnostic logs help identify and fix issues in the extension.\nLogs never include passwords, notes, or other Vault contents.\nThey only contain technical information needed for troubleshooting and may include Item identifiers.",
     "description": "Explanation of what diagnostic logs contain and their purpose"
   },
   "settings_logs_send_to_team": {
@@ -2084,7 +2096,7 @@
     "description": "Tooltip explaining how to configure shortcuts in Firefox via browser settings"
   },
   "settings_push_native": {
-    "message": "Native Browser's Notifications",
+    "message": "Native browser notifications",
     "description": "Option to use the browser's native notification system"
   },
   "settings_push_custom": {
@@ -2096,7 +2108,7 @@
     "description": "Header for the notifications settings"
   },
   "settings_notifications_description": {
-    "message": "Choose a notification mechanism that will prompt you about communication between the 2FAS Pass mobile app and this browser extension.",
+    "message": "Choose a notification mechanism that will prompt you about communication between the 2FAS Pass mobile app and this Browser Extension.",
     "description": "Explains how to configure notifications for communication between the mobile app and extension"
   },
   "settings_notifications_send_test": {
@@ -2104,7 +2116,7 @@
     "description": "Button label to send a test notification"
   },
   "settings_allow_logs": {
-    "message": "Allow sending anonymous Crash logs",
+    "message": "Allow sending anonymous crash logs",
     "description": "Option to enable sending anonymous crash logs"
   },
   "settings_ext_name_label": {
@@ -2160,7 +2172,7 @@
     "description": "Button label to cancel the reset action"
   },
   "settings_excluded_domains_description": {
-    "message": "2FAS Pass will not suggest adding \nnew Items for the following domains.",
+    "message": "2FAS Pass will not suggest adding\nnew Items for the following domains.",
     "description": "Explains that excluded domains won't prompt for adding new logins"
   },
   "settings_excluded_domains_empty": {
@@ -2188,7 +2200,7 @@
     "description": "Validation message when trying to add a domain that is already in the ignored list"
   },
   "settings_excluded_domains_add_success": {
-    "message": "Successfully added domain to ignored list",
+    "message": "Successfully added domain to the ignored list",
     "description": "Message displayed when a domain is successfully added to the ignored list"
   },
   "settings_excluded_domains_add_domain_text": {
@@ -2228,11 +2240,11 @@
     "description": "Confirm button text in the remove domain confirmation dialog"
   },
   "settings_safe_browsing": {
-    "message": "Turn on \"Safe browsing\" in Chrome",
+    "message": "Turn on \"Safe Browsing\" in Chrome",
     "description": "Option to enable safe browsing in Chrome"
   },
   "settings_safe_browsing_reports": {
-    "message": "Send \"Safe browsing\" reports to Chrome",
+    "message": "Send \"Safe Browsing\" reports to Chrome",
     "description": "Option to send safe browsing reports to Chrome"
   },
   "settings_only_on_restart": {
@@ -2272,11 +2284,11 @@
     "description": "Description for configuring idle lock behavior"
   },
   "settings_idle_lock_premium_inactive": {
-    "message": "\"Only on restart\" requires the unlimited plan. Until your mobile app confirms it, the Browser Extension locks after MINUTES minutes of inactivity.",
+    "message": "\"Only on restart\" requires the Unlimited plan. Until your mobile app confirms it, the Browser Extension locks after MINUTES minutes of inactivity.",
     "description": "Hint shown when \"Only on restart\" is stored but no active unlimited plan is confirmed, so the idle lock falls back to MINUTES minutes"
   },
   "settings_idle_lock_tooltip_1": {
-    "message": "Autolock browser extensions when idle",
+    "message": "Auto-lock Browser Extension when idle",
     "description": "Tooltip explaining that the idle lock setting applies only to the extension"
   },
   "settings_idle_lock_tooltip_2": {
@@ -2288,7 +2300,7 @@
     "description": "Tooltip explaining that the idle lock function only applies to the extension"
   },
   "settings_auto_clear_clipboard_header": {
-    "message": "Auto clear clipboard",
+    "message": "Auto-clear clipboard",
     "description": "Header for the auto clear clipboard settings"
   },
   "settings_auto_clear_clipboard_description": {
@@ -2296,11 +2308,11 @@
     "description": "Description for configuring clipboard auto-clear behavior"
   },
   "settings_auto_clear_clipboard_tooltip_1": {
-    "message": "Auto Clear Clipboard",
+    "message": "Auto-clear clipboard",
     "description": "Tooltip explaining that the auto-clear setting applies only to data copied from the extension"
   },
   "settings_auto_clear_clipboard_tooltip_2": {
-    "message": "The \"Auto Clear Clipboard\" function automatically clears the clipboard contents after a specified period (can be changed above). This prevents the password from being permanently stored there.",
+    "message": "The \"Auto-clear clipboard\" function automatically clears the clipboard contents after a specified period (can be changed above). This prevents the password from being permanently stored there.",
     "description": "Tooltip clarifying that the auto-clear setting does not affect data copied from outside the extension"
   },
   "settings_auto_clear_clipboard_tooltip_3": {
@@ -2380,7 +2392,7 @@
     "description": "Expiration option: 30 days"
   },
   "share_one_time_access_title": {
-    "message": "One time access",
+    "message": "One-time access",
     "description": "Label for the one-time access toggle"
   },
   "share_one_time_access_desc": {
@@ -2408,7 +2420,7 @@
     "description": "Label for the share submit button"
   },
   "share_submitting": {
-    "message": "Sharing...",
+    "message": "Sharing…",
     "description": "Label for the share button while submitting"
   },
   "share_error_encrypt": {
@@ -2428,7 +2440,7 @@
     "description": "Error message when encrypted share data exceeds the maximum allowed size of 16384 bytes"
   },
   "share_error_nothing_to_share": {
-    "message": "This item has no data to share. Add some content first.",
+    "message": "This Item has no data to share. Add some content first.",
     "description": "Error message when trying to share a Secret item that has no shareable content beyond the name"
   },
   "share_feature_not_available": {
@@ -2436,23 +2448,23 @@
     "description": "Message when share feature cannot be used for the current item"
   },
   "share_import_header_login": {
-    "message": "Importing a Login to \n2FAS Pass",
+    "message": "Importing a Login to\n2FAS Pass",
     "description": "Header for importing a shared Login item"
   },
   "share_import_header_secure_note": {
-    "message": "Importing a Secure Note to \n2FAS Pass",
+    "message": "Importing a Secure Note to\n2FAS Pass",
     "description": "Header for importing a shared Secure Note item"
   },
   "share_import_header_payment_card": {
-    "message": "Importing a Payment Card to \n2FAS Pass",
+    "message": "Importing a Payment Card to\n2FAS Pass",
     "description": "Header for importing a shared Payment Card item"
   },
   "share_import_header_wifi": {
-    "message": "Importing a Wi-Fi to \n2FAS Pass",
+    "message": "Importing a Wi-Fi to\n2FAS Pass",
     "description": "Header for importing a shared Wi-Fi item"
   },
   "share_import_header_custom": {
-    "message": "Importing a Note to \n2FAS Pass",
+    "message": "Importing a Note to\n2FAS Pass",
     "description": "Header for importing a shared custom/text item"
   },
   "share_import_subheader": {
@@ -2484,7 +2496,7 @@
     "description": "Error message when decryption fails due to wrong password"
   },
   "share_import_loading": {
-    "message": "Decrypting shared data...",
+    "message": "Decrypting shared data…",
     "description": "Loading message while decrypting"
   },
   "share_import_fetch_error": {
@@ -2548,7 +2560,7 @@
     "description": "Label for expiration in share result summary"
   },
   "share_result_one_time": {
-    "message": "One time access",
+    "message": "One-time access",
     "description": "Label for one-time access in share result summary"
   },
   "share_result_password": {
@@ -2612,15 +2624,15 @@
     "description": "Message displayed when no username and password are found for autofill"
   },
   "this_tab_can_t_autofill": {
-    "message": "Browser Extension can't autofill. Copy the Item details and paste them manually.",
+    "message": "The Browser Extension can't autofill. Copy the Item details and paste them manually.",
     "description": "Message shown when autofill isn't possible, suggesting manual copy-paste"
   },
   "this_tab_can_t_autofill_t2": {
-    "message": "Browser Extension can't autofill. Fetch Item details and paste them manually.",
+    "message": "The Browser Extension can't autofill. Fetch Item details and paste them manually.",
     "description": "Message shown when autofill isn't possible, suggesting fetching details manually"
   },
   "this_tab_can_t_autofill_t2_failed": {
-    "message": "Browser Extension can't fully autofill the form.",
+    "message": "The Browser Extension can't fully autofill the form.",
     "description": "Message displayed when autofill operation fails or is incomplete"
   },
   "this_tab_can_t_find_inputs": {
@@ -2676,7 +2688,7 @@
     "description": "Message displayed when cardholder name is autofilled for a Highly Secret item that requires fetching card data from device"
   },
   "this_tab_autofill_no_card_data_available": {
-    "message": "Only cardholder name was available for autofill",
+    "message": "Only the cardholder name was available for autofill.",
     "description": "Message displayed when only cardholder name was autofilled because no encrypted card data exists"
   },
   "this_tab_autofill_partial": {
@@ -2700,11 +2712,11 @@
     "description": "Button label to forget the saved Wi-Fi password"
   },
   "this_tab_more_show_qr": {
-    "message": "Show Network QR Code",
+    "message": "Show Network QR code",
     "description": "Button label to show a QR code for the Wi-Fi network"
   },
   "this_tab_qr_dialog_title": {
-    "message": "Scan the QR Code to join",
+    "message": "Scan the QR code to join",
     "description": "Title text shown in the WiFi QR code dialog above the network name"
   },
   "this_tab_more_share": {
@@ -2804,7 +2816,7 @@
     "description": "Sort option for sorting items by least recently updated first"
   },
   "tags_info_text": {
-    "message": "Showing AMOUNT Items Tagged: TAG_NAME",
+    "message": "Showing AMOUNT Items tagged: TAG_NAME",
     "description": "Information text displaying the number of items with a specific tag"
   },
   "tags_info_clear_filter": {
@@ -2824,7 +2836,7 @@
     "description": "Tooltip for the update button"
   },
   "update_manual_required": {
-    "message": "Please update the extension manually from your browser's extension settings",
+    "message": "Please update the extension manually from your browser's extension settings.",
     "description": "Error message when automatic update is not available"
   },
   "login": {
@@ -2964,7 +2976,7 @@
     "description": "Label for multiple secure notes"
   },
   "secure_note_placeholder": {
-    "message": "Add the Note",
+    "message": "Add a note",
     "description": "Placeholder text for the secure note input field"
   },
   "secure_note_name": {

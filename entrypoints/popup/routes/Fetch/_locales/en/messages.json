@@ -7,6 +7,14 @@
     "message": "Check your mobile device",
     "description": "Subheader explaining that the user should approve the request on their mobile phone"
   },
+  "fetch_push_open_app_header": {
+    "message": "Open the 2FAS Pass app\nto approve the request",
+    "description": "Header shown when the push notification could not be delivered and the user has to open the mobile app"
+  },
+  "fetch_push_open_app_subheader": {
+    "message": "The request is waiting in the app",
+    "description": "Subheader shown when the push notification could not be delivered; the request waits in the mobile app"
+  },
   "fetch_push_waiting_for_mobile": {
     "message": "Waiting for mobile response…",
     "description": "Message displayed while waiting for a response from the mobile app"

@@ -19,7 +19,8 @@ import bgConnectOnMessage from './handlers/bgConnectOnMessage.js';
 import bgConnectOnClose from './handlers/bgConnectOnClose.js';
 import bgFetchOnMessage from './handlers/bgFetchOnMessage.js';
 import bgFetchOnClose from './handlers/bgFetchOnClose.js';
-import { saveWsSession, loadWsSession, clearWsSession, bumpWsSessionActivity, markWsSessionConversation } from './wsSessionPersistence.js';
+import { saveWsSession, loadWsSession, clearWsSession, bumpWsSessionActivity, markWsSessionConversation, markWsSessionOpenAppRequired } from './wsSessionPersistence.js';
+import isPushNotDelivered from './utils/isPushNotDelivered.js';
 import { startKeepalive, stopKeepalive } from './connect/keepalive.js';
 import { startSelfTick, stopSelfTick } from './selfTick.js';
 import { noteSavePromptRequestStart } from '../utils/savePrompt/isSavePromptRequestActive';
@@ -173,7 +174,7 @@ const startConnectPush = async deviceId => {
 
   wsState.deviceName = device?.name || null;
 
-  wsNotify('stateChange', { active: true, connectView: wsState.connectView, deviceName: wsState.deviceName });
+  wsNotify('stateChange', { active: true, connectView: wsState.connectView, deviceName: wsState.deviceName, openAppRequired: false });
 
   try {
     await generateSessionKeysNonces();
@@ -236,6 +237,13 @@ const startConnectPush = async deviceId => {
       cancelCurrentAction();
       return { status: 'error', message: getMessage('fetch_token_unregistered_header') };
     }
+
+    if (isPushNotDelivered(json) && wsState.active && wsState.type === 'connect_push') {
+      wsState.openAppRequired = true;
+      await markWsSessionOpenAppRequired();
+      logger.info(LOGGER_CONSTANTS.CATEGORIES.WS, 'WsManager - push not delivered, waiting for the app to be opened', { fcmStatus: json.fcmStatus });
+      wsNotify('stateChange', { openAppRequired: true });
+    }
   } catch (e) {
     if (!wsState.active && wsState.type === null) {
       return { status: 'cancelled' };
@@ -272,7 +280,7 @@ const startFetch = async (fetchAction, fetchData, from) => {
     wsState.fetchState = 0; // FETCH_STATE.PUSH_NOTIFICATION
   }
 
-  wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchAction: wsState.fetchAction });
+  wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchAction: wsState.fetchAction, openAppRequired: false });
 
   let device, sessionId, timestamp, sigPush;
 
@@ -342,6 +350,7 @@ const startFetch = async (fetchAction, fetchData, from) => {
     wsState.fetchLocationState.data.notificationId = json?.notificationId;
     wsState.fetchLocationState.notificationId = json?.notificationId;
     wsState._socketData.state = wsState.fetchLocationState;
+    wsState.openAppRequired = isPushNotDelivered(json);
 
     await saveWsSession({
       type: 'fetch',
@@ -349,7 +358,8 @@ const startFetch = async (fetchAction, fetchData, from) => {
       deviceId: device.id,
       fetchAction: wsState.fetchAction,
       fetchLocationState: wsState.fetchLocationState,
-      socketData: { uuid: wsState._socketData.uuid, path: null, action: null }
+      socketData: { uuid: wsState._socketData.uuid, path: null, action: null },
+      openAppRequired: wsState.openAppRequired
     });
 
     if (json?.error === 'UNREGISTERED') {
@@ -358,6 +368,11 @@ const startFetch = async (fetchAction, fetchData, from) => {
       wsState.fetchErrorText = getMessage('fetch_token_unregistered_header');
       wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchErrorText: wsState.fetchErrorText });
       return { status: 'ok', state: getPublicState() };
+    }
+
+    if (wsState.openAppRequired) {
+      logger.info(LOGGER_CONSTANTS.CATEGORIES.WS, 'WsManager - push not delivered, waiting for the app to be opened', { fcmStatus: json.fcmStatus });
+      wsNotify('stateChange', { openAppRequired: true });
     }
   } catch (e) {
     cancelCurrentAction();
@@ -390,7 +405,7 @@ const cancelCurrentAction = async () => {
   await clearWsSession();
   await stopKeepalive();
   stopSelfTick();
-  wsNotify('stateChange', { active: false, connectView: null });
+  wsNotify('stateChange', { active: false, connectView: null, openAppRequired: false });
 
   return { status: 'ok' };
 };
@@ -512,6 +527,7 @@ const resumeConnectPush = async descriptor => {
   wsState.active = true;
   wsState.connectView = CONNECT_VIEWS.PushSent;
   wsState.deviceName = descriptor.deviceName;
+  wsState.openAppRequired = descriptor.openAppRequired === true;
   wsState._ephemeralData = descriptor.ephemeralData;
   wsState._socketData = { uuid: descriptor.socketData.uuid, path: descriptor.socketData.path, action: descriptor.socketData.action };
 
@@ -529,7 +545,7 @@ const resumeConnectPush = async descriptor => {
   await bumpWsSessionActivity();
   await startKeepalive();
   startSelfTick();
-  wsNotify('stateChange', { active: true, connectView: wsState.connectView, deviceName: wsState.deviceName });
+  wsNotify('stateChange', { active: true, connectView: wsState.connectView, deviceName: wsState.deviceName, openAppRequired: wsState.openAppRequired });
   logger.info(LOGGER_CONSTANTS.CATEGORIES.WS, 'WsManager - resumed push session after SW wake');
   return { status: 'ok', state: getPublicState() };
 };
@@ -559,6 +575,7 @@ const resumeFetch = async descriptor => {
   wsState.fetchAction = descriptor.fetchAction;
   wsState.fetchLocationState = descriptor.fetchLocationState;
   wsState.fetchState = descriptor.fetchAction === PULL_REQUEST_TYPES.UPDATE_DATA ? 3 : 0; // FETCH_STATE.CONTINUE_UPDATE : FETCH_STATE.PUSH_NOTIFICATION
+  wsState.openAppRequired = descriptor.openAppRequired === true;
   wsState._socketData = { uuid: crypto.randomUUID(), state: descriptor.fetchLocationState, device };
 
   // The push already delivered to the phone references the sessionID minted at
@@ -579,11 +596,12 @@ const resumeFetch = async descriptor => {
     fetchAction: wsState.fetchAction,
     fetchLocationState: wsState.fetchLocationState,
     socketData: { uuid: wsState._socketData.uuid, path: null, action: null },
-    savedAt: descriptor.savedAt
+    savedAt: descriptor.savedAt,
+    openAppRequired: wsState.openAppRequired
   });
   await startKeepalive();
   startSelfTick();
-  wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchAction: wsState.fetchAction });
+  wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchAction: wsState.fetchAction, openAppRequired: wsState.openAppRequired });
   logger.info(LOGGER_CONSTANTS.CATEGORIES.WS, 'WsManager - resumed fetch session after SW wake');
   return { status: 'ok', state: getPublicState() };
 };

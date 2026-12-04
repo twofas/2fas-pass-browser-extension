@@ -13,7 +13,9 @@ import updateDeviceUpdatedAt from './updateDeviceUpdatedAt';
 * @async
 * @param {Object} device - The device object to send the notification to.
 * @param {Object} [data={}] - The data to include in the notification.
-* @return {Promise<Object>} The response from the push notification service.
+* The server queues the notification even when the push message fails (`queueOnPushError`);
+* the response then has `fcmStatus: 'failed'` and the mobile app fetches the request when opened.
+* @return {Promise<Object>} The response from the push notification service (`notificationId`, `fcmStatus`, `fcmError`).
 */
 const sendPush = async (device, data = {}) => {
   if (!device || !device.id || !device?.uuid) {
@@ -58,6 +60,7 @@ const sendPush = async (device, data = {}) => {
   if (device?.fcmToken && device?.fcmToken?.length > 0 && device?.platform && device?.platform?.length > 0) {
     body.fcmToken = Base64ToString(device.fcmToken);
     body.fcmTargetType = device.platform;
+    body.queueOnPushError = true;
   }
 
   let response;

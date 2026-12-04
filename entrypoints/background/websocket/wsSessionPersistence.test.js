@@ -21,7 +21,7 @@ vi.mock('@/partials/functions/decryptValueFromTransmission', () => ({
 }));
 
 import decryptValueFromTransmission from '@/partials/functions/decryptValueFromTransmission';
-import { saveWsSession, loadWsSession, clearWsSession, bumpWsSessionActivity, markWsSessionConversation } from './wsSessionPersistence.js';
+import { saveWsSession, loadWsSession, clearWsSession, bumpWsSessionActivity, markWsSessionConversation, markWsSessionOpenAppRequired } from './wsSessionPersistence.js';
 
 const RESUME_KEY = 'session:wsSessionResume';
 
@@ -124,6 +124,25 @@ describe('wsSessionPersistence', () => {
     await storage.setItem(RESUME_KEY, `enc:${JSON.stringify({ version: 2, type: 'fetch', sessionID: 'x', lastActivityAt: Date.now() })}`);
     await expect(loadWsSession()).resolves.toBeNull();
     await expect(storage.getItem(RESUME_KEY)).resolves.toBeNull();
+  });
+
+  it('saves openAppRequired only when it is true', async () => {
+    await saveWsSession({ ...pushSession, openAppRequired: true });
+    await expect(loadWsSession()).resolves.toMatchObject({ descriptor: { openAppRequired: true } });
+
+    await saveWsSession({ ...pushSession, openAppRequired: 'yes' });
+    await expect(loadWsSession()).resolves.toMatchObject({ descriptor: { openAppRequired: false } });
+  });
+
+  it('markWsSessionOpenAppRequired sets the flag and keeps savedAt', async () => {
+    await saveWsSession(pushSession);
+    vi.setSystemTime(new Date('2026-07-23T09:00:30Z'));
+    await expect(markWsSessionOpenAppRequired()).resolves.toBe(true);
+
+    const loaded = await loadWsSession();
+    expect(loaded.descriptor.openAppRequired).toBe(true);
+    expect(loaded.descriptor.phase).toBe('awaiting_mobile');
+    expect(loaded.descriptor.savedAt).toBe(new Date('2026-07-23T09:00:00Z').getTime());
   });
 
   it('markWsSessionConversation flips phase and bumps activity', async () => {

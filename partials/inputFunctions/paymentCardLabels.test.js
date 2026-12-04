@@ -84,7 +84,7 @@ describe('paymentCardLabels', () => {
     it.each([
       'Name on card', 'Name auf der Karte', 'Nombre en la tarjeta', 'Nom sur la carte', 'Titolare carta', 'Nome no cartão',
       'Имя на карте', 'カード上の名前', '卡片上的姓名', '信用卡上的姓名', '카드상의 이름', 'Nama pada kartu', 'Name des Karteninhabers',
-      'Kartenbesitzer', 'Właściciel karty', 'Imię i nazwisko posiadacza karty'
+      'Kartenbesitzer', 'Inhabername eingeben', 'Właściciel karty', 'Imię i nazwisko posiadacza karty'
     ])('classifies "%s" as the cardholder name', label => {
       expect(classifyLabel(label)).toBe('holder');
     });
@@ -174,6 +174,10 @@ describe('paymentCardLabels', () => {
       'Phone number', 'Verification code', 'Your experience', 'Date of birth', 'Account type', 'Card', 'Number', 'Month', 'Year',
       'Numer telefonu', 'Kod pocztowy', 'Karta', 'Data', 'Rok'
     ])('does not classify the generic label "%s"', label => {
+      expect(classifyLabel(label)).toBeNull();
+    });
+
+    it.each(['Kontoinhabername', 'Name des Kontoinhabers', 'Inhaber'])('does not take the account holder label "%s" for the cardholder name', label => {
       expect(classifyLabel(label)).toBeNull();
     });
 

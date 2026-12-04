@@ -19,6 +19,8 @@ const wsState = {
   fetchAction: null,
   fetchLocationState: null,
 
+  openAppRequired: false,
+
   pendingToasts: [],
   pendingNavigation: null,
 
@@ -39,6 +41,7 @@ const getPublicState = () => ({
   fetchErrorText: wsState.fetchErrorText,
   fetchAction: wsState.fetchAction,
   fetchLocationState: wsState.fetchLocationState,
+  openAppRequired: wsState.openAppRequired,
 });
 
 const resetState = () => {
@@ -53,6 +56,7 @@ const resetState = () => {
   wsState.fetchErrorText = null;
   wsState.fetchAction = null;
   wsState.fetchLocationState = null;
+  wsState.openAppRequired = false;
   wsState.pendingToasts = [];
   wsState.pendingNavigation = null;
   wsState._ephemeralData = null;
