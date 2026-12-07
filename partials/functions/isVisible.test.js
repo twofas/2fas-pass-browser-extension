@@ -331,4 +331,67 @@ describe('isVisible', () => {
       expect(isVisible(target)).toBe(false);
     });
   });
+
+  describe('in-flow elements inside a positioned ancestor (e.g. a fixed modal)', () => {
+    // A login modal rendered as position:fixed inside zero-height page wrappers that clip their
+    // overflow (overflow:clip / a fixed scroll lock with overflow:hidden). The inputs themselves
+    // are static, but their fixed ancestor escapes the wrappers' clipping, so the wrappers above
+    // it must not hide them.
+    const mountInFixedModal = modalPosition => {
+      document.body.innerHTML = `
+        <div id="scroll-lock" style="position: fixed; overflow-x: hidden; overflow-y: hidden">
+          <div id="page-body" style="overflow-x: clip; overflow-y: clip">
+            <div id="modal" style="position: ${modalPosition}; overflow-x: auto; overflow-y: auto">
+              <form><input id="target" /></form>
+            </div>
+          </div>
+        </div>`;
+      const scrollLock = document.getElementById('scroll-lock');
+      const pageBody = document.getElementById('page-body');
+      const modal = document.getElementById('modal');
+      const target = document.getElementById('target');
+      setRect(scrollLock, rect(667, 0, { top: 0, left: 0, right: 667, bottom: 0 }));
+      defineProps(scrollLock, { clientWidth: 667, clientHeight: 0, scrollWidth: 667, scrollHeight: 24, scrollLeft: 0, scrollTop: 0 });
+      setRect(pageBody, rect(667, 0, { top: 0, left: 0, right: 667, bottom: 0 }));
+      defineProps(pageBody, { clientWidth: 667, clientHeight: 0, scrollWidth: 667, scrollHeight: 0, scrollLeft: 0, scrollTop: 0 });
+      setRect(modal, rect(368, 506, { top: 177, left: 149, right: 517, bottom: 683 }));
+      defineProps(modal, { clientWidth: 368, clientHeight: 506, scrollWidth: 368, scrollHeight: 506, scrollLeft: 0, scrollTop: 0 });
+      setRect(target, rect(296, 48, { top: 321, left: 185, right: 481, bottom: 369 }));
+      target.checkVisibility = () => true;
+
+      return { target, modal };
+    };
+
+    it('stays visible inside a position:fixed modal under zero-height clipping wrappers', () => {
+      const { target } = mountInFixedModal('fixed');
+
+      expect(isVisible(target)).toBe(true);
+    });
+
+    it('stays visible inside a position:absolute modal under zero-height clipping wrappers', () => {
+      const { target } = mountInFixedModal('absolute');
+
+      expect(isVisible(target)).toBe(true);
+    });
+
+    it('is still hidden when scrolled out of reach inside the fixed modal itself', () => {
+      const { target } = mountInFixedModal('fixed');
+      setRect(target, rect(296, 48, { top: 2000, left: 185, right: 481, bottom: 2048 }));
+
+      expect(isVisible(target)).toBe(false);
+    });
+
+    it('is still hidden when a static wrapper between the input and the modal clips it', () => {
+      const { target, modal } = mountInFixedModal('fixed');
+      const wrapper = document.createElement('div');
+      wrapper.style.overflowX = 'hidden';
+      wrapper.style.overflowY = 'hidden';
+      modal.firstElementChild.replaceWith(wrapper);
+      wrapper.append(target.closest('form'));
+      setRect(wrapper, rect(368, 0, { top: 200, left: 149, right: 517, bottom: 200 }));
+      defineProps(wrapper, { clientWidth: 368, clientHeight: 0, scrollWidth: 368, scrollHeight: 0, scrollLeft: 0, scrollTop: 0 });
+
+      expect(isVisible(target)).toBe(false);
+    });
+  });
 });

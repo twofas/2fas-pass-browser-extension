@@ -7,29 +7,38 @@
 import { decryptValueFromTransmission } from '@/partials/functions';
 
 /**
-* Unwraps an autofill password that was kept encrypted with the local key while it sat in
-* session storage (finding #5). When the target page lacks crypto.subtle the content script
-* cannot decrypt the value itself, so the password must be handed over as plaintext — this
-* restores it just before transmission. When the page can decrypt (cryptoAvailable), the
-* password stays encrypted and is forwarded untouched, so this is a no-op.
-* Mutates actionData in place: replaces the password with plaintext and drops the marker.
+* Unwraps an autofill password — and the characters for masked password fields (maskedPassword) — that were kept
+* encrypted with the local key while they sat in session storage (finding #5). When the target page lacks
+* crypto.subtle the content script cannot decrypt the values itself, so they must be handed over as plaintext — this
+* restores them just before transmission. When the page can decrypt (cryptoAvailable), the values stay encrypted and
+* are forwarded untouched, so this is a no-op.
+* Mutates actionData in place: replaces the values with plaintext and drops the markers.
 * @async
 * @param {Object} actionData - The autofill action data loaded from session storage.
 * @return {Promise<{status: string}>} 'ok' when nothing was needed or the unwrap succeeded, 'error' otherwise.
 */
 const restoreActionDataPassword = async actionData => {
-  if (!actionData?.passwordEncryptedAtRest) {
-    return { status: 'ok' };
+  if (actionData?.passwordEncryptedAtRest) {
+    const result = await decryptValueFromTransmission(actionData.password);
+
+    if (result.status !== 'ok') {
+      return { status: 'error' };
+    }
+
+    actionData.password = result.data;
+    delete actionData.passwordEncryptedAtRest;
   }
 
-  const result = await decryptValueFromTransmission(actionData.password);
+  if (actionData?.maskedPasswordEncryptedAtRest) {
+    const result = await decryptValueFromTransmission(actionData.maskedPassword);
 
-  if (result.status !== 'ok') {
-    return { status: 'error' };
+    if (result.status !== 'ok') {
+      return { status: 'error' };
+    }
+
+    actionData.maskedPassword = result.data;
+    delete actionData.maskedPasswordEncryptedAtRest;
   }
-
-  actionData.password = result.data;
-  delete actionData.passwordEncryptedAtRest;
 
   return { status: 'ok' };
 };

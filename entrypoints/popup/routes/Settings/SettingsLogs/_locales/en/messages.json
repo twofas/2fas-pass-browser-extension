@@ -8,7 +8,7 @@
     "description": "Title of the diagnostic logs settings page"
   },
   "settings_logs_description": {
-    "message": "Diagnostic logs help identify and fix issues in the extension.\nLogs never include passwords, notes, or other vault contents.\nThey only contain technical information needed for troubleshooting and may include item identifiers.",
+    "message": "Diagnostic logs help identify and fix issues in the extension.\nLogs never include passwords, notes, or other Vault contents.\nThey only contain technical information needed for troubleshooting and may include Item identifiers.",
     "description": "Explanation of what diagnostic logs contain and their purpose"
   },
   "settings_logs_send_to_team": {

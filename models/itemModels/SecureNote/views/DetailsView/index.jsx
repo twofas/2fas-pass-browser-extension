@@ -13,7 +13,7 @@ import { Form } from 'react-final-form';
 import usePopupState from '@/entrypoints/popup/store/popupState/usePopupState';
 import SecureNote from '@/models/itemModels/SecureNote';
 import { PULL_REQUEST_TYPES } from '@/constants';
-import trimNote from '@/partials/functions/trimNote';
+import validateSecureNoteDetails from './functions/validateSecureNoteDetails';
 import { useI18n } from '@/partials/context/I18nContext';
 
 const Name = lazy(() => import('@/entrypoints/popup/routes/Details/components/Name'));
@@ -56,34 +56,7 @@ function SecureNoteDetailsView(props) {
   };
 
   const validate = values => {
-    const errors = {};
-
-    if (!values?.content?.name?.trim()) {
-      errors.name = getMessage('details_name_required');
-    } else if (values.content.name.trim().length > 255) {
-      errors.name = getMessage('details_name_max_length');
-    }
-
-    if (data.sifEditable) {
-      const tempText = values?.editedSif || '';
-
-      if (trimNote(tempText).length > 16384) {
-        if (errors?.content === undefined) {
-          errors.content = {};
-        }
-
-        errors.content.s_text = getMessage('details_secure_note_text_max_length');
-      }
-    }
-
-    if (values?.content?.additionalInfo && trimNote(values.content.additionalInfo).length > 16384) {
-      if (errors?.content === undefined) {
-        errors.content = {};
-      }
-
-      errors.content.additionalInfo = getMessage('details_additional_info_max_length');
-    }
-
+    const errors = validateSecureNoteDetails(values, data, getMessage);
     const firstError = getFirstError(errors);
 
     if (firstError) {

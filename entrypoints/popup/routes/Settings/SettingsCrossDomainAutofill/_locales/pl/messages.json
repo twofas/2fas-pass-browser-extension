@@ -16,7 +16,7 @@
     "description": "Tab label for the never autofill (untrusted) domains list"
   },
   "settings_cross_domains_description": {
-    "message": "Potwierdzenie autouzupełniania w zewnętrznych domenach\nbędzie pominięte dla następujących domen.",
+    "message": "Potwierdzenie autouzupełniania w zewnętrznych domenach zostanie pominięte dla następujących domen, a pola zostaną wypełnione automatycznie.",
     "description": "Explains that trusted domains won't show cross-domain confirmation prompts"
   },
   "settings_cross_domains_empty": {
@@ -128,7 +128,7 @@
     "description": "Title for the button to submit a new domain to the untrusted list"
   },
   "settings_cross_domains_untrusted_add_cancel_title": {
-    "message": "Anuluj blokowanie tej domeny",
+    "message": "Przestań blokować tę domenę",
     "description": "Title for the button to cancel blocking a new domain"
   },
   "settings_cross_domains_untrusted_remove_dialog_message": {

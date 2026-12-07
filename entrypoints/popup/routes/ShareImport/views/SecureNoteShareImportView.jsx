@@ -15,6 +15,7 @@ import usePopupState from '../../../store/popupState/usePopupState';
 import SecureNote from '@/models/itemModels/SecureNote';
 import { PULL_REQUEST_TYPES } from '@/constants';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong, limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 function SecureNoteShareImportView () {
   const { getMessage } = useI18n();
@@ -29,7 +30,7 @@ function SecureNoteShareImportView () {
       return false;
     }
 
-    return name.trim().length > 255;
+    return isItemTextTooLong(name);
   }, [data?.name]);
 
   const validate = useCallback(values => {
@@ -37,7 +38,7 @@ function SecureNoteShareImportView () {
 
     if (!values?.name?.trim()) {
       errors.name = getMessage('share_import_name_required');
-    } else if (values.name.trim().length > 255) {
+    } else if (isItemTextTooLong(values.name)) {
       errors.name = getMessage('share_import_name_max_length');
     }
 
@@ -112,6 +113,7 @@ function SecureNoteShareImportView () {
                   autoComplete='off'
                   autoCapitalize='off'
                   onChange={e => {
+                    limitInputCharacters(e.target);
                     input.onChange(e);
                     setData('name', e.target.value);
                   }}

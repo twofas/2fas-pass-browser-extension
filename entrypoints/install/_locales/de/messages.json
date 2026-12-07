@@ -4,11 +4,11 @@
     "description": "Prompt asking the user to pin the browser extension to the toolbar"
   },
   "install_made_to_work_together": {
-    "message": "DAFÜR GEMACHT, ZUSAMMENZUARBEITEN.",
+    "message": "DAFÜR GEMACHT, ZUSAMMENZUARBEITEN",
     "description": "Subtitle on the left card indicating extension and mobile app work together"
   },
   "install_extension_requires_mobile": {
-    "message": "Die Erweiterung benötigt die \n2FAS Pass-Mobil-App.",
+    "message": "Die Erweiterung benötigt die \nmobile 2FAS Pass App.",
     "description": "Description explaining the mobile app requirement"
   },
   "install_dont_have_app": {
@@ -20,15 +20,15 @@
     "description": "Call to action to download the mobile app"
   },
   "install_step1_heading": {
-    "message": "Verankere die 2FAS Pass-Browsererweiterung in deiner Browser-Symbolleiste\n\n",
+    "message": "Pinne die 2FAS Pass Browser-Erweiterung an deine Browser-Symbolleiste",
     "description": "Main heading for step 1 asking user to pin the extension"
   },
   "install_step1_instruction_part1": {
-    "message": "Klicke auf das Puzzel-Symbol",
+    "message": "Klicke auf das Puzzle-Symbol",
     "description": "First part of the pinning instruction, before the puzzle icon"
   },
   "install_step1_instruction_part2": {
-    "message": "in der oberen rechten Ecke deines Browsers. Suche nach 2FAS Pass und klicke auf das Pin-Symbol.",
+    "message": "in der oberen rechten Ecke deines Browsers. Suche nach 2FAS Pass und klicke auf das Pin-Symbol",
     "description": "Second part of the pinning instruction, between puzzle and pin icons"
   },
   "install_i_have_pinned_it": {
@@ -36,7 +36,7 @@
     "description": "Primary button label confirming user has pinned the extension"
   },
   "install_skip_for_now": {
-    "message": "FÜR JETZT ÜBERSPRINGEN",
+    "message": "ÜBERSPRINGEN",
     "description": "Secondary button to skip pinning step"
   },
   "install_step2_heading_before": {
@@ -52,7 +52,7 @@
     "description": "Description text for step 2 explaining next steps"
   },
   "install_get_mobile_app": {
-    "message": "Lade die App herunter",
+    "message": "App herunterladen",
     "description": "Button label for downloading the mobile app"
   },
   "install_point_camera": {

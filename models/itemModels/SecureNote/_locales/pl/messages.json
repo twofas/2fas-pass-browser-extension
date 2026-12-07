@@ -32,11 +32,11 @@
     "description": "Validation message indicating that the secure note title exceeds the maximum length"
   },
   "secure_note_text_max_length": {
-    "message": "Notatka musi mieć mniej niż 16384 znaków.",
+    "message": "Notatka musi mieć mniej niż 16 384 znaki.",
     "description": "Validation message indicating that the secure note text exceeds the maximum length"
   },
   "placeholder_secure_note": {
-    "message": "Wpisz bezpieczną notatkę",
+    "message": "Wpisz notatkę",
     "description": "Placeholder text for the Secure Note text input field"
   },
   "placeholder_secure_note_empty": {

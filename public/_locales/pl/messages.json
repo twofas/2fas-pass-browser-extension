@@ -56,7 +56,7 @@
     "description": "Error shown when the mobile device disconnects"
   },
   "error_timeout": {
-    "message": "Przekroczono limit czasu połączenia.",
+    "message": "Przekroczono limit czasu z powodu braku aktywności.",
     "description": "Error message displayed when an operation times out due to inactivity"
   },
   "error_feature_wrong_data": {
@@ -70,6 +70,10 @@
   "error_connection_error": {
     "message": "Błąd połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.",
     "description": "Error message displayed when a connection error occurs"
+  },
+  "error_server_connection": {
+    "message": "Nie można połączyć z serwerem 2FAS. Sprawdź połączenie.",
+    "description": "Error message displayed when the extension cannot open a connection to the 2FAS server"
   },
   "error_error_message_copy_failed": {
     "message": "Nie udało się skopiować treści błędu do schowka.",
@@ -152,7 +156,7 @@
     "description": "Option to autogenerate a password in the mobile app"
   },
   "set_login_and_password_in_the_mobile_app": {
-    "message": "Ustaw użytkownika i hasło w aplikacji mobilnej",
+    "message": "Ustaw nazwę użytkownika i hasło w aplikacji mobilnej",
     "description": "Instruction to set login and password in the mobile app"
   },
   "reload": {
@@ -172,7 +176,7 @@
     "description": "Label for displaying the version of the extension"
   },
   "back": {
-    "message": "Cofnij",
+    "message": "Wstecz",
     "description": "Button label to navigate to the previous page or step"
   },
   "advanced": {
@@ -260,7 +264,7 @@
     "description": "Label for the sync functionality"
   },
   "sync_title": {
-    "message": "Synchronizuj z aplikacją mobilną 2FAS Pass.",
+    "message": "Synchronizuj z aplikacją mobilną 2FAS Pass",
     "description": "Title for the sync data section"
   },
   "ssh_key": {
@@ -320,7 +324,7 @@
     "description": "Notification shown when settings are saved successfully"
   },
   "notification_idle_lock_premium_only": {
-    "message": "Opcja „Tylko przy ponownym uruchomieniu” jest funkcją premium. Ulepsz plan do unlimited w aplikacji mobilnej.",
+    "message": "Opcja „Tylko po restarcie” jest funkcją premium. Przejdź na plan Unlimited w aplikacji mobilnej.",
     "description": "Notification message when the idle lock feature is unlimited plan only"
   },
   "notification_test_title": {
@@ -362,6 +366,10 @@
   "notification_autofill_failed_open_popup": {
     "message": "Otwórz popup, aby ręcznie skopiować niewypełnione dane",
     "description": "Message for the notification when autofill failed, suggesting to open popup for manual copy"
+  },
+  "notification_send_autofill_to_tab_password_not_filled_message": {
+    "message": "Zapisane hasło nie pasuje do pól hasła na tej stronie. Wpisz je ręcznie.",
+    "description": "Message for the notification when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   },
   "placeholder_name": {
     "message": "Wpisz nazwę elementu",
@@ -596,7 +604,7 @@
     "description": "Message displayed when no login items match the current domain in the context menu"
   },
   "background_contextMenuConfigured_add_account": {
-    "message": "Dodaj konto...",
+    "message": "Dodaj konto…",
     "description": "Option in the context menu to add a new account for the current domain"
   },
   "background_contextMenuConfigured_cards": {
@@ -604,7 +612,7 @@
     "description": "Submenu title for payment cards in the context menu"
   },
   "background_contextMenuNotConfigured_connect": {
-    "message": "Połącz z aplikacją mobilną 2FAS Pass...",
+    "message": "Połącz z aplikacją mobilną 2FAS Pass…",
     "description": "Option to connect the extension with the 2FAS Pass mobile app"
   },
   "background_get_browser_info_on": {
@@ -644,7 +652,7 @@
     "description": "Header asking if the user wants to save a new login item"
   },
   "content_save_prompt_update_header": {
-    "message": "Czy chcesz zapisać zmiany?",
+    "message": "Czy chcesz zapisać zmiany wprowadzone w tym elemencie?",
     "description": "Header asking if the user wants to update an existing login item"
   },
   "content_save_prompt_don_t_ask": {
@@ -740,7 +748,7 @@
     "description": "BottomBar tooltip for opening dev panel in new tab"
   },
   "install_please_pin_extension": {
-    "message": "Przypnij te rozszerzenie do paska zadań.",
+    "message": "Przypnij to rozszerzenie do paska narzędzi.",
     "description": "Prompt asking the user to pin the browser extension to the toolbar"
   },
   "install_made_to_work_together": {
@@ -748,7 +756,7 @@
     "description": "Subtitle on the left card indicating extension and mobile app work together"
   },
   "install_extension_requires_mobile": {
-    "message": "Rozszerzenie wymaga aplikacji mobilnej 2FAS Pass.",
+    "message": "Rozszerzenie wymaga \naplikacji mobilnej 2FAS Pass.",
     "description": "Description explaining the mobile app requirement"
   },
   "install_dont_have_app": {
@@ -772,7 +780,7 @@
     "description": "Second part of the pinning instruction, between puzzle and pin icons"
   },
   "install_i_have_pinned_it": {
-    "message": "PRZYPIĄŁEM",
+    "message": "PRZYPIĘTO",
     "description": "Primary button label confirming user has pinned the extension"
   },
   "install_skip_for_now": {
@@ -788,7 +796,7 @@
     "description": "The underlined word in step 2 heading, shown with decorative underline"
   },
   "install_step2_description": {
-    "message": "Zakończ proces łączenia w aplikacji mobilnej 2FAS Pass i zacznij korzystać od razu.",
+    "message": "Zakończ proces łączenia w aplikacji \nmobilnej 2FAS Pass i zacznij z niej korzystać od razu.",
     "description": "Description text for step 2 explaining next steps"
   },
   "install_get_mobile_app": {
@@ -812,7 +820,7 @@
     "description": "Page title of the open source licenses page"
   },
   "licenses_page_description": {
-    "message": "Biblioteki, narzędzia i fonty open source użyte do zbudowania 2FAS Pass Browser Extension VERSION, z pełnymi tekstami licencji.",
+    "message": "Biblioteki, narzędzia i fonty open source użyte do zbudowania rozszerzenia przeglądarki 2FAS Pass VERSION, z pełnymi tekstami licencji.",
     "description": "Description under the title of the open source licenses page; VERSION is the extension version"
   },
   "licenses_summary_label": {
@@ -1040,7 +1048,7 @@
     "description": "Header for the tooltip explaining the purpose of the Identicon"
   },
   "bottom_bar_security_icon_tooltip_text": {
-    "message": "Upewnij się, że ją widzisz, za każdym\nrazem, gdy korzystasz z\nrozszerzenia przeglądarki 2FAS Pass.",
+    "message": "Upewnij się, że widzisz ją za każdym razem,\ngdy korzystasz z rozszerzenia 2FAS Pass.",
     "description": "Reminds the user to verify their Identicon for security purposes"
   },
   "top_bar_locked": {
@@ -1092,7 +1100,7 @@
     "description": "Validation message displayed when the Expiration Date field is invalid"
   },
   "add_new_validate_security_code_invalid": {
-    "message": "Kod bezpieczeństwa musi mieć conajmniej 3 lub 4 znaki.",
+    "message": "Kod bezpieczeństwa musi składać się z 3 lub 4 cyfr.",
     "description": "Validation message displayed when the Security Code field is invalid"
   },
   "add_new_security_code_too_long": {
@@ -1176,7 +1184,7 @@
     "description": "Message displayed while the connection process is ongoing"
   },
   "connect_connection_opened": {
-    "message": "Nawiązano połączenie.\nPozostaw to okno otwarte.",
+    "message": "Nawiązano połączenie",
     "description": "Message displayed when the connection is successfully opened"
   },
   "connect_push_cancelled": {
@@ -1256,11 +1264,11 @@
     "description": "Message indicating that the password is stored only in the user's Vault"
   },
   "details_password_decrypt_error": {
-    "message": "Nie udało się odszyfrować hasła. Synchronizuj rozszerzenie z aplikacją mobilną.",
+    "message": "Nie udało się odszyfrować hasła. Zsynchronizuj ponownie rozszerzenie z aplikacją mobilną.",
     "description": "Error message displayed when decrypting the password fails"
   },
   "details_secure_note_decrypt_error": {
-    "message": "Nie udało się odszyfrować bezpiecznej notatki. Synchronizuj rozszerzenie z aplikacją mobilną.",
+    "message": "Nie udało się odszyfrować notatki. Zsynchronizuj ponownie rozszerzenie z aplikacją mobilną.",
     "description": "Error message displayed when decrypting the secure note fails"
   },
   "details_delete_header": {
@@ -1268,7 +1276,7 @@
     "description": "Header for the delete login confirmation section"
   },
   "details_delete": {
-    "message": "Usuń go z sejfu",
+    "message": "Usuń ten element z sejfu",
     "description": "Button label to delete the item from the Vault"
   },
   "details_name_required": {
@@ -1284,7 +1292,7 @@
     "description": "Validation message indicating the maximum length for the username field"
   },
   "details_item_not_found": {
-    "message": "Wystąpił błąd. Nie znaleziono elementu. Synchronizuj z aplikacją mobilną i spróbuj ponownie.",
+    "message": "Wystąpił błąd. Nie znaleziono elementu. Zsynchronizuj rozszerzenie z aplikacją mobilną i spróbuj ponownie.",
     "description": "Error shown when the requested item is not found, suggesting reconnection"
   },
   "details_security_type": {
@@ -1364,7 +1372,7 @@
     "description": "Label for the card number field in payment card details"
   },
   "details_card_number_decrypt_error": {
-    "message": "Nie udało się odszyfrować numeru karty. Synchronizuj rozszerzenie z aplikacją mobilną.",
+    "message": "Nie udało się odszyfrować numeru karty. Zsynchronizuj ponownie rozszerzenie z aplikacją mobilną.",
     "description": "Error message displayed when decrypting the card number fails"
   },
   "details_toggle_card_number_visibility": {
@@ -1440,7 +1448,7 @@
     "description": "Validation message indicating that the security code field is required"
   },
   "details_security_code_invalid": {
-    "message": "Kod bezpieczeństwa musi mieć conajmniej 3 lub 4 znaki.",
+    "message": "Kod bezpieczeństwa musi składać się z 3 lub 4 cyfr.",
     "description": "Validation message indicating that the security code must be 3 or 4 digits"
   },
   "details_security_code_too_long": {
@@ -1448,11 +1456,11 @@
     "description": "Warning message displayed when the security code has 4 digits but the detected card issuer requires 3 digits"
   },
   "details_secure_note_text_max_length": {
-    "message": "Notatka musi mieć mniej niż 16384 znaków.",
+    "message": "Notatka musi mieć mniej niż 16 384 znaki.",
     "description": "Validation message indicating the maximum length for the secure note text field"
   },
   "details_additional_info_max_length": {
-    "message": "Dodatkowe informacje muszą mieć mniej niż 16384 znaków.",
+    "message": "Dodatkowe informacje muszą mieć mniej niż 16 384 znaki.",
     "description": "Validation message indicating the maximum length for the additional info field"
   },
   "details_header_wifi": {
@@ -1468,11 +1476,11 @@
     "description": "Validation message indicating the maximum length for the SSID field"
   },
   "details_wifi_notes_max_length": {
-    "message": "Notatki muszą mieć mniej niż 16385 znaków.",
+    "message": "Notatki muszą mieć mniej niż 16 385 znaków.",
     "description": "Validation message indicating the maximum length for the Wi-Fi notes field"
   },
   "details_wifi_password_decrypt_error": {
-    "message": "Nie udało się odszyfrować hasła Wi-Fi. Synchronizuj rozszerzenie z aplikacją mobilną.",
+    "message": "Nie udało się odszyfrować hasła Wi-Fi. Zsynchronizuj ponownie rozszerzenie z aplikacją mobilną.",
     "description": "Error message displayed when decrypting the Wi-Fi password fails"
   },
   "details_wifi_show_qr": {
@@ -1536,19 +1544,27 @@
     "description": "Title for the copy error message button on the error fallback screen"
   },
   "fetch_push_header": {
-    "message": "Sprawdź powiadomienie push 2FAS Pass w aplikacji mobilnej.",
+    "message": "Zatwierdź żądanie\nw aplikacji 2FAS Pass",
     "description": "Header prompting the user to check their device for a push notification"
   },
   "fetch_push_subheader": {
     "message": "Sprawdź swoje urządzenie mobilne",
     "description": "Subheader explaining that the user should approve the request on their mobile phone"
   },
+  "fetch_push_open_app_header": {
+    "message": "Otwórz aplikację 2FAS Pass,\naby zatwierdzić żądanie",
+    "description": "Header shown when the push notification could not be delivered and the user has to open the mobile app"
+  },
+  "fetch_push_open_app_subheader": {
+    "message": "Żądanie czeka w aplikacji",
+    "description": "Subheader shown when the push notification could not be delivered; the request waits in the mobile app"
+  },
   "fetch_push_waiting_for_mobile": {
-    "message": "Oczekiwanie na odpowiedź...",
+    "message": "Oczekiwanie na odpowiedź…",
     "description": "Message displayed while waiting for a response from the mobile app"
   },
   "fetch_connection_error_header": {
-    "message": "Błąd połączenia!\nSpróbuj ponownie poźniej.",
+    "message": "Błąd połączenia!\nSpróbuj ponownie później.",
     "description": "Error message displayed when there is a connection issue"
   },
   "fetch_token_unregistered_header": {
@@ -1556,7 +1572,7 @@
     "description": "Error message displayed when the FCM token is unregistered"
   },
   "fetch_connection_timeout_header": {
-    "message": "Przekroczono limit\nczasu połączenia.",
+    "message": "Przekroczono limit czasu\nz powodu braku aktywności.",
     "description": "Error message displayed when the connection times out due to inactivity"
   },
   "fetch_continue_updating_header": {
@@ -1564,7 +1580,7 @@
     "description": "Header prompting the user to continue updating in the mobile app"
   },
   "fetch_continue_updating_description": {
-    "message": "Aby zaktualizować ten element, kontynuuj w \naplikacji mobilnej. Pozostaw to okno otwarte.",
+    "message": "Aby zaktualizować ten element, kontynuuj w aplikacji mobilnej.",
     "description": "Explains that the user should continue the process on their mobile phone"
   },
   "fetch_full_sync_description": {
@@ -1620,19 +1636,19 @@
     "description": "Toast message displayed when a unknown request is accepted"
   },
   "fetch_login_request_accept_toast": {
-    "message": "Zaakceptowano pobieranie danych",
+    "message": "Zaakceptowano żądanie hasła",
     "description": "Toast message displayed when a password request is accepted"
   },
   "fetch_secureNote_request_accept_toast": {
-    "message": "Zaakceptowano pobieranie danych",
+    "message": "Zaakceptowano żądanie notatki",
     "description": "Toast message displayed when a secure note request is accepted"
   },
   "fetch_paymentCard_request_accept_toast": {
-    "message": "Zaakceptowano pobieranie danych",
+    "message": "Zaakceptowano żądanie karty",
     "description": "Toast message displayed when a payment card request is accepted"
   },
   "fetch_wifi_request_accept_toast": {
-    "message": "Zaakceptowano pobieranie danych",
+    "message": "Zaakceptowano żądanie hasła Wi-Fi",
     "description": "Toast message displayed when a WiFi password request is accepted"
   },
   "fetch_request_cancel_toast": {
@@ -1648,7 +1664,7 @@
     "description": "Toast message displayed when the user cancels updating a login item"
   },
   "fetch_update_login_added_in_t1_toast": {
-    "message": "Element zaktualizowany do poziomu ściśle tajnego (dostępny tylko w aplikacji mobilnej)",
+    "message": "Zaktualizowano ściśle tajny element (dostępny tylko w aplikacji mobilnej)",
     "description": "Toast shown when a login is updated in tier 1, available only in the mobile app"
   },
   "fetch_update_login_added_in_another_vault_toast": {
@@ -1664,7 +1680,7 @@
     "description": "Toast message displayed when a full sync operation is completed successfully"
   },
   "password_generator_title": {
-    "message": "Generator hasła",
+    "message": "Generator haseł",
     "description": "Title for the password generator page"
   },
   "password_generator_characters": {
@@ -1700,7 +1716,7 @@
     "description": "Error message when password is too short"
   },
   "password_generator_data_error": {
-    "message": "Wystąpił błąd. Cofnij i spróbuj ponownie.",
+    "message": "Wystąpił błąd. Wróć i spróbuj ponownie.",
     "description": "Error message displayed when there is a problem with the password generator data"
   },
   "private_access_title": {
@@ -1744,7 +1760,7 @@
     "description": "Prompt to rate the extension in Firefox Browser Add-ons"
   },
   "settings_rate_us_edge": {
-    "message": "Oceń nas w sklepie Miscrosoft Edge",
+    "message": "Oceń nas w sklepie Microsoft Edge",
     "description": "Prompt to rate the extension in Microsoft Edge Add-ons"
   },
   "settings_rate_us_safari": {
@@ -1804,7 +1820,7 @@
     "description": "Tab label for the never autofill (untrusted) domains list"
   },
   "settings_cross_domains_description": {
-    "message": "Potwierdzenie autouzupełniania w zewnętrznych domenach\nbędzie pominięte dla następujących domen.",
+    "message": "Potwierdzenie autouzupełniania w zewnętrznych domenach zostanie pominięte dla następujących domen, a pola zostaną wypełnione automatycznie.",
     "description": "Explains that trusted domains won't show cross-domain confirmation prompts"
   },
   "settings_cross_domains_empty": {
@@ -1916,7 +1932,7 @@
     "description": "Title for the button to submit a new domain to the untrusted list"
   },
   "settings_cross_domains_untrusted_add_cancel_title": {
-    "message": "Anuluj blokowanie tej domeny",
+    "message": "Przestań blokować tę domenę",
     "description": "Title for the button to cancel blocking a new domain"
   },
   "settings_cross_domains_untrusted_remove_dialog_message": {
@@ -1952,7 +1968,7 @@
     "description": "Message displayed when there are no trusted devices found"
   },
   "settings_devices_current_device_title": {
-    "message": "To twoje obecne urządzenie. Możesz rozłączyć je tutaj.",
+    "message": "To twoje obecne urządzenie. Nie możesz go tutaj rozłączyć.",
     "description": "Warning message when disconnecting the current trusted device"
   },
   "settings_devices_name_header": {
@@ -1996,11 +2012,11 @@
     "description": "Title of the diagnostic logs settings page"
   },
   "settings_logs_description": {
-    "message": "Logi rejestrują zdarzenia aplikacji, aby pomóc w analizie problemów. Logi nigdy nie zawierają haseł, notatek ani innej zawartości elementów — co najwyżej zawierają identyfikatory elementów.\n\nLogi diagnostyczne pomagają zidentyfikować i rozwiązać problemy związane z rozszerzeniem.\nLogi nigdy nie zawierają haseł, notatek ani innych elementów przechowywanych w sejfie.\nZawierają wyłącznie informacje techniczne niezbędne do rozwiązywania problemów i mogą zawierać identyfikatory elementów.",
+    "message": "Logi diagnostyczne pomagają zidentyfikować i rozwiązać problemy związane z rozszerzeniem.\nLogi nigdy nie zawierają haseł, notatek ani innych elementów przechowywanych w sejfie.\nZawierają wyłącznie informacje techniczne niezbędne do rozwiązywania problemów i mogą zawierać identyfikatory elementów.",
     "description": "Explanation of what diagnostic logs contain and their purpose"
   },
   "settings_logs_send_to_team": {
-    "message": "W razie jakichkolwiek problemów zespół 2FAS może poprosić Cię o wyeksportowanie i udostępnienie logów.",
+    "message": "W razie jakichkolwiek problemów zespół 2FAS może poprosić cię o wyeksportowanie i udostępnienie logów.",
     "description": "Call to action asking the user to download logs and send them to the 2FAS Team when issues occur"
   },
   "settings_logs_download_button": {
@@ -2176,7 +2192,7 @@
     "description": "Validation message when trying to add an empty domain"
   },
   "settings_excluded_domains_add_invalid": {
-    "message": "Nieprawidłowa domena. Spróbuj ponownie.",
+    "message": "Nieprawidłowa domena. Wprowadź prawidłową domenę.",
     "description": "Validation message when the provided domain is invalid"
   },
   "settings_excluded_domains_add_already_ignored": {
@@ -2212,7 +2228,7 @@
     "description": "Confirmation message when removing a domain from the ignored list"
   },
   "settings_excluded_domains_remove_dialog_message_replace_fallback": {
-    "message": "ta domena",
+    "message": "tę domenę",
     "description": "Fallback text for the domain placeholder in the remove domain confirmation dialog"
   },
   "settings_excluded_domains_remove_dialog_cancel_text": {
@@ -2224,11 +2240,11 @@
     "description": "Confirm button text in the remove domain confirmation dialog"
   },
   "settings_safe_browsing": {
-    "message": "Włącz \"Bezpieczne przeglądanie\" w Chrome",
+    "message": "Włącz „Bezpieczne przeglądanie” w Chrome",
     "description": "Option to enable safe browsing in Chrome"
   },
   "settings_safe_browsing_reports": {
-    "message": "Wysyłaj raporty \"Bezpiecznego przeglądania\" do Chrome",
+    "message": "Wysyłaj raporty „Bezpiecznego przeglądania” do Chrome",
     "description": "Option to send safe browsing reports to Chrome"
   },
   "settings_only_on_restart": {
@@ -2296,7 +2312,7 @@
     "description": "Tooltip explaining that the auto-clear setting applies only to data copied from the extension"
   },
   "settings_auto_clear_clipboard_tooltip_2": {
-    "message": "Funkcja \"Automatyczne czyszczenie schowka\", usuwa zawartość schowka po określonym czasie (można go zmienić powyżej). Zapobiega to trwałemu przechowywaniu haseł.",
+    "message": "Funkcja „Automatyczne czyszczenie schowka” usuwa zawartość schowka po określonym czasie (można go zmienić powyżej). Zapobiega to trwałemu przechowywaniu w nim haseł.",
     "description": "Tooltip clarifying that the auto-clear setting does not affect data copied from outside the extension"
   },
   "settings_auto_clear_clipboard_tooltip_3": {
@@ -2348,7 +2364,7 @@
     "description": "Label for the link expiration time setting"
   },
   "share_expiration_desc": {
-    "message": "Jeśli link wygaśnie przed użyciem, będziesz musiał wygenerować nowy.",
+    "message": "Jeśli link wygaśnie przed użyciem, trzeba będzie wygenerować nowy.",
     "description": "Description for the link expiration time setting"
   },
   "share_expiry_5min": {
@@ -2404,7 +2420,7 @@
     "description": "Label for the share submit button"
   },
   "share_submitting": {
-    "message": "Udostępnianie...",
+    "message": "Udostępnianie…",
     "description": "Label for the share button while submitting"
   },
   "share_error_encrypt": {
@@ -2432,15 +2448,15 @@
     "description": "Message when share feature cannot be used for the current item"
   },
   "share_import_header_login": {
-    "message": "Importowanie Loginu do \n2FAS Pass",
+    "message": "Importowanie loginu do \n2FAS Pass",
     "description": "Header for importing a shared Login item"
   },
   "share_import_header_secure_note": {
-    "message": "Importowanie Bezpiecznej Notatki do \n2FAS Pass",
+    "message": "Importowanie notatki do \n2FAS Pass",
     "description": "Header for importing a shared Secure Note item"
   },
   "share_import_header_payment_card": {
-    "message": "Importowanie Karty Płatniczej do \n2FAS Pass",
+    "message": "Importowanie karty płatniczej do \n2FAS Pass",
     "description": "Header for importing a shared Payment Card item"
   },
   "share_import_header_wifi": {
@@ -2448,7 +2464,7 @@
     "description": "Header for importing a shared Wi-Fi item"
   },
   "share_import_header_custom": {
-    "message": "Importowanie Notatki do \n2FAS Pass",
+    "message": "Importowanie notatki do \n2FAS Pass",
     "description": "Header for importing a shared custom/text item"
   },
   "share_import_subheader": {
@@ -2480,7 +2496,7 @@
     "description": "Error message when decryption fails due to wrong password"
   },
   "share_import_loading": {
-    "message": "Odszyfrowywanie danych...",
+    "message": "Odszyfrowywanie danych…",
     "description": "Loading message while decrypting"
   },
   "share_import_fetch_error": {
@@ -2576,15 +2592,15 @@
     "description": "Button label to forget the saved password for a login item"
   },
   "this_tab_more_forget_secure_note": {
-    "message": "Zapomnij tą notatkę",
+    "message": "Zapomnij tę notatkę",
     "description": "Button label to forget the saved secure note"
   },
   "this_tab_more_forget_payment_card": {
-    "message": "Zapomnij tą kartę",
+    "message": "Zapomnij tę kartę",
     "description": "Button label to forget the saved payment card"
   },
   "this_tab_more_uris": {
-    "message": "Adres(y) URL strony",
+    "message": "Adres(y) URL strony:",
     "description": "Label for displaying associated website URLs of a login item"
   },
   "this_tab_copy_to_clipboard": {
@@ -2668,7 +2684,7 @@
     "description": "Label for a dropdown or menu containing additional actions"
   },
   "this_tab_autofill_fetch_card_data": {
-    "message": "Wypełniono właściciela karty. Pobierz hasło z urządzenia, aby zakończyć proces.",
+    "message": "Wypełniono imię właściciela karty. Pobierz dane karty z urządzenia, aby zakończyć proces.",
     "description": "Message displayed when cardholder name is autofilled for a Highly Secret item that requires fetching card data from device"
   },
   "this_tab_autofill_no_card_data_available": {
@@ -2740,12 +2756,16 @@
     "description": "Tooltip on disabled copy button when the payment card has no expiration date"
   },
   "this_tab_copy_disabled_no_card_holder": {
-    "message": "Ten element nie zawiera właściciela karty",
+    "message": "Ten element nie zawiera imienia właściciela karty",
     "description": "Tooltip on disabled copy button when the payment card has no cardholder name"
   },
   "this_tab_copy_disabled_no_uri": {
     "message": "Ten element nie zawiera adresu URL",
     "description": "Tooltip on disabled copy button when the item has no URL"
+  },
+  "this_tab_autofill_password_not_filled": {
+    "message": "Zapisane hasło nie pasuje do pól hasła na tej stronie. Wpisz je ręcznie.",
+    "description": "Message shown when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   },
   "all_items_list_no_search_results": {
     "message": "Brak wyników wyszukiwania. Spróbuj ponownie.",
@@ -2836,7 +2856,7 @@
     "description": "Label for the password field"
   },
   "placeholder_username": {
-    "message": "Wpisz użytkownika",
+    "message": "Wpisz nazwę użytkownika",
     "description": "Placeholder text for the username input field"
   },
   "placeholder_password": {
@@ -2900,7 +2920,7 @@
     "description": "Placeholder text for the payment card name input field"
   },
   "placeholder_payment_card_cardholder": {
-    "message": "Wpisz właściciela karty",
+    "message": "Wpisz imię właściciela karty",
     "description": "Placeholder text for the cardholder name input field"
   },
   "placeholder_payment_card_number": {
@@ -2976,11 +2996,11 @@
     "description": "Validation message indicating that the secure note title exceeds the maximum length"
   },
   "secure_note_text_max_length": {
-    "message": "Notatka musi mieć mniej niż 16384 znaków.",
+    "message": "Notatka musi mieć mniej niż 16 384 znaki.",
     "description": "Validation message indicating that the secure note text exceeds the maximum length"
   },
   "placeholder_secure_note": {
-    "message": "Wpisz bezpieczną notatkę",
+    "message": "Wpisz notatkę",
     "description": "Placeholder text for the Secure Note text input field"
   },
   "placeholder_secure_note_empty": {

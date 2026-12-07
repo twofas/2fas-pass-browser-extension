@@ -1,10 +1,10 @@
 {
   "connect_header": {
-    "message": "Tap \"Connect\" in the 2FAS Pass mobile app to scan the QR Code.",
+    "message": "Tap \"Connect\" in the 2FAS Pass mobile app to scan the QR code.",
     "description": "Header instructing the user to tap Connect in the mobile app to scan the QR code"
   },
   "connect_description": {
-    "message": "Do this when you first launch the browser extension to securely connect it with your mobile app.",
+    "message": "Do this when you first launch the Browser Extension to securely connect it with your mobile app.",
     "description": "Explains the need to scan the QR code for secure access during each browser launch"
   },
   "connect_add_new_device": {
@@ -12,7 +12,7 @@
     "description": "Button text shown on the empty device select view that opens the QR code view"
   },
   "connect_connecting": {
-    "message": "Connecting...",
+    "message": "Connecting…",
     "description": "Message displayed while the connection process is ongoing"
   },
   "connect_connection_opened": {
@@ -20,7 +20,7 @@
     "description": "Message displayed when the connection is successfully opened"
   },
   "connect_push_cancelled": {
-    "message": "Connection cancelled in the mobile app.",
+    "message": "Connection canceled in the mobile app.",
     "description": "Message displayed when the connection is cancelled by the user from the mobile app"
   },
   "connect_device_select_header": {
@@ -36,7 +36,7 @@
     "description": "Button text for adding another device"
   },
   "connect_push_animation_description": {
-    "message": "To finish connecting, \nplease approve the request on your device.",
+    "message": "To finish connecting,\nplease approve the request on your device.",
     "description": "Description for the push notification animation"
   },
   "connect_push_trouble": {
@@ -60,7 +60,7 @@
     "description": "Header for the device new view when no devices are connected"
   },
   "connect_device_new_subtitle": {
-    "message": "Connect the browser extension with the 2FAS Pass mobile app",
+    "message": "Connect the Browser Extension with the 2FAS Pass mobile app",
     "description": "Subtitle explaining the purpose of connecting the extension with the mobile app"
   },
   "connect_device_new_connect_button": {

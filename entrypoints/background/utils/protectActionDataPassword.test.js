@@ -58,3 +58,30 @@ describe('protectActionDataPassword — keep the at-rest password out of plainte
     expect(result.actionData).toBe(actionData);
   });
 });
+
+describe('protectActionDataPassword — characters for masked password fields', () => {
+  beforeEach(async () => {
+    await storage.removeItem('session:lKey');
+  });
+
+  it('encrypts plaintext maskedPassword characters with the local key and marks them when crypto is unavailable', async () => {
+    const maskedPassword = JSON.stringify({ groups: [{ positions: [1, 2], boxCount: 8, characters: ['b', 'c'] }] });
+    const actionData = { maskedPassword, cryptoAvailable: false };
+
+    const result = await protectActionDataPassword(actionData);
+
+    expect(result.status).toBe('ok');
+    expect(result.actionData.maskedPassword).not.toBe(maskedPassword);
+    expect(result.actionData.maskedPasswordEncryptedAtRest).toBe(true);
+    expect('password' in result.actionData).toBe(false);
+    expect((await decryptValueFromTransmission(result.actionData.maskedPassword)).data).toBe(maskedPassword);
+  });
+
+  it('leaves transport-encrypted maskedPassword characters untouched when crypto is available', async () => {
+    const actionData = { maskedPassword: 'enc', cryptoAvailable: true };
+
+    const result = await protectActionDataPassword(actionData);
+
+    expect(result.actionData).toBe(actionData);
+  });
+});

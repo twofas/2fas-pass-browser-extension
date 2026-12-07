@@ -16,7 +16,7 @@
     "description": "Error message displayed when retrieving the theme value fails"
   },
   "error_getting_services_key": {
-    "message": "Fehler beim Abfragen des Serviceschlüssels ",
+    "message": "Fehler beim Abrufen des Serviceschlüssels",
     "description": "Error message displayed when retrieving the service key fails"
   },
   "error_auto_clear_clipboard_permission_denied": {
@@ -28,7 +28,7 @@
     "description": "Error message displayed when updating the extension name fails"
   },
   "error_uri_copy_failed": {
-    "message": "Fehler beim Kopieren von der URL in die Zwischenablage.",
+    "message": "Fehler beim Kopieren der URL in die Zwischenablage.",
     "description": "Error message displayed when copying the URI to the clipboard fails"
   },
   "error_autofill_failed": {
@@ -56,7 +56,7 @@
     "description": "Error shown when the mobile device disconnects"
   },
   "error_timeout": {
-    "message": "Zeitüberschreitung aufgrund von Inaktivität",
+    "message": "Zeitüberschreitung aufgrund von Inaktivität.",
     "description": "Error message displayed when an operation times out due to inactivity"
   },
   "error_feature_wrong_data": {
@@ -70,6 +70,10 @@
   "error_connection_error": {
     "message": "Verbindungsfehler. Bitte überprüfe deine Internetverbindung und versuche es erneut.",
     "description": "Error message displayed when a connection error occurs"
+  },
+  "error_server_connection": {
+    "message": "Keine Verbindung zum 2FAS-Server. Überprüfe deine Verbindung.",
+    "description": "Error message displayed when the extension cannot open a connection to the 2FAS server"
   },
   "error_error_message_copy_failed": {
     "message": "Fehler beim Kopieren der Fehlermeldung in die Zwischenablage.",

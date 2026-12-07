@@ -32,7 +32,7 @@
     "description": "Validation message displayed when the Expiration Date field is invalid"
   },
   "add_new_validate_security_code_invalid": {
-    "message": "Kod bezpieczeństwa musi mieć conajmniej 3 lub 4 znaki.",
+    "message": "Kod bezpieczeństwa musi składać się z 3 lub 4 cyfr.",
     "description": "Validation message displayed when the Security Code field is invalid"
   },
   "add_new_security_code_too_long": {

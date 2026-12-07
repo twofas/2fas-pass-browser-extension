@@ -23,6 +23,7 @@ const paymentCardholderNameWords = /* @__PURE__ */ Object.freeze([
   'name auf der karte',
   'karteninhaber',
   'kartenbesitzer',
+  'inhabername',
   'nombre en la tarjeta',
   'nombre en tarjeta',
   'nombre del titular',

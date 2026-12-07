@@ -16,7 +16,7 @@
     "description": "Message displayed while the connection process is ongoing"
   },
   "connect_connection_opened": {
-    "message": "Nawiązano połączenie.\nPozostaw to okno otwarte.",
+    "message": "Nawiązano połączenie",
     "description": "Message displayed when the connection is successfully opened"
   },
   "connect_push_cancelled": {

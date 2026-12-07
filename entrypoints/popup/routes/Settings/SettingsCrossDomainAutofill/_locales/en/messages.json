@@ -84,7 +84,7 @@
     "description": "Confirm button text in the remove domain confirmation dialog"
   },
   "settings_cross_domains_untrusted_description": {
-    "message": "Cross-domain autofill will never happen \nfor the following domains.",
+    "message": "Cross-domain autofill will never happen\nfor the following domains.",
     "description": "Explains that untrusted domains will always be blocked from cross-domain autofill"
   },
   "settings_cross_domains_untrusted_empty": {

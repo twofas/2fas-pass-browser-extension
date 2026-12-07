@@ -15,6 +15,7 @@ import updateItem from '../functions/updateItem';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import { useI18n } from '@/partials/context/I18nContext';
+import { limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 /** 
 * Function to render the cardholder input field.
@@ -101,6 +102,7 @@ function CardHolder (props) {
               {...input}
               ref={inputRef}
               onChange={e => {
+                limitInputCharacters(e.target);
                 input.onChange(e);
                 handleCardholderChange(e);
               }}

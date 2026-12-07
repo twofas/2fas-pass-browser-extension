@@ -56,7 +56,7 @@
     "description": "Tooltip explaining how to configure shortcuts in Firefox via browser settings"
   },
   "settings_push_native": {
-    "message": "Native Browser's Notifications",
+    "message": "Native browser notifications",
     "description": "Option to use the browser's native notification system"
   },
   "settings_push_custom": {
@@ -68,7 +68,7 @@
     "description": "Header for the notifications settings"
   },
   "settings_notifications_description": {
-    "message": "Choose a notification mechanism that will prompt you about communication between the 2FAS Pass mobile app and this browser extension.",
+    "message": "Choose a notification mechanism that will prompt you about communication between the 2FAS Pass mobile app and this Browser Extension.",
     "description": "Explains how to configure notifications for communication between the mobile app and extension"
   },
   "settings_notifications_send_test": {
@@ -76,7 +76,7 @@
     "description": "Button label to send a test notification"
   },
   "settings_allow_logs": {
-    "message": "Allow sending anonymous Crash logs",
+    "message": "Allow sending anonymous crash logs",
     "description": "Option to enable sending anonymous crash logs"
   },
   "settings_ext_name_label": {

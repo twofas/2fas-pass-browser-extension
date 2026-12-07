@@ -8,7 +8,7 @@
     "description": "Sort option for sorting items from Z to A"
   },
   "sort_newest": {
-    "message": "Neuste",
+    "message": "Neueste",
     "description": "Sort option for sorting items by most recently updated first"
   },
   "sort_oldest": {

@@ -1,6 +1,6 @@
 {
   "password_generator_title": {
-    "message": "Generator hasła",
+    "message": "Generator haseł",
     "description": "Title for the password generator page"
   },
   "password_generator_characters": {
@@ -36,7 +36,7 @@
     "description": "Error message when password is too short"
   },
   "password_generator_data_error": {
-    "message": "Wystąpił błąd. Cofnij i spróbuj ponownie.",
+    "message": "Wystąpił błąd. Wróć i spróbuj ponownie.",
     "description": "Error message displayed when there is a problem with the password generator data"
   }
 }

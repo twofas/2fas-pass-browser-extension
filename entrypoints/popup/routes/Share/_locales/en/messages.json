@@ -40,7 +40,7 @@
     "description": "Expiration option: 30 days"
   },
   "share_one_time_access_title": {
-    "message": "One time access",
+    "message": "One-time access",
     "description": "Label for the one-time access toggle"
   },
   "share_one_time_access_desc": {
@@ -68,7 +68,7 @@
     "description": "Label for the share submit button"
   },
   "share_submitting": {
-    "message": "Sharing...",
+    "message": "Sharing…",
     "description": "Label for the share button while submitting"
   },
   "share_error_encrypt": {
@@ -88,7 +88,7 @@
     "description": "Error message when encrypted share data exceeds the maximum allowed size of 16384 bytes"
   },
   "share_error_nothing_to_share": {
-    "message": "This item has no data to share. Add some content first.",
+    "message": "This Item has no data to share. Add some content first.",
     "description": "Error message when trying to share a Secret item that has no shareable content beyond the name"
   },
   "share_feature_not_available": {

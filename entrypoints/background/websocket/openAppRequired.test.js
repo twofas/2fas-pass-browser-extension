@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: BUSL-1.1
+//
+// Copyright © 2025 Two Factor Authentication Service, Inc.
+// Licensed under the Business Source License 1.1
+// See LICENSE file for full terms
+
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+
+const saveWsSession = vi.fn();
+const loadWsSession = vi.fn();
+const markWsSessionOpenAppRequired = vi.fn();
+const wsNotify = vi.fn();
+const getCurrentDevice = vi.fn();
+const sendPush = vi.fn();
+const deletePush = vi.fn();
+
+vi.mock('@/utils/CatchError.js', () => ({ default: vi.fn() }));
+vi.mock('@/utils/getMessage.js', () => ({
+  getMessage: key => key,
+  initI18n: vi.fn(),
+  resetI18nCache: vi.fn(),
+  getI18nState: () => ({ lang: 'en', messages: {}, isInitialized: true })
+}));
+vi.mock('.', () => ({
+  default: class MockTwoFasWebSocket {
+    constructor (sessionId) {
+      this.sessionId = sessionId;
+      this.open = vi.fn();
+      this.close = vi.fn();
+      this.addEventListener = vi.fn();
+      this.waitForOpen = vi.fn(async () => {});
+    }
+
+    static getInstance () {
+      throw new Error('No instance');
+    }
+  }
+}));
+vi.mock('./wsNotify.js', () => ({ default: (...a) => wsNotify(...a) }));
+vi.mock('./wsSessionPersistence.js', () => ({
+  saveWsSession: (...a) => saveWsSession(...a),
+  loadWsSession: (...a) => loadWsSession(...a),
+  clearWsSession: vi.fn(async () => {}),
+  bumpWsSessionActivity: vi.fn(async () => true),
+  markWsSessionConversation: vi.fn(async () => true),
+  markWsSessionOpenAppRequired: (...a) => markWsSessionOpenAppRequired(...a)
+}));
+vi.mock('./connect/generateSessionKeysNonces.js', () => ({ default: vi.fn(async () => {}) }));
+vi.mock('./connect/generateEphemeralKeys.js', () => ({ default: vi.fn(async () => ({ publicKey: 'PK', uuid: 'U-1' })) }));
+vi.mock('./fetch/calculateFetchSignature.js', () => ({ default: vi.fn(async () => 'SIG') }));
+vi.mock('./connect/keepalive.js', () => ({
+  KEEPALIVE_ALARM: 'wsConnectKeepalive',
+  startKeepalive: vi.fn(async () => {}),
+  stopKeepalive: vi.fn(async () => {})
+}));
+vi.mock('./selfTick.js', () => ({ startSelfTick: vi.fn(), stopSelfTick: vi.fn() }));
+vi.mock('@/partials/functions', () => ({
+  getCurrentDevice: (...a) => getCurrentDevice(...a),
+  sendPush: (...a) => sendPush(...a),
+  getNTPTime: vi.fn(async () => 1700000000000),
+  networkTest: vi.fn(async key => key),
+  deletePush: (...a) => deletePush(...a)
+}));
+
+import { startConnectPush, startFetch, resumeWsSession } from './wsManager.js';
+import { wsState, getPublicState, resetState } from './wsState.js';
+
+const DEVICE = { id: 'DEV-1', uuid: 'U-1', name: 'Pixel 8', sessionId: 'AAECAw==' };
+
+describe('push message not delivered (fcmStatus failed or skipped)', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    resetState();
+    saveWsSession.mockResolvedValue(true);
+    markWsSessionOpenAppRequired.mockResolvedValue(true);
+    getCurrentDevice.mockResolvedValue({ ...DEVICE });
+    await storage.setItem('local:devices', [DEVICE]);
+  });
+
+  it.each(['failed', 'skipped'])('connect by push keeps waiting and asks to open the app when fcmStatus is %s', async fcmStatus => {
+    sendPush.mockResolvedValueOnce({ notificationId: 'N-1', fcmStatus });
+
+    const result = await startConnectPush(DEVICE.id);
+
+    expect(result.status).toBe('ok');
+    expect(wsState.active).toBe(true);
+    expect(getPublicState().openAppRequired).toBe(true);
+    expect(markWsSessionOpenAppRequired).toHaveBeenCalled();
+    expect(wsNotify).toHaveBeenCalledWith('stateChange', expect.objectContaining({ openAppRequired: true }));
+  });
+
+  it('connect by push does not ask to open the app when the push message was sent', async () => {
+    sendPush.mockResolvedValueOnce({ notificationId: 'N-1', fcmStatus: 'success' });
+
+    const result = await startConnectPush(DEVICE.id);
+
+    expect(result.status).toBe('ok');
+    expect(getPublicState().openAppRequired).toBe(false);
+    expect(markWsSessionOpenAppRequired).not.toHaveBeenCalled();
+  });
+
+  it.each(['failed', 'skipped'])('fetch keeps waiting for the app instead of showing an error when fcmStatus is %s', async fcmStatus => {
+    sendPush.mockResolvedValueOnce({ notificationId: 'N-1', fcmStatus });
+
+    const result = await startFetch('passwordRequest', { deviceId: DEVICE.id }, 'popup');
+
+    expect(result.status).toBe('ok');
+    expect(wsState.active).toBe(true);
+    expect(wsState.fetchState).toBe(0);
+    expect(wsState.fetchErrorText).toBeNull();
+    expect(getPublicState().openAppRequired).toBe(true);
+    expect(wsState.fetchLocationState.notificationId).toBe('N-1');
+    expect(deletePush).not.toHaveBeenCalled();
+    expect(saveWsSession).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'fetch', openAppRequired: true }));
+    expect(wsNotify).toHaveBeenCalledWith('stateChange', expect.objectContaining({ openAppRequired: true }));
+  });
+
+  it('fetch does not ask to open the app when the push message was sent', async () => {
+    sendPush.mockResolvedValueOnce({ notificationId: 'N-1', fcmStatus: 'success' });
+
+    await startFetch('passwordRequest', { deviceId: DEVICE.id }, 'popup');
+
+    expect(getPublicState().openAppRequired).toBe(false);
+    expect(saveWsSession).toHaveBeenLastCalledWith(expect.objectContaining({ openAppRequired: false }));
+  });
+
+  it.each([
+    ['connect_push', { socketData: { uuid: 'U-1', path: 'connect_push', action: 'fullSync' }, ephemeralData: { publicKey: 'PK', uuid: 'U-1' } }],
+    ['fetch', { socketData: { uuid: 'U-OLD', path: null, action: null }, fetchAction: 'passwordRequest', fetchLocationState: { action: 'passwordRequest', data: { deviceId: 'DEV-1' } } }]
+  ])('a resumed %s session keeps asking to open the app', async (type, overrides) => {
+    loadWsSession.mockResolvedValue({
+      expired: false,
+      descriptor: {
+        version: 2,
+        type,
+        phase: 'awaiting_mobile',
+        sessionID: 'a1b2c3d4',
+        deviceId: 'DEV-1',
+        deviceName: 'Pixel 8',
+        openAppRequired: true,
+        lastActivityAt: Date.now(),
+        savedAt: Date.now(),
+        ...overrides
+      }
+    });
+
+    const result = await resumeWsSession();
+
+    expect(result.status).toBe('ok');
+    expect(getPublicState().openAppRequired).toBe(true);
+    expect(wsNotify).toHaveBeenCalledWith('stateChange', expect.objectContaining({ openAppRequired: true }));
+  });
+});

@@ -230,6 +230,59 @@ describe('handleCloseSignalPullRequestAction — non-windowClose login carries s
   });
 });
 
+describe('handleCloseSignalPullRequestAction — masked password page gets only the asked characters', () => {
+  const buildCloseData = () => ({
+    action: 'autofill',
+    securityType: SECURITY_TIER.HIGHLY_SECRET,
+    vaultId: 'v',
+    deviceId: 'd',
+    itemId: 'i',
+    s_password: 'enc-sif',
+    encryptionItemT2KeyB64: 'keyB64',
+    actionData: {
+      action: REQUEST_ACTIONS.AUTOFILL,
+      username: 'u',
+      password: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ012345',
+      cryptoAvailable: false,
+      noPassword: false,
+      noUsername: false,
+      target: REQUEST_TARGETS.CONTENT
+    }
+  });
+
+  beforeEach(() => {
+    resolveCrossDomainPermissions.mockResolvedValue({
+      allBlocked: false,
+      needsDialog: false,
+      unknownDomains: [],
+      crossDomainAllowedDomains: [],
+      trustedDomains: [],
+      untrustedDomains: []
+    });
+  });
+
+  it('sends maskedPassword with the characters of the asked positions and no password', async () => {
+    sendMessageToAllFrames.mockImplementation(async (tabId, message) => {
+      if (message.action === REQUEST_ACTIONS.CHECK_AUTOFILL_INPUTS) {
+        return [
+          { canAutofillPassword: true, canAutofillRegularPassword: false, maskedPasswordGroups: [{ positions: [0, 3, 6, 7, 13], boxCount: 32 }] },
+          false
+        ];
+      }
+
+      return [{ status: 'ok', canAutofillPassword: true }];
+    });
+
+    await handleCloseSignalPullRequestAction('new-session', 'uuid', buildCloseData(), { data: { tabId: TAB_ID } });
+
+    const autofillMessage = sendMessageToAllFrames.mock.calls.map(([, message]) => message).find(message => message.action === REQUEST_ACTIONS.AUTOFILL);
+
+    expect(autofillMessage.password).toBeUndefined();
+    expect(JSON.parse(autofillMessage.maskedPassword)).toEqual({ groups: [{ positions: [0, 3, 6, 7, 13], boxCount: 32, characters: ['A', 'D', 'G', 'H', 'N'] }] });
+    expect(finishLoginAutofill).toHaveBeenCalledWith(TAB_ID, autofillMessage, expect.any(Object), [{ status: 'ok', canAutofillPassword: true }]);
+  });
+});
+
 // Regression: this handler runs in the BACKGROUND service worker (the /fetch WebSocket was made
 // independent from the popup). browser.runtime.sendMessage does NOT deliver to the sending
 // context's own onMessage listener, so the AUTOFILL(_CARD)_WITH_PERMISSION message it used to

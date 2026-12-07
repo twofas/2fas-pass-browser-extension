@@ -16,7 +16,7 @@
     "description": "Error message displayed when retrieving the theme value fails"
   },
   "error_getting_services_key": {
-    "message": "Fehler beim Abfragen des Serviceschlüssels ",
+    "message": "Fehler beim Abrufen des Serviceschlüssels",
     "description": "Error message displayed when retrieving the service key fails"
   },
   "error_auto_clear_clipboard_permission_denied": {
@@ -28,7 +28,7 @@
     "description": "Error message displayed when updating the extension name fails"
   },
   "error_uri_copy_failed": {
-    "message": "Fehler beim Kopieren von der URL in die Zwischenablage.",
+    "message": "Fehler beim Kopieren der URL in die Zwischenablage.",
     "description": "Error message displayed when copying the URI to the clipboard fails"
   },
   "error_autofill_failed": {
@@ -56,7 +56,7 @@
     "description": "Error shown when the mobile device disconnects"
   },
   "error_timeout": {
-    "message": "Zeitüberschreitung aufgrund von Inaktivität",
+    "message": "Zeitüberschreitung aufgrund von Inaktivität.",
     "description": "Error message displayed when an operation times out due to inactivity"
   },
   "error_feature_wrong_data": {
@@ -71,6 +71,10 @@
     "message": "Verbindungsfehler. Bitte überprüfe deine Internetverbindung und versuche es erneut.",
     "description": "Error message displayed when a connection error occurs"
   },
+  "error_server_connection": {
+    "message": "Keine Verbindung zum 2FAS-Server. Überprüfe deine Verbindung.",
+    "description": "Error message displayed when the extension cannot open a connection to the 2FAS server"
+  },
   "error_error_message_copy_failed": {
     "message": "Fehler beim Kopieren der Fehlermeldung in die Zwischenablage.",
     "description": "Error message displayed when copying the error message to the clipboard fails"
@@ -80,11 +84,11 @@
     "description": "Description of the 2FAS Pass Browser Extension highlighting its features"
   },
   "autofill": {
-    "message": "automatisches Ausfüllen",
+    "message": "Automatisches Ausfüllen",
     "description": "Label for the autofill functionality"
   },
   "autofillCommand": {
-    "message": "2FAS Pass automatisch Ausfüllen",
+    "message": "2FAS Pass automatisch ausfüllen",
     "description": "Label for the command used to trigger autofill"
   },
   "fetch": {
@@ -104,7 +108,7 @@
     "description": "Option to open a link or page in a new browser window"
   },
   "go_to_settings": {
-    "message": "Zu den Einstellungen gehen",
+    "message": "Zu den Einstellungen",
     "description": "Button label to navigate to the settings page"
   },
   "fetch_from_mobile": {
@@ -116,7 +120,7 @@
     "description": "Button label to navigate to the home page"
   },
   "scroll_to_top": {
-    "message": "Nach oben scrollen",
+    "message": "Nach oben",
     "description": "Button label to scroll to the top of the page"
   },
   "cancel": {
@@ -152,7 +156,7 @@
     "description": "Option to autogenerate a password in the mobile app"
   },
   "set_login_and_password_in_the_mobile_app": {
-    "message": "Setze ein Nutzername und ein Passwort in der App",
+    "message": "Lege einen Nutzernamen und ein Passwort in der mobilen App fest",
     "description": "Instruction to set login and password in the mobile app"
   },
   "reload": {
@@ -164,7 +168,7 @@
     "description": "Button label to update an item or data"
   },
   "try_again": {
-    "message": "Versuche es erneut",
+    "message": "Erneut versuchen",
     "description": "Button label to retry an action"
   },
   "version": {
@@ -176,7 +180,7 @@
     "description": "Button label to navigate to the previous page or step"
   },
   "advanced": {
-    "message": "Fortgeschritten",
+    "message": "Erweitert",
     "description": "Label for advanced settings or options"
   },
   "light_mode": {
@@ -220,7 +224,7 @@
     "description": "Button label to access additional information"
   },
   "tier_0_name": {
-    "message": "Extrem Sicher",
+    "message": "Extrem sicher",
     "description": "Label for the highest security tier"
   },
   "tier_0_description": {
@@ -228,7 +232,7 @@
     "description": "Description for the top-secret security tier"
   },
   "tier_1_name": {
-    "message": "Sehr Sicher",
+    "message": "Sehr sicher",
     "description": "Label for the second-highest security tier"
   },
   "tier_1_description": {
@@ -236,7 +240,7 @@
     "description": "Explains the ultra-secure tier where passwords are shared after mobile app confirmation"
   },
   "tier_2_name": {
-    "message": "Geheim",
+    "message": "Sicher",
     "description": "Label for the standard security tier"
   },
   "tier_2_description": {
@@ -252,15 +256,15 @@
     "description": "Label for a state where no value is available"
   },
   "no_valid_domain": {
-    "message": "Keine gültige Domain erkannt. Wenn es sich um eine Nicht-Standard-Domain handelt, füge am Anfang das entsprechende Protokoll (z. B. https) hinzu.\n",
+    "message": "Keine gültige Domain erkannt. Wenn es sich um eine Nicht-Standard-Domain handelt, füge am Anfang das entsprechende Protokoll (z. B. https) hinzu.",
     "description": "Label for a state where no valid domain is provided"
   },
   "sync": {
-    "message": "Synchronisieren",
+    "message": "Sync",
     "description": "Label for the sync functionality"
   },
   "sync_title": {
-    "message": "Mit der 2FAS App Synchronisieren",
+    "message": "Mit deiner 2FAS Pass App synchronisieren",
     "description": "Title for the sync data section"
   },
   "ssh_key": {
@@ -316,11 +320,11 @@
     "description": "Message shown when autofill isn't supported on browser internal pages"
   },
   "notification_settings_save_success": {
-    "message": "Änderungen wurde erfolgreich gespeichert",
+    "message": "Änderungen wurden erfolgreich gespeichert",
     "description": "Notification shown when settings are saved successfully"
   },
   "notification_idle_lock_premium_only": {
-    "message": "\"Nur bei Neustart“ ist eine Premium-Funktion. Hol dir den Unlimited Plan in der App.",
+    "message": "„Nur beim Neustart“ ist eine Premium-Funktion. Hol dir den Unlimited-Plan in der mobilen App.",
     "description": "Notification message when the idle lock feature is unlimited plan only"
   },
   "notification_test_title": {
@@ -336,7 +340,7 @@
     "description": "Title for the notification when no username and password are found"
   },
   "notification_shortcut_autofill_no_username_and_password_message": {
-    "message": "Kein Benutzername oder Passwort gefunden",
+    "message": "Kein Nutzername oder Passwort gefunden",
     "description": "Message for the notification when no username and password are found"
   },
   "notification_extension_name_update_success": {
@@ -344,11 +348,11 @@
     "description": "Notification message when the extension name is successfully updated"
   },
   "notification_uri_copied": {
-    "message": "URI wurde in die Zwischenablage kopiert",
+    "message": "URI kopiert",
     "description": "Notification message when the URI is successfully copied to the clipboard"
   },
   "notification_error_message_copied": {
-    "message": "Fehlermeldung in die Zwischenablage kopiert",
+    "message": "Fehlermeldung kopiert",
     "description": "Notification message when the error message is successfully copied to the clipboard"
   },
   "autofill_cross_domain_warning_popup": {
@@ -356,12 +360,16 @@
     "description": "Warning shown in confirm dialog when autofill is attempted on a page with cross-domain iframes containing inputs"
   },
   "notification_autofill_partial_title": {
-    "message": "Teilweise automatisches Ausfüllen",
+    "message": "Teilweise automatisch ausgefüllt",
     "description": "Title for the notification when autofill only partially succeeded"
   },
   "notification_autofill_failed_open_popup": {
-    "message": "Öffne das Pop-up, um unausgefüllte Details manuell einzugeben.",
+    "message": "Öffne das Pop-up, um nicht ausgefüllte Daten manuell zu kopieren",
     "description": "Message for the notification when autofill failed, suggesting to open popup for manual copy"
+  },
+  "notification_send_autofill_to_tab_password_not_filled_message": {
+    "message": "Das gespeicherte Passwort passt nicht in die Passwortfelder dieser Seite. Gib es manuell ein.",
+    "description": "Message for the notification when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   },
   "placeholder_name": {
     "message": "Eintragsnamen eingeben",
@@ -488,7 +496,7 @@
     "description": "PrimeReact Calendar day name for Friday"
   },
   "primereact_day_saturday": {
-    "message": "Sa",
+    "message": "Samstag",
     "description": "PrimeReact Calendar day name for Saturday"
   },
   "primereact_day_short_sun": {
@@ -588,7 +596,7 @@
     "description": "PrimeReact Calendar next decade button accessibility label"
   },
   "share_content_open_in_extension": {
-    "message": "In der 2FAS Pass App öffnen",
+    "message": "In 2FAS Pass öffnen",
     "description": "Button label shown on the share page to open the shared data in the 2FAS Pass browser extension"
   },
   "background_contextMenuConfigured_no_accounts": {
@@ -596,7 +604,7 @@
     "description": "Message displayed when no login items match the current domain in the context menu"
   },
   "background_contextMenuConfigured_add_account": {
-    "message": "Account hinzufügen ...",
+    "message": "Account hinzufügen…",
     "description": "Option in the context menu to add a new account for the current domain"
   },
   "background_contextMenuConfigured_cards": {
@@ -604,7 +612,7 @@
     "description": "Submenu title for payment cards in the context menu"
   },
   "background_contextMenuNotConfigured_connect": {
-    "message": "Verbindung mit der 2FAS Pass App wird aufgebaut ...",
+    "message": "Mit der mobilen 2FAS Pass App verbinden…",
     "description": "Option to connect the extension with the 2FAS Pass mobile app"
   },
   "background_get_browser_info_on": {
@@ -616,11 +624,11 @@
     "description": "Title for the notification when the card has no data to autofill"
   },
   "notification_card_autofill_no_data_message": {
-    "message": "Diese Karte hat keine Daten zum automatisch Ausfüllen.",
+    "message": "Diese Karte hat keine Daten zum automatischen Ausfüllen",
     "description": "Message for the notification when the card has no data to autofill"
   },
   "notification_card_autofill_partial_title": {
-    "message": "Teilweise automatisch ausfüllen",
+    "message": "Teilweise automatisch ausgefüllt",
     "description": "Title for the notification when card autofill is only partially successful"
   },
   "notification_card_autofill_partial_message": {
@@ -636,11 +644,11 @@
     "description": "Message for the notification when no card input fields are detected on the page"
   },
   "content_matching_logins_title": {
-    "message": "Übereinstimmende Einträge",
+    "message": "Passende Einträge",
     "description": "Title for the section displaying login items that match the current context"
   },
   "content_save_prompt_add_header": {
-    "message": "Möchtest du diesen Eintrag hinzufügen?",
+    "message": "Möchtest du diesen Eintrag zu 2FAS Pass hinzufügen?",
     "description": "Header asking if the user wants to save a new login item"
   },
   "content_save_prompt_update_header": {
@@ -672,7 +680,7 @@
     "description": "Title for the cross-domain autofill dialog"
   },
   "content_cross_domain_dialog_description": {
-    "message": "Diese Seite enthält Log-in-Formulare von anderen Domains als dieser Webseite.",
+    "message": "Diese Seite enthält Login-Formulare von anderen Domains als die aktuelle Website.",
     "description": "Description explaining why the cross-domain dialog is shown"
   },
   "content_cross_domain_dialog_domain_column": {
@@ -700,7 +708,7 @@
     "description": "Description for the always autofill dropdown option"
   },
   "content_cross_domain_dialog_never_autofill": {
-    "message": "Niemals automatisch ausfüllen",
+    "message": "Nie automatisch ausfüllen",
     "description": "Dropdown option to never autofill on this domain"
   },
   "content_cross_domain_dialog_never_autofill_description": {
@@ -744,11 +752,11 @@
     "description": "Prompt asking the user to pin the browser extension to the toolbar"
   },
   "install_made_to_work_together": {
-    "message": "DAFÜR GEMACHT, ZUSAMMENZUARBEITEN.",
+    "message": "DAFÜR GEMACHT, ZUSAMMENZUARBEITEN",
     "description": "Subtitle on the left card indicating extension and mobile app work together"
   },
   "install_extension_requires_mobile": {
-    "message": "Die Erweiterung benötigt die \n2FAS Pass-Mobil-App.",
+    "message": "Die Erweiterung benötigt die \nmobile 2FAS Pass App.",
     "description": "Description explaining the mobile app requirement"
   },
   "install_dont_have_app": {
@@ -760,15 +768,15 @@
     "description": "Call to action to download the mobile app"
   },
   "install_step1_heading": {
-    "message": "Verankere die 2FAS Pass-Browsererweiterung in deiner Browser-Symbolleiste\n\n",
+    "message": "Pinne die 2FAS Pass Browser-Erweiterung an deine Browser-Symbolleiste",
     "description": "Main heading for step 1 asking user to pin the extension"
   },
   "install_step1_instruction_part1": {
-    "message": "Klicke auf das Puzzel-Symbol",
+    "message": "Klicke auf das Puzzle-Symbol",
     "description": "First part of the pinning instruction, before the puzzle icon"
   },
   "install_step1_instruction_part2": {
-    "message": "in der oberen rechten Ecke deines Browsers. Suche nach 2FAS Pass und klicke auf das Pin-Symbol.",
+    "message": "in der oberen rechten Ecke deines Browsers. Suche nach 2FAS Pass und klicke auf das Pin-Symbol",
     "description": "Second part of the pinning instruction, between puzzle and pin icons"
   },
   "install_i_have_pinned_it": {
@@ -776,7 +784,7 @@
     "description": "Primary button label confirming user has pinned the extension"
   },
   "install_skip_for_now": {
-    "message": "FÜR JETZT ÜBERSPRINGEN",
+    "message": "ÜBERSPRINGEN",
     "description": "Secondary button to skip pinning step"
   },
   "install_step2_heading_before": {
@@ -792,7 +800,7 @@
     "description": "Description text for step 2 explaining next steps"
   },
   "install_get_mobile_app": {
-    "message": "Lade die App herunter",
+    "message": "App herunterladen",
     "description": "Button label for downloading the mobile app"
   },
   "install_point_camera": {
@@ -1036,11 +1044,11 @@
     "description": "Licenses page field label: where the license texts come from"
   },
   "bottom_bar_security_icon_tooltip_header": {
-    "message": "Das ist dein Identicon, den nur du kennst.",
+    "message": "Das ist dein persönliches Identicon.",
     "description": "Header for the tooltip explaining the purpose of the Identicon"
   },
   "bottom_bar_security_icon_tooltip_text": {
-    "message": "Gehe sicher, dass du dieses Symbol immer sieht,\nwenn du die 2FAS Pass Browser-Erweiterung nutzt.",
+    "message": "Achte darauf, dass du es jedes Mal siehst,\nwenn du die 2FAS Pass Erweiterung nutzt.",
     "description": "Reminds the user to verify their Identicon for security purposes"
   },
   "top_bar_locked": {
@@ -1056,7 +1064,7 @@
     "description": "Button to add a new item"
   },
   "top_bar_create_new": {
-    "message": "Neue erstellen",
+    "message": "Neu erstellen",
     "description": "Link to create a new item of a specific type"
   },
   "add_new_validate_require": {
@@ -1076,11 +1084,11 @@
     "description": "Validation message displayed when the Card Name field is empty"
   },
   "add_new_validate_card_name_length": {
-    "message": "Der Kartenname muss kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Kartenname muss kürzer als 256 Zeichen sein.",
     "description": "Validation message displayed when the Card Name field exceeds 255 characters"
   },
   "add_new_validate_cardholder_length": {
-    "message": "Der Kartenbesitzer muss kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Name des/der Karteninhaber*in muss kürzer als 256 Zeichen sein.",
     "description": "Validation message displayed when the Cardholder field exceeds 255 characters"
   },
   "add_new_validate_card_number_invalid": {
@@ -1092,35 +1100,35 @@
     "description": "Validation message displayed when the Expiration Date field is invalid"
   },
   "add_new_validate_security_code_invalid": {
-    "message": "Der Sicherheitscode muss 3 oder 4 Nummern lang sein",
+    "message": "Die Kartenprüfnummer muss 3 oder 4 Ziffern lang sein.",
     "description": "Validation message displayed when the Security Code field is invalid"
   },
   "add_new_security_code_too_long": {
-    "message": "Security code is invalid.",
+    "message": "Die Kartenprüfnummer ist ungültig.",
     "description": "Warning message displayed when the security code has 4 digits but the detected card issuer requires 3 digits"
   },
   "add_new_validate_wifi_name_required": {
-    "message": "WLAN Name ist erforderlich",
+    "message": "Wi-Fi-Name ist erforderlich",
     "description": "Validation message displayed when the Wi-Fi Name field is empty"
   },
   "add_new_validate_wifi_name_length": {
-    "message": "Der WLAN Name muss kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Wi-Fi-Name muss kürzer als 256 Zeichen sein.",
     "description": "Validation message displayed when the Wi-Fi Name field exceeds 255 characters"
   },
   "add_new_validate_wifi_ssid_length": {
-    "message": "Die SSID muss kürzer wie 256 Zeichen lang sein.",
+    "message": "Die SSID muss kürzer als 256 Zeichen sein.",
     "description": "Validation message displayed when the SSID field exceeds 255 characters"
   },
   "add_new_validate_wifi_notes_length": {
-    "message": "Notizen müssen kürzer wie 16,385 Zeichen lang sein.",
+    "message": "Die Notizen müssen kürzer als 16.385 Zeichen sein.",
     "description": "Validation message displayed when the Notes field exceeds 16384 characters"
   },
   "add_new_wifi_type": {
-    "message": "Eingeben",
+    "message": "Typ",
     "description": "Label for the Wi-Fi security type dropdown in the add new Wi-Fi form"
   },
   "add_new_header_login": {
-    "message": "Ein neuen Log-in zu\n2FAS Pass hinzufügen",
+    "message": "Einen neuen Login zu\n2FAS Pass hinzufügen",
     "description": "Header for the section to add a new Login item"
   },
   "add_new_header_payment_card": {
@@ -1132,7 +1140,7 @@
     "description": "Header for the section to add a new Secure Note item"
   },
   "add_new_header_wifi": {
-    "message": "Fügt ein neues WLAN-Netzwerk\nzum 2FAS Pass Tresor hinzu",
+    "message": "Ein neues Wi-Fi zu\n2FAS Pass hinzufügen",
     "description": "Header for the section to add a new Wi-Fi item"
   },
   "add_new_subheader": {
@@ -1144,11 +1152,11 @@
     "description": "Header for the tooltip explaining security measures"
   },
   "add_new_learn_more_tooltip_content_1": {
-    "message": "Standardmäßig fordern wir dich nicht dazu auf, deinen Benutzernamen einzugeben und ein Passwort über die Browser-Erweiterung zu erstellen. Stattdessen empfehlen wir dir, den Benutzernamen und das Passwort direkt in der mobilen App zu generieren.",
+    "message": "Standardmäßig fordern wir dich nicht dazu auf, deinen Nutzernamen einzugeben und ein Passwort über die Browser-Erweiterung zu erstellen. Stattdessen empfehlen wir dir, den Nutzernamen und das Passwort direkt in der mobilen App zu generieren.",
     "description": "Explains the default security approach of creating login and password in the mobile app"
   },
   "add_new_learn_more_tooltip_content_2": {
-    "message": "Du kannst deinen Benutzernamen und/oder dein Passwort in das obige Formular eingeben und in deinem Tresor in der mobilen App speichern.",
+    "message": "Du kannst deinen Nutzernamen und/oder dein Passwort in das obige Formular eingeben und in deinem Tresor in der mobilen App speichern.",
     "description": "Explains the option to enter login and password in the browser extension and save it to the mobile app"
   },
   "blocked_text": {
@@ -1160,19 +1168,19 @@
     "description": "Button label to open the external popup."
   },
   "connect_header": {
-    "message": "Scanne diesen QR-Code mit deiner 2FAS Pass Mobile App.",
+    "message": "Tippe in der mobilen 2FAS Pass App auf „Verbinden“, um den QR-Code zu scannen.",
     "description": "Header instructing the user to tap Connect in the mobile app to scan the QR code"
   },
   "connect_description": {
-    "message": "Führe diesen Schritt durch, wenn du die Browser-Erweiterung zum ersten Mal startest, um eine Verbindung zur App herzustellen.",
+    "message": "Führe diesen Schritt durch, wenn du die Browser-Erweiterung zum ersten Mal startest, um sie sicher mit deiner mobilen App zu verbinden.",
     "description": "Explains the need to scan the QR code for secure access during each browser launch"
   },
   "connect_add_new_device": {
-    "message": "Neues Gerät hinzufügen",
+    "message": "Gerät hinzufügen",
     "description": "Button text shown on the empty device select view that opens the QR code view"
   },
   "connect_connecting": {
-    "message": "Verbindet ...",
+    "message": "Verbinden…",
     "description": "Message displayed while the connection process is ongoing"
   },
   "connect_connection_opened": {
@@ -1204,7 +1212,7 @@
     "description": "Text for link to QR code view if having trouble with push notification"
   },
   "connect_push_trouble_tooltip": {
-    "message": "Überprüfe bitte die App, sollte die Benachrichtigung nicht nach ein paar Sekunden ankommen.",
+    "message": "Sollte die Push-Benachrichtigung nicht innerhalb weniger Sekunden ankommen, überprüfe bitte deine mobile App",
     "description": "Tooltip text explaining what to do if the push notification does not arrive"
   },
   "connect_push_trouble_tooltip_or": {
@@ -1212,7 +1220,7 @@
     "description": "The word 'or' used between two options"
   },
   "connect_push_trouble_tooltip_use_qr": {
-    "message": "Nutze den QR-Code",
+    "message": "nutze den QR-Code",
     "description": "Instruction to use QR code as an alternative method"
   },
   "connect_device_new_header": {
@@ -1228,7 +1236,7 @@
     "description": "Button text to initiate device connection via QR code"
   },
   "details_header_login": {
-    "message": "Log-in-Details",
+    "message": "Login-Details",
     "description": "Header for the Login details section"
   },
   "details_header_payment_card": {
@@ -1236,7 +1244,7 @@
     "description": "Header for the Payment Card details section"
   },
   "details_header_secure_note": {
-    "message": "Sichere Notizen-Details.",
+    "message": "Details der sicheren Notiz",
     "description": "Header for the Secure Note details section"
   },
   "details_field_one": {
@@ -1268,7 +1276,7 @@
     "description": "Header for the delete login confirmation section"
   },
   "details_delete": {
-    "message": "Entferne diesen Eintrag von deinem Tresor",
+    "message": "Entferne diesen Eintrag aus deinem Tresor",
     "description": "Button label to delete the item from the Vault"
   },
   "details_name_required": {
@@ -1276,15 +1284,15 @@
     "description": "Validation message indicating that the name field is required"
   },
   "details_name_max_length": {
-    "message": "Der Name muss kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Name muss kürzer als 256 Zeichen sein.",
     "description": "Validation message indicating the maximum length for the name field"
   },
   "details_username_max_length": {
-    "message": "Der Nutzername muss kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Nutzername muss kürzer als 256 Zeichen sein.",
     "description": "Validation message indicating the maximum length for the username field"
   },
   "details_item_not_found": {
-    "message": "Etwas ist schiefgelaufen. Der Eintrag wurde nicht gefunden. Synchronisiere die App mit deinem Mobilgerät und versuche es erneut.",
+    "message": "Etwas ist schiefgelaufen. Eintrag nicht gefunden. Synchronisiere mit deiner mobilen App und versuche es erneut.",
     "description": "Error shown when the requested item is not found, suggesting reconnection"
   },
   "details_security_type": {
@@ -1312,7 +1320,7 @@
     "description": "Text shown when no domain is assigned to the item"
   },
   "details_name_copied": {
-    "message": "Name in die Zwischenablage kopiert",
+    "message": "Name kopiert",
     "description": "Success message shown when the name is copied to clipboard"
   },
   "details_change_password_in_service": {
@@ -1324,7 +1332,7 @@
     "description": "Tooltip for the change password button. DOMAIN is replaced at runtime with the service domain"
   },
   "details_toggle_password_visibility": {
-    "message": "Passwortanzeige umschalten",
+    "message": "Passwort ein-/ausblenden",
     "description": "Title for the button that toggles password visibility"
   },
   "details_generate_password": {
@@ -1336,11 +1344,11 @@
     "description": "Text indicating that some data can be fetched from the mobile app"
   },
   "details_fetch_title": {
-    "message": "Extrem sichere Daten abgefragt",
+    "message": "Sehr sichere Daten abrufen",
     "description": "Title for the fetch highly secret data link"
   },
   "details_sif_not_fetched": {
-    "message": "Dieser Eintrag ist nur in der App verfügbar. Klicke auf den \"Abrufen\"-Button oben auf dem Fenster, um ihn abzurufen.",
+    "message": "Diese Daten sind nur in deiner mobilen App verfügbar. Klicke oben in diesem Fenster auf „Abrufen“, um sie abzurufen.",
     "description": "Message indicating that the highly secret data has not been fetched yet"
   },
   "details_notes_placeholder": {
@@ -1356,7 +1364,7 @@
     "description": "Label for the additional info field in the item details"
   },
   "details_additional_info_placeholder": {
-    "message": "Die Zusatzinformationen sind leer.",
+    "message": "Keine Zusatzinformationen",
     "description": "Placeholder text for the additional info input field"
   },
   "details_card_number": {
@@ -1364,11 +1372,11 @@
     "description": "Label for the card number field in payment card details"
   },
   "details_card_number_decrypt_error": {
-    "message": "Fehler beim Entschlüsseln von Kartennummer. Bitte verbinde dich erneut mit der Browser-Erweiterung.",
+    "message": "Fehler beim Entschlüsseln der Kartennummer. Bitte synchronisiere die Browser-Erweiterung erneut mit deiner mobilen App.",
     "description": "Error message displayed when decrypting the card number fails"
   },
   "details_toggle_card_number_visibility": {
-    "message": "Kartennummer sichtbar machen",
+    "message": "Kartennummer ein-/ausblenden",
     "description": "Title for the button that toggles card number visibility"
   },
   "details_expiration_date": {
@@ -1376,11 +1384,11 @@
     "description": "Label for the expiration date field in payment card details"
   },
   "details_expiration_date_decrypt_error": {
-    "message": "Fehler beim Entschlüsseln vom Ablaufdatum",
+    "message": "Fehler beim Entschlüsseln des Ablaufdatums.",
     "description": "Error message displayed when decrypting the expiration date fails"
   },
   "details_toggle_expiration_date_visibility": {
-    "message": "Ablaufdatum sichtbar machen",
+    "message": "Ablaufdatum ein-/ausblenden",
     "description": "Title for the button that toggles expiration date visibility"
   },
   "details_copy_expiration_date": {
@@ -1388,27 +1396,27 @@
     "description": "Title for the button that copies expiration date to clipboard"
   },
   "details_security_code": {
-    "message": "CVC",
+    "message": "Kartenprüfnummer",
     "description": "Label for the security code field in payment card details"
   },
   "details_security_code_decrypt_error": {
-    "message": "Fehler beim Entschlüsseln des Sicherheitscodes",
+    "message": "Fehler beim Entschlüsseln der Kartenprüfnummer.",
     "description": "Error message displayed when decrypting the security code fails"
   },
   "details_toggle_security_code_visibility": {
-    "message": "Sicherheitscode sichtbar machen",
+    "message": "Kartenprüfnummer ein-/ausblenden",
     "description": "Title for the button that toggles security code visibility"
   },
   "details_cardholder_required": {
-    "message": "Der Kartenbesitzer ist erforderlich.",
+    "message": "Der Name des/der Karteninhaber*in ist erforderlich.",
     "description": "Validation message indicating that the cardholder field is required"
   },
   "details_cardholder_max_length": {
-    "message": "Der Kartenbesitzer muss kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Name des/der Karteninhaber*in muss kürzer als 256 Zeichen sein.",
     "description": "Validation message indicating the maximum length for the cardholder field"
   },
   "details_cardholder_copied": {
-    "message": "Kartenbesitzer wurde in die Zwischenablage kopiert",
+    "message": "Inhabername kopiert",
     "description": "Success message shown when the cardholder is copied to clipboard"
   },
   "details_card_number_required": {
@@ -1436,27 +1444,27 @@
     "description": "Informational message indicating that the payment card expiration date is in the past"
   },
   "details_security_code_required": {
-    "message": "Der Sicherheitscode ist erforderlich.",
+    "message": "Die Kartenprüfnummer ist erforderlich.",
     "description": "Validation message indicating that the security code field is required"
   },
   "details_security_code_invalid": {
-    "message": "Der Sicherheitscode muss 3 oder 4 Nummern lang sein.",
+    "message": "Die Kartenprüfnummer muss 3 oder 4 Ziffern lang sein.",
     "description": "Validation message indicating that the security code must be 3 or 4 digits"
   },
   "details_security_code_too_long": {
-    "message": "Sicherheitsnummer ist ungültig.",
+    "message": "Die Kartenprüfnummer ist ungültig.",
     "description": "Warning message displayed when the security code has 4 digits but the detected card issuer requires 3 digits"
   },
   "details_secure_note_text_max_length": {
-    "message": "Die sichere Notiz muss kürzer wie 16384 Zeichen sein.",
+    "message": "Die sichere Notiz muss kürzer als 16.384 Zeichen sein.",
     "description": "Validation message indicating the maximum length for the secure note text field"
   },
   "details_additional_info_max_length": {
-    "message": "Die Zusatzinformationen müssen kürzer wie 16384 Zeichen sein.",
+    "message": "Die Zusatzinformationen müssen kürzer als 16.384 Zeichen sein.",
     "description": "Validation message indicating the maximum length for the additional info field"
   },
   "details_header_wifi": {
-    "message": "WLAN-Details",
+    "message": "Wi-Fi-Details",
     "description": "Header for the Wi-Fi details section"
   },
   "details_wifi_network": {
@@ -1464,15 +1472,15 @@
     "description": "Label for the SSID/network name field in Wi-Fi details"
   },
   "details_wifi_ssid_max_length": {
-    "message": "SSID muss kürzer wie 256 Zeichen lang sein.",
+    "message": "Die SSID muss kürzer als 256 Zeichen sein.",
     "description": "Validation message indicating the maximum length for the SSID field"
   },
   "details_wifi_notes_max_length": {
-    "message": "Notizen müssen kürzer wie 16,385 Zeichen lang sein.",
+    "message": "Die Notizen müssen kürzer als 16.385 Zeichen sein.",
     "description": "Validation message indicating the maximum length for the Wi-Fi notes field"
   },
   "details_wifi_password_decrypt_error": {
-    "message": "Fehler beim Entschlüsseln des WLAN-Passworts. Bitte synchronisiere die Daten erneut mit deiner mobilen App.",
+    "message": "Fehler beim Entschlüsseln des Wi-Fi-Passworts. Bitte synchronisiere die Daten erneut mit deiner mobilen App.",
     "description": "Error message displayed when decrypting the Wi-Fi password fails"
   },
   "details_wifi_show_qr": {
@@ -1480,11 +1488,11 @@
     "description": "Link to show Wi-Fi QR code for scanning"
   },
   "details_wifi_toggle_password_visibility": {
-    "message": "Passwort aufdecken",
+    "message": "Wi-Fi-Passwort ein-/ausblenden",
     "description": "Title for the button that toggles Wi-Fi password visibility"
   },
   "details_wifi_type": {
-    "message": "Eingeben",
+    "message": "Typ",
     "description": "Label for the Wi-Fi security type field"
   },
   "details_wifi_hidden_yes": {
@@ -1524,7 +1532,7 @@
     "description": "Header message displayed on the error fallback screen"
   },
   "error_fallback_description": {
-    "message": "Ein unerwarteter Fehler ist aufgetreten. Klicke auf die Button, um es erneut zu versuchen.",
+    "message": "Ein unerwarteter Fehler ist aufgetreten. Klicke auf den Button unten, um es erneut zu versuchen.",
     "description": "Description message displayed on the error fallback screen"
   },
   "error_fallback_retry_button": {
@@ -1543,8 +1551,16 @@
     "message": "Überprüfe dein Mobilgerät",
     "description": "Subheader explaining that the user should approve the request on their mobile phone"
   },
+  "fetch_push_open_app_header": {
+    "message": "Öffne die 2FAS Pass App,\num die Anfrage zu akzeptieren",
+    "description": "Header shown when the push notification could not be delivered and the user has to open the mobile app"
+  },
+  "fetch_push_open_app_subheader": {
+    "message": "Die Anfrage wartet in der App",
+    "description": "Subheader shown when the push notification could not be delivered; the request waits in the mobile app"
+  },
   "fetch_push_waiting_for_mobile": {
-    "message": "Wartet auf die Rückmeldung der App ...",
+    "message": "Wartet auf die Rückmeldung der App…",
     "description": "Message displayed while waiting for a response from the mobile app"
   },
   "fetch_connection_error_header": {
@@ -1556,19 +1572,19 @@
     "description": "Error message displayed when the FCM token is unregistered"
   },
   "fetch_connection_timeout_header": {
-    "message": "Zeitüberschreitung\nAufgrund von Inaktivität.",
+    "message": "Zeitüberschreitung\naufgrund von Inaktivität.",
     "description": "Error message displayed when the connection times out due to inactivity"
   },
   "fetch_continue_updating_header": {
-    "message": "Führen sie die Aktualisierung bitte in der App fort",
+    "message": "Setze die Aktualisierung in der 2FAS Pass App fort",
     "description": "Header prompting the user to continue updating in the mobile app"
   },
   "fetch_continue_updating_description": {
-    "message": "Um diesen Eintrag zu aktualisieren, schließe \nden Vorgang in der App ab",
+    "message": "Um diesen Eintrag zu aktualisieren, fahre in deiner mobilen App fort.",
     "description": "Explains that the user should continue the process on their mobile phone"
   },
   "fetch_full_sync_description": {
-    "message": "Fahre bitte in der App fort, um den Synchronisationsprozess fortzusetzen.",
+    "message": "Fahre bitte in deiner mobilen App fort, um die Synchronisierung abzuschließen.",
     "description": "Explains that the user should continue the full sync process on their mobile phone"
   },
   "fetch_sif_request_description": {
@@ -1588,7 +1604,7 @@
     "description": "Toast message displayed when a login is successfully deleted"
   },
   "fetch_delete_login_cancel_toast": {
-    "message": "Entfernung des Eintrages abgelehnt",
+    "message": "Entfernen des Eintrags abgebrochen",
     "description": "Toast message displayed when the user cancels the login deletion process"
   },
   "fetch_fetch_request_accept_toast": {
@@ -1600,11 +1616,11 @@
     "description": "Toast message displayed when a fetch request is rejected"
   },
   "fetch_new_login_added_toast": {
-    "message": "Neuer Eintrag hinzugefügt",
+    "message": "Eintrag hinzugefügt",
     "description": "Toast message displayed when a new login item is successfully added"
   },
   "fetch_new_login_added_t1_toast": {
-    "message": "Ein neuer Eintrag wurde in der Stufe 1 hinzugefügt (nur in der App)",
+    "message": "Neuer Eintrag „Extrem sicher“ hinzugefügt (nur in der mobilen App verfügbar)",
     "description": "Toast shown when a new login is added in tier 1, available only in the mobile app"
   },
   "fetch_new_login_added_in_another_vault_toast": {
@@ -1612,7 +1628,7 @@
     "description": "Toast shown when a new login is added in another vault"
   },
   "fetch_new_login_cancel_toast": {
-    "message": "Eintrag hinzufügen abgebrochen",
+    "message": "Hinzufügen des Eintrags abgebrochen",
     "description": "Toast message displayed when the user cancels adding a new login item"
   },
   "fetch_generic_request_accept_toast": {
@@ -1632,7 +1648,7 @@
     "description": "Toast message displayed when a payment card request is accepted"
   },
   "fetch_wifi_request_accept_toast": {
-    "message": "WLAN-Passwort Anfrage akzeptiert",
+    "message": "Wi-Fi-Passwort-Anfrage akzeptiert",
     "description": "Toast message displayed when a WiFi password request is accepted"
   },
   "fetch_request_cancel_toast": {
@@ -1648,19 +1664,19 @@
     "description": "Toast message displayed when the user cancels updating a login item"
   },
   "fetch_update_login_added_in_t1_toast": {
-    "message": "Eintrag in Stufe 1 aktualisiert (Nur in der App)",
+    "message": "Eintrag „Extrem sicher“ aktualisiert (nur in der mobilen App verfügbar)",
     "description": "Toast shown when a login is updated in tier 1, available only in the mobile app"
   },
   "fetch_update_login_added_in_another_vault_toast": {
-    "message": "Eintrag im anderen Tresor aktualisiert",
+    "message": "Eintrag in einem anderen Tresor aktualisiert",
     "description": "Toast shown when a login is updated in another vault"
   },
   "fetch_full_sync_cancel_toast": {
-    "message": "Synchronisation abgebrochen",
+    "message": "Synchronisierung abgebrochen",
     "description": "Toast message displayed when a full sync operation is canceled"
   },
   "fetch_full_sync_completed_toast": {
-    "message": "Synchronisation abgeschlossen",
+    "message": "Synchronisierung abgeschlossen",
     "description": "Toast message displayed when a full sync operation is completed successfully"
   },
   "password_generator_title": {
@@ -1680,7 +1696,7 @@
     "description": "Title for the regenerate password button"
   },
   "password_generator_uppercase": {
-    "message": "Großgeschriebene Buchstaben",
+    "message": "Großbuchstaben",
     "description": "Checkbox label for including uppercase letters"
   },
   "password_generator_numbers": {
@@ -1688,7 +1704,7 @@
     "description": "Checkbox label for including numbers"
   },
   "password_generator_special_chars": {
-    "message": "Spezielle Zeichen",
+    "message": "Sonderzeichen",
     "description": "Checkbox label for including special characters"
   },
   "password_generator_use_password": {
@@ -1728,7 +1744,7 @@
     "description": "Firefox: numbered steps, one per line (separated by \\n). Keep the menu and setting names exactly as Firefox shows them."
   },
   "private_access_copy_info": {
-    "message": "Wenn du das nicht aktivieren möchtest, kopiere Benutzername und Passwort aus der Liste der Einträge und füge sie selbst ein.",
+    "message": "Wenn du das nicht aktivieren möchtest, kopiere Nutzername und Passwort aus der Liste der Einträge und füge sie selbst ein.",
     "description": "Alternative shown below the steps: copy the credentials from the item list instead of allowing the extension."
   },
   "private_access_go_to_list": {
@@ -1740,7 +1756,7 @@
     "description": "Prompt to rate the extension in the Chrome Web Store"
   },
   "settings_rate_us_firefox": {
-    "message": "Bewerte uns Firefox Browser Add-ons Store",
+    "message": "Bewerte uns im Firefox Browser Add-ons Store",
     "description": "Prompt to rate the extension in Firefox Browser Add-ons"
   },
   "settings_rate_us_edge": {
@@ -1756,7 +1772,7 @@
     "description": "Header for the about section in settings"
   },
   "settings_about_thank_you": {
-    "message": "Danke für das Nutzen von 2FAS Pass,\nEin quelloffenes Projekt mit Cyber-Security im Herzen.",
+    "message": "Danke, dass du 2FAS Pass nutzt,\nein Projekt mit offengelegtem Quellcode, bei dem Cybersicherheit im Mittelpunkt steht.",
     "description": "Thank you message for users of the 2FAS Pass extension"
   },
   "settings_about_thank_you_subheader": {
@@ -1772,7 +1788,7 @@
     "description": "Link to the 2FAS Pass website"
   },
   "settings_privacy_policy": {
-    "message": "Datenschutzerklärung",
+    "message": "Datenschutz",
     "description": "Link to the privacy policy of 2FAS Pass"
   },
   "settings_eula": {
@@ -1780,7 +1796,7 @@
     "description": "Link to the End User License Agreement for 2FAS Pass"
   },
   "settings_lets_connect": {
-    "message": "Treten wir in Kontakt",
+    "message": "Bleib in Kontakt",
     "description": "Prompt to connect with the 2FAS Pass team or community"
   },
   "settings_licenses_menu_link": {
@@ -1788,11 +1804,11 @@
     "description": "Settings About menu link that opens the open source licenses page"
   },
   "settings_cross_domain_autofill_domains": {
-    "message": "Automatisch Ausfüllen Domains",
+    "message": "Domain-Regeln",
     "description": "Page title for the cross-domain autofill domains settings page"
   },
   "settings_cross_domain_autofill_domains_subtitle": {
-    "message": "Domains mit benutzerdefinierten \"automatisch Ausfüllen\"-Einstellungen.",
+    "message": "Domains mit benutzerdefinierten Einstellungen für das automatische Ausfüllen",
     "description": "Subtitle for the cross-domain autofill domains settings page"
   },
   "settings_cross_domain_tab_always_autofill": {
@@ -1800,23 +1816,23 @@
     "description": "Tab label for the always autofill (trusted) domains list"
   },
   "settings_cross_domain_tab_never_autofill": {
-    "message": "Niemals automatisch ausfüllen",
+    "message": "Nie automatisch ausfüllen",
     "description": "Tab label for the never autofill (untrusted) domains list"
   },
   "settings_cross_domains_description": {
-    "message": "Vorschläge für das automatische Ausfüllen über verschiedene Domains hinweg werden für die folgenden Domains übersprungen, und die Eingabefelder werden automatisch ausgefüllt.",
+    "message": "Abfragen zum domänenübergreifenden automatischen Ausfüllen werden für die folgenden Domains übersprungen und die Eingabefelder werden automatisch ausgefüllt.",
     "description": "Explains that trusted domains won't show cross-domain confirmation prompts"
   },
   "settings_cross_domains_empty": {
-    "message": "Es gibt keinen Domains, denen du momentan vertraust.",
+    "message": "Es gibt noch keine vertrauenswürdigen Domains.",
     "description": "Message displayed when no domains are trusted for cross-domain autofill"
   },
   "settings_cross_domains_remove": {
-    "message": "Entferne ausgewählte Domains von der Vertrauenliste.",
+    "message": "Entferne die ausgewählte Domain von der Liste vertrauenswürdiger Domains.",
     "description": "Button label to remove a domain from the trusted list"
   },
   "settings_cross_domains_remove_toast": {
-    "message": "Die Domain wurde von der Vertrauenliste entfernt",
+    "message": "Die Domain wurde von der Liste vertrauenswürdiger Domains entfernt",
     "description": "Message displayed when a domain is successfully removed from the trusted list"
   },
   "settings_cross_domains_add_required": {
@@ -1832,7 +1848,7 @@
     "description": "Validation message when trying to add a domain that is already in the trusted list"
   },
   "settings_cross_domains_add_success": {
-    "message": "Die Domain wurde erfolgreich zu deiner Vertrautenlisten hinzugefügt",
+    "message": "Die Domain wurde erfolgreich zur Liste vertrauenswürdiger Domains hinzugefügt",
     "description": "Message displayed when a domain is successfully added to the trusted list"
   },
   "settings_cross_domains_add_domain_text": {
@@ -1844,7 +1860,7 @@
     "description": "Label for the button to add another domain to the trusted list"
   },
   "settings_cross_domains_add_input_placeholder": {
-    "message": "Zu vertrauender Domain eingeben",
+    "message": "Vertrauenswürdige Domain",
     "description": "Placeholder text for the input field to add a new domain to the trusted list"
   },
   "settings_cross_domains_add_submit_title": {
@@ -1852,11 +1868,11 @@
     "description": "Title for the button to submit a new domain to the trusted list"
   },
   "settings_cross_domains_add_cancel_title": {
-    "message": "Vorgang abgebrochen",
+    "message": "Vertrauen dieser Domain abbrechen",
     "description": "Title for the button to cancel trusting a new domain"
   },
   "settings_cross_domains_remove_dialog_message": {
-    "message": "Bist du dir sicher, dass du die Domain DOMAIN von der Vertrautenliste entfernen möchtest?",
+    "message": "Bist du dir sicher, dass du DOMAIN von der Liste vertrauenswürdiger Domains entfernen möchtest?",
     "description": "Confirmation message when removing a domain from the trusted list"
   },
   "settings_cross_domains_remove_dialog_message_replace_fallback": {
@@ -1880,7 +1896,7 @@
     "description": "Message displayed when no domains are blocked for cross-domain autofill"
   },
   "settings_cross_domains_untrusted_remove": {
-    "message": "Ausgewählte Domain von der Liste entfernen.",
+    "message": "Entferne die ausgewählte Domain von der Blockierliste.",
     "description": "Button label to remove a domain from the untrusted list"
   },
   "settings_cross_domains_untrusted_remove_toast": {
@@ -1908,7 +1924,7 @@
     "description": "Label for the button to add another domain to the untrusted list"
   },
   "settings_cross_domains_untrusted_add_input_placeholder": {
-    "message": "Zu blockierende Domain eingeben",
+    "message": "Zu blockierende Domain",
     "description": "Placeholder text for the input field to add a new domain to the untrusted list"
   },
   "settings_cross_domains_untrusted_add_submit_title": {
@@ -1916,11 +1932,11 @@
     "description": "Title for the button to submit a new domain to the untrusted list"
   },
   "settings_cross_domains_untrusted_add_cancel_title": {
-    "message": "Aufhören diese Domain zu blockieren",
+    "message": "Aufhören, diese Domain zu blockieren",
     "description": "Title for the button to cancel blocking a new domain"
   },
   "settings_cross_domains_untrusted_remove_dialog_message": {
-    "message": "Bist du dir sicher, dass du die Domain DOMAIN von der Blockierenliste entfernen möchtest?",
+    "message": "Bist du dir sicher, dass du DOMAIN von der Blockierliste entfernen möchtest?",
     "description": "Confirmation message when removing a domain from the untrusted list"
   },
   "settings_cross_domains_untrusted_remove_dialog_message_replace_fallback": {
@@ -1940,7 +1956,7 @@
     "description": "Header for the trusted devices section in settings"
   },
   "settings_devices_description": {
-    "message": "Dies ist eine Liste aller verbundenen Browser-Erweiterungen. Nicht mehr benötigte Erweiterungen kannst du hier entfernen.",
+    "message": "Liste der Geräte, die mit dieser Browser-Erweiterung verbunden sind. Trenne hier die Verbindung zu Geräten, die du nicht mehr verwendest.",
     "description": "Description for managing trusted devices"
   },
   "settings_devices_unknown_platform": {
@@ -1968,15 +1984,15 @@
     "description": "Label for the last connected column in the trusted devices list"
   },
   "settings_devices_disconnect_title": {
-    "message": "Dieses Gerät entfernen",
+    "message": "Verbindung zu diesem Gerät trennen",
     "description": "Title for the disconnect trusted device button"
   },
   "settings_devices_dialog_message": {
-    "message": "Bist du sicher, dass die dieses Gerät entfernen möchtest?",
+    "message": "Bist du sicher, dass du die Verbindung zu diesem Gerät trennen möchtest?",
     "description": "Confirmation message when disconnecting a trusted device"
   },
   "settings_devices_dialog_submessage_current_device": {
-    "message": "Dies ist dein aktuelles Gerät! Wenn du die Verbindung trennst, werden alle zukünftigen Aktionen, wie das Abrufen von Passworten, blockiert.",
+    "message": "Dies ist dein aktuelles Gerät! Wenn du die Verbindung trennst, werden alle zukünftigen Aktionen, wie das Abrufen von Passwörtern, blockiert.",
     "description": "Warning sub-message when disconnecting the current trusted device"
   },
   "settings_devices_dialog_cancel_text": {
@@ -1988,43 +2004,43 @@
     "description": "Confirm button text in the disconnect trusted device confirmation dialog"
   },
   "settings_logs_menu_link": {
-    "message": "Send logs",
+    "message": "Logs senden",
     "description": "Settings About menu link to diagnostic logs page"
   },
   "settings_logs_title": {
-    "message": "Diagnostic logs",
+    "message": "Diagnose-Logs",
     "description": "Title of the diagnostic logs settings page"
   },
   "settings_logs_description": {
-    "message": "Diagnostic logs record application events to help support investigate issues. Logs never contain passwords, notes or other item contents — at most they include item identifiers.",
+    "message": "Diagnose-Logs helfen dabei, Probleme in der Erweiterung zu erkennen und zu beheben.\nLogs enthalten niemals Passwörter, Notizen oder andere Inhalte deines Tresors.\nSie enthalten nur technische Informationen, die zur Fehlerbehebung nötig sind, und können Eintragskennungen enthalten.",
     "description": "Explanation of what diagnostic logs contain and their purpose"
   },
   "settings_logs_send_to_team": {
-    "message": "If you're experiencing any issues, please download the logs and send them to the 2FAS Team.",
+    "message": "Wenn bei dir ein Problem auftritt, bittet dich das 2FAS Team eventuell, die Logs zu exportieren und mit ihm zu teilen.",
     "description": "Call to action asking the user to download logs and send them to the 2FAS Team when issues occur"
   },
   "settings_logs_download_button": {
-    "message": "Download logs",
+    "message": "Logs exportieren",
     "description": "Button to export current diagnostic logs as a JSON file"
   },
   "settings_logs_download_success": {
-    "message": "Diagnostic logs exported",
+    "message": "Diagnose-Logs exportiert",
     "description": "Toast shown when logs are exported successfully"
   },
   "settings_logs_download_error": {
-    "message": "Failed to export diagnostic logs",
+    "message": "Fehler beim Exportieren der Diagnose-Logs",
     "description": "Toast shown when log export fails"
   },
   "settings_logs_empty_toast": {
-    "message": "No diagnostic logs to export yet",
+    "message": "Noch keine Diagnose-Logs zum Exportieren vorhanden",
     "description": "Toast shown when user tries to export but there are no logs"
   },
   "settings_logs_safari_hint": {
-    "message": "Klicke auf die Schaltfläche unten, um deine Diagnoseprotokolle zu speichern. Du kannst diesen Tab danach schließen.",
+    "message": "Klicke auf die Schaltfläche unten, um deine Diagnose-Logs zu speichern. Du kannst diesen Tab danach schließen.",
     "description": "Instruction shown on the Safari download helper tab"
   },
   "settings_save_prompt_header": {
-    "message": "\"Eintrag speichern\" Abfrage",
+    "message": "„Eintrag speichern“-Abfrage",
     "description": "Header for the save login prompt settings"
   },
   "settings_save_prompt_description": {
@@ -2048,7 +2064,7 @@
     "description": "Option to disable save login prompts"
   },
   "settings_theme": {
-    "message": "Thema",
+    "message": "Design",
     "description": "Label for the theme settings"
   },
   "settings_language": {
@@ -2092,7 +2108,7 @@
     "description": "Header for the notifications settings"
   },
   "settings_notifications_description": {
-    "message": "Wähle einen Benachrichtigungsmechanismus, der dich über die Kommunikation von der Browser-Erweiterung und der App informiert.",
+    "message": "Wähle einen Benachrichtigungsmechanismus, der dich über die Kommunikation zwischen der mobilen 2FAS Pass App und dieser Browser-Erweiterung informiert.",
     "description": "Explains how to configure notifications for communication between the mobile app and extension"
   },
   "settings_notifications_send_test": {
@@ -2100,7 +2116,7 @@
     "description": "Button label to send a test notification"
   },
   "settings_allow_logs": {
-    "message": "Erlaube es anonyme Fehlerberichte zu senden",
+    "message": "Erlaube das Senden anonymer Absturzberichte",
     "description": "Option to enable sending anonymous crash logs"
   },
   "settings_ext_name_label": {
@@ -2116,11 +2132,11 @@
     "description": "Validation message when the extension name is not provided"
   },
   "settings_ext_name_validate_min_length": {
-    "message": "Bitte wähle einen Namen für die Browser-Erweiterung der mindestens 3 Zeichen lang ist.",
+    "message": "Bitte gib einen Namen für die Browser-Erweiterung mit mindestens 3 Zeichen ein.",
     "description": "Validation message when the extension name is too short"
   },
   "settings_ext_name_validate_max_length": {
-    "message": "Bitte wähle einen Namen für die Browser-Erweiterung. Dieser muss kürzer wie 32 Zeichen sein.",
+    "message": "Bitte gib einen Namen für die Browser-Erweiterung mit höchstens 32 Zeichen ein.",
     "description": "Validation message when the extension name is too long"
   },
   "settings_context_menu_text": {
@@ -2128,7 +2144,7 @@
     "description": "Option to enable or disable the extension's context menu options"
   },
   "settings_excluded_domains": {
-    "message": "Domains ignorieren",
+    "message": "Ignorierte Domains",
     "description": "Label for the excluded domains settings"
   },
   "settings_danger_zone": {
@@ -2156,7 +2172,7 @@
     "description": "Button label to cancel the reset action"
   },
   "settings_excluded_domains_description": {
-    "message": "2FAS Pass wird für die folgenden Domains \nnicht vorschlagen,\nneue Einträge hinzuzufügen",
+    "message": "2FAS Pass schlägt für die folgenden Domains \nnicht vor, neue Einträge hinzuzufügen.",
     "description": "Explains that excluded domains won't prompt for adding new logins"
   },
   "settings_excluded_domains_empty": {
@@ -2164,7 +2180,7 @@
     "description": "Message displayed when no domains are excluded"
   },
   "settings_excluded_domains_remove": {
-    "message": "Entferne ausgewählte Domains von der Ignorieren-Liste.",
+    "message": "Entferne die ausgewählte Domain von der Ignorierliste.",
     "description": "Button label to remove a domain from the excluded list"
   },
   "settings_excluded_domains_remove_toast": {
@@ -2184,7 +2200,7 @@
     "description": "Validation message when trying to add a domain that is already in the ignored list"
   },
   "settings_excluded_domains_add_success": {
-    "message": "Domain erfolgreich zur Ignorierliste hinzugefügt ",
+    "message": "Domain erfolgreich zur Ignorierliste hinzugefügt",
     "description": "Message displayed when a domain is successfully added to the ignored list"
   },
   "settings_excluded_domains_add_domain_text": {
@@ -2196,7 +2212,7 @@
     "description": "Label for the button to add another domain to the ignored list"
   },
   "settings_excluded_domains_add_input_placeholder": {
-    "message": "Gib die zu ignorierende Domain ein:",
+    "message": "Zu ignorierende Domain",
     "description": "Placeholder text for the input field to add a new domain to the ignored list"
   },
   "settings_excluded_domains_add_submit_title": {
@@ -2204,11 +2220,11 @@
     "description": "Title for the button to submit a new domain to the ignored list"
   },
   "settings_excluded_domains_add_cancel_title": {
-    "message": "Aufhören, diese Domain zu ignorieren",
+    "message": "Ignorieren dieser Domain abbrechen",
     "description": "Title for the button to cancel ignoring a new domain to the ignored list"
   },
   "settings_excluded_domains_remove_dialog_message": {
-    "message": "Bist du dir sicher, dass du die Domain DOMAIN von der Ignorierenliste entfernen möchtest?",
+    "message": "Bist du dir sicher, dass du DOMAIN von der Liste der ignorierten Domains entfernen möchtest?",
     "description": "Confirmation message when removing a domain from the ignored list"
   },
   "settings_excluded_domains_remove_dialog_message_replace_fallback": {
@@ -2224,11 +2240,11 @@
     "description": "Confirm button text in the remove domain confirmation dialog"
   },
   "settings_safe_browsing": {
-    "message": "Aktiviere \" Safe Browsing\" in Chrome",
+    "message": "Aktiviere „Safe Browsing“ in Chrome",
     "description": "Option to enable safe browsing in Chrome"
   },
   "settings_safe_browsing_reports": {
-    "message": "Schicke \"Safe browsing\" Reporte an Chrome",
+    "message": "Sende „Safe Browsing“-Berichte an Chrome",
     "description": "Option to send safe browsing reports to Chrome"
   },
   "settings_only_on_restart": {
@@ -2264,11 +2280,11 @@
     "description": "Header for the idle lock settings"
   },
   "settings_idle_lock_description": {
-    "message": "Wähe eine Zeit, nach welcher die Browser-Erweiterung sich automatisch sperrt.",
+    "message": "Wähle die Zeit, nach der sich die Browser-Erweiterung automatisch sperrt, wenn du sie nicht verwendest.",
     "description": "Description for configuring idle lock behavior"
   },
   "settings_idle_lock_premium_inactive": {
-    "message": "„Nur beim Neustart“ erfordert den Unlimited Plan. Bis deine mobile App ihn bestätigt, sperrt sich die Browser-Erweiterung nach MINUTES Minuten Inaktivität.",
+    "message": "„Nur beim Neustart“ erfordert den Unlimited-Plan. Bis deine mobile App ihn bestätigt, sperrt sich die Browser-Erweiterung nach MINUTES Minuten Inaktivität.",
     "description": "Hint shown when \"Only on restart\" is stored but no active unlimited plan is confirmed, so the idle lock falls back to MINUTES minutes"
   },
   "settings_idle_lock_tooltip_1": {
@@ -2308,11 +2324,11 @@
     "description": "Header for the cross-domain iframe autofill settings"
   },
   "settings_cross_domain_description": {
-    "message": "    Domains mit benutzerdefiniertem automatischen Ausfüllen.",
+    "message": "Domains mit benutzerdefinierten Einstellungen für das automatische Ausfüllen.",
     "description": "Description explaining the cross-domain iframe autofill security feature"
   },
   "settings_cross_domain_button": {
-    "message": "Domains automatisch ausfüllen",
+    "message": "Domain-Regeln",
     "description": "Link text to navigate to the cross-domain autofill settings page"
   },
   "settings_header": {
@@ -2340,7 +2356,7 @@
     "description": "Header title for the share item view"
   },
   "share_settings_title": {
-    "message": "Einstellung zum Teilen",
+    "message": "Freigabeeinstellungen",
     "description": "Section title for share configuration options"
   },
   "share_expiration_title": {
@@ -2404,11 +2420,11 @@
     "description": "Label for the share submit button"
   },
   "share_submitting": {
-    "message": "Wird geteilt ...",
+    "message": "Wird geteilt…",
     "description": "Label for the share button while submitting"
   },
   "share_error_encrypt": {
-    "message": "Fehler beim Entschlüsseln der Eintragsdaten. Bitte versuche es erneut.",
+    "message": "Fehler beim Verschlüsseln der Eintragsdaten. Bitte versuche es erneut.",
     "description": "Error message when encryption fails during sharing"
   },
   "share_error_api": {
@@ -2420,7 +2436,7 @@
     "description": "Error message when trying to share an item without decrypted sensitive data"
   },
   "share_error_size_exceeded": {
-    "message": "Die Eintragsdaten sind zu lang zum Teilen. Bitte reduziere den Inhalt und versuche es erneut.",
+    "message": "Dieser Eintrag ist zu groß, um ihn per Link zu teilen. Bitte reduziere den Inhalt und versuche es erneut.",
     "description": "Error message when encrypted share data exceeds the maximum allowed size of 16384 bytes"
   },
   "share_error_nothing_to_share": {
@@ -2432,23 +2448,23 @@
     "description": "Message when share feature cannot be used for the current item"
   },
   "share_import_header_login": {
-    "message": "Importiere Log-in für \n2FAS Pass...",
+    "message": "Einen Login in \n2FAS Pass importieren",
     "description": "Header for importing a shared Login item"
   },
   "share_import_header_secure_note": {
-    "message": "Importiere eine sichere Notiz für \n2FAS Pass...",
+    "message": "Eine sichere Notiz in \n2FAS Pass importieren",
     "description": "Header for importing a shared Secure Note item"
   },
   "share_import_header_payment_card": {
-    "message": "Importiere Zahlungsinformationen für \n2FAS Pass...",
+    "message": "Eine Zahlungskarte in \n2FAS Pass importieren",
     "description": "Header for importing a shared Payment Card item"
   },
   "share_import_header_wifi": {
-    "message": "Importiere WLAN für \n2FAS Pass...",
+    "message": "Ein Wi-Fi in \n2FAS Pass importieren",
     "description": "Header for importing a shared Wi-Fi item"
   },
   "share_import_header_custom": {
-    "message": "Importiere Notiz für \n2FAS Pass...",
+    "message": "Eine Notiz in \n2FAS Pass importieren",
     "description": "Header for importing a shared custom/text item"
   },
   "share_import_subheader": {
@@ -2464,7 +2480,7 @@
     "description": "Header for the password entry view"
   },
   "share_import_password_subheader": {
-    "message": "Die geteilten Daten sind passwortgeschützt. Bitte gib das Passwort ein, um es zu entschlüsseln.",
+    "message": "Die geteilten Daten sind passwortgeschützt. Bitte gib das Passwort ein, um sie zu entschlüsseln.",
     "description": "Subheader explaining password requirement"
   },
   "share_import_password_placeholder": {
@@ -2480,7 +2496,7 @@
     "description": "Error message when decryption fails due to wrong password"
   },
   "share_import_loading": {
-    "message": "Entschlüsselt geteilte Daten ...",
+    "message": "Geteilte Daten werden entschlüsselt…",
     "description": "Loading message while decrypting"
   },
   "share_import_fetch_error": {
@@ -2492,7 +2508,7 @@
     "description": "Error message when decryption fails"
   },
   "share_import_invalid_params": {
-    "message": "Ungültige Share-Link Parameter",
+    "message": "Ungültige Share-Link-Parameter.",
     "description": "Error message when share params are missing or invalid"
   },
   "share_import_name_required": {
@@ -2500,19 +2516,19 @@
     "description": "Validation message when name field is empty"
   },
   "share_import_name_max_length": {
-    "message": "Namen müssen kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Name muss kürzer als 256 Zeichen sein.",
     "description": "Validation message when name exceeds 255 characters"
   },
   "share_import_username_max_length": {
-    "message": "Benutzernamen müssen kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Nutzername muss kürzer als 256 Zeichen sein.",
     "description": "Validation message when username exceeds 255 characters"
   },
   "share_import_text_max_length": {
-    "message": "Texte müssen kürzer wie 16,385 Zeichen lang sein.",
+    "message": "Der Text muss kürzer als 16.385 Zeichen sein.",
     "description": "Validation message when secure note text exceeds 16384 characters"
   },
   "share_import_notes_max_length": {
-    "message": "Notizen müssen kürzer wie 16,385 Zeichen lang sein.",
+    "message": "Die Notizen müssen kürzer als 16.385 Zeichen sein.",
     "description": "Validation message when notes exceed 16384 characters"
   },
   "share_import_unsupported_type": {
@@ -2536,7 +2552,7 @@
     "description": "Toast message shown when link or password is copied"
   },
   "share_result_settings": {
-    "message": "Einstellungen teilen",
+    "message": "Freigabeeinstellungen",
     "description": "Section title for share settings summary on result view"
   },
   "share_result_expiration": {
@@ -2548,7 +2564,7 @@
     "description": "Label for one-time access in share result summary"
   },
   "share_result_password": {
-    "message": "Passwort geschützt",
+    "message": "Passwortgeschützt",
     "description": "Label for password status in share result summary"
   },
   "this_tab_matching_logins_header": {
@@ -2556,7 +2572,7 @@
     "description": "Header for the section displaying matching login items"
   },
   "this_tab_matching_logins_header_no_logins": {
-    "message": "Keine deiner Einträge passen",
+    "message": "Keiner deiner Einträge passt",
     "description": "Message displayed when no login items match the current tab"
   },
   "this_tab_all_logins_header": {
@@ -2576,27 +2592,27 @@
     "description": "Button label to forget the saved password for a login item"
   },
   "this_tab_more_forget_secure_note": {
-    "message": "Diese Notiz vergessen",
+    "message": "Notiz vergessen",
     "description": "Button label to forget the saved secure note"
   },
   "this_tab_more_forget_payment_card": {
-    "message": "Diese Karte vergessen",
+    "message": "Karte vergessen",
     "description": "Button label to forget the saved payment card"
   },
   "this_tab_more_uris": {
-    "message": "Website URL(s):",
+    "message": "Website-URL(s):",
     "description": "Label for displaying associated website URLs of a login item"
   },
   "this_tab_copy_to_clipboard": {
-    "message": "In die Zwischenablage kopieren",
+    "message": "Kopieren",
     "description": "Button label to copy data to the clipboard"
   },
   "this_tab_autofill_success": {
-    "message": "Automatisches Ausfüllen erfolgreich",
+    "message": "Erfolgreich ausgefüllt",
     "description": "Message displayed when autofill operation is successful"
   },
   "this_tab_autofill_no_password": {
-    "message": "Der Benutzername wurde automatisch ausgefüllt, es wurde jedoch kein Passwort gefunden",
+    "message": "Nutzername ausgefüllt, aber kein Passwort gefunden",
     "description": "Message displayed when no password is found for autofill"
   },
   "this_tab_autofill_fetch_password": {
@@ -2612,7 +2628,7 @@
     "description": "Message shown when autofill isn't possible, suggesting manual copy-paste"
   },
   "this_tab_can_t_autofill_t2": {
-    "message": "Die Browser-Erweiterung konnte nicht automatisch ausfüllen. Rufe die Informationen ab und kopiere sie bitte manuell.",
+    "message": "Die Browser-Erweiterung kann nicht automatisch ausfüllen. Rufe die Eintragsdaten ab und füge sie manuell ein.",
     "description": "Message shown when autofill isn't possible, suggesting fetching details manually"
   },
   "this_tab_can_t_autofill_t2_failed": {
@@ -2620,7 +2636,7 @@
     "description": "Message displayed when autofill operation fails or is incomplete"
   },
   "this_tab_can_t_find_inputs": {
-    "message": "Es wurde kein Eingabefeld gefunden, daher konnten keine Einträge eingefügt werden.",
+    "message": "Kein Eingabefeld gefunden. Die Eintragsdaten können nicht automatisch ausgefüllt werden.",
     "description": "Message shown when input fields for autofill can't be found"
   },
   "this_tab_copy_password": {
@@ -2632,7 +2648,7 @@
     "description": "Button label to fetch the password from the mobile app"
   },
   "this_tab_copy_username": {
-    "message": "Nutzernamen kopieren",
+    "message": "Nutzername kopieren",
     "description": "Button label to copy the username to the clipboard"
   },
   "this_tab_copy_text": {
@@ -2644,7 +2660,7 @@
     "description": "Button label to copy the name of an item to the clipboard"
   },
   "this_tab_fetch_text": {
-    "message": "Notiz abfragen",
+    "message": "Notiz abrufen",
     "description": "Button label to fetch the text from the mobile app"
   },
   "this_tab_copy_card_number": {
@@ -2656,11 +2672,11 @@
     "description": "Button label to fetch the card info from the mobile app"
   },
   "this_tab_copy_card_security_code": {
-    "message": "Sicherheitsnummer kopieren",
+    "message": "Prüfnummer kopieren",
     "description": "Button label to copy the security code to the clipboard"
   },
   "this_tab_fetch_card_security_code": {
-    "message": "Sicherheitscode abrufen",
+    "message": "Prüfnummer abrufen",
     "description": "Button label to fetch the security code from the mobile app"
   },
   "this_tab_more_actions": {
@@ -2668,11 +2684,11 @@
     "description": "Label for a dropdown or menu containing additional actions"
   },
   "this_tab_autofill_fetch_card_data": {
-    "message": "Der Name des Karteninhabers wurde automatisch ausgefüllt. Rufe die Kartendetails vom Gerät ab, um den Autovorgang abzuschließen.",
+    "message": "Inhabername ausgefüllt. Rufe die Kartendaten vom Gerät ab, um das Ausfüllen abzuschließen.",
     "description": "Message displayed when cardholder name is autofilled for a Highly Secret item that requires fetching card data from device"
   },
   "this_tab_autofill_no_card_data_available": {
-    "message": "Nur der Kartenbesitzende konnte automatisch ausgefüllt werden.",
+    "message": "Nur der Name des/der Karteninhaber*in konnte automatisch ausgefüllt werden.",
     "description": "Message displayed when only cardholder name was autofilled because no encrypted card data exists"
   },
   "this_tab_autofill_partial": {
@@ -2680,11 +2696,11 @@
     "description": "Message displayed when autofill partially succeeded but some fields could not be filled"
   },
   "this_tab_copy_wifi_password": {
-    "message": "WLAN-Passwort kopieren",
+    "message": "Wi-Fi-Passwort kopieren",
     "description": "Button label to copy the Wi-Fi password to the clipboard"
   },
   "this_tab_fetch_wifi_password": {
-    "message": "WLAN-Passwort abfragen",
+    "message": "Wi-Fi-Passwort abrufen",
     "description": "Button label to fetch the Wi-Fi password from the mobile app"
   },
   "this_tab_copy_ssid": {
@@ -2692,11 +2708,11 @@
     "description": "Button label to copy the Wi-Fi SSID to the clipboard"
   },
   "this_tab_more_forget_wifi_password": {
-    "message": "WLAN-Passwort vergessen",
+    "message": "Dieses Wi-Fi-Passwort vergessen",
     "description": "Button label to forget the saved Wi-Fi password"
   },
   "this_tab_more_show_qr": {
-    "message": "Netzwerk QR-Code anzeigen",
+    "message": "Netzwerk-QR-Code anzeigen",
     "description": "Button label to show a QR code for the Wi-Fi network"
   },
   "this_tab_qr_dialog_title": {
@@ -2704,48 +2720,52 @@
     "description": "Title text shown in the WiFi QR code dialog above the network name"
   },
   "this_tab_more_share": {
-    "message": "Diesen Eintrag teilen",
+    "message": "Eintrag teilen",
     "description": "Button label in dropdown menu to share an item via 2FAS Share"
   },
   "this_tab_copy_disabled_no_username": {
-    "message": "In diesem Element ist kein Benutzername gespeichert",
+    "message": "Kein Nutzername gespeichert",
     "description": "Tooltip on disabled copy button when the item has no username"
   },
   "this_tab_copy_disabled_no_password": {
-    "message": "In diesem Element ist kein Passwort gespeichert",
+    "message": "Kein Passwort gespeichert",
     "description": "Tooltip on disabled copy button when the item has no password"
   },
   "this_tab_copy_disabled_no_name": {
-    "message": "In diesem Element ist kein Name gespeichert",
+    "message": "Kein Name gespeichert",
     "description": "Tooltip on disabled copy button when the item has no name"
   },
   "this_tab_copy_disabled_no_ssid": {
-    "message": "In diesem Element ist kein Netzwerkname (SSID) gespeichert",
+    "message": "Kein Netzwerkname (SSID) gespeichert",
     "description": "Tooltip on disabled copy button when the Wi-Fi item has no SSID"
   },
   "this_tab_copy_disabled_no_text": {
-    "message": "In dieser Notiz ist kein Text gespeichert",
+    "message": "Kein Text gespeichert",
     "description": "Tooltip on disabled copy button when the secure note has no text"
   },
   "this_tab_copy_disabled_no_card_number": {
-    "message": "In diesem Element ist keine Kartennummer gespeichert",
+    "message": "Keine Kartennummer gespeichert",
     "description": "Tooltip on disabled copy button when the payment card has no card number"
   },
   "this_tab_copy_disabled_no_security_code": {
-    "message": "In diesem Element ist kein Sicherheitscode gespeichert",
+    "message": "Keine Kartenprüfnummer gespeichert",
     "description": "Tooltip on disabled copy button when the payment card has no security code"
   },
   "this_tab_copy_disabled_no_expiration_date": {
-    "message": "In diesem Element ist kein Ablaufdatum gespeichert",
+    "message": "Kein Ablaufdatum gespeichert",
     "description": "Tooltip on disabled copy button when the payment card has no expiration date"
   },
   "this_tab_copy_disabled_no_card_holder": {
-    "message": "In diesem Element ist kein Karteninhaber gespeichert",
+    "message": "Kein Inhabername gespeichert",
     "description": "Tooltip on disabled copy button when the payment card has no cardholder name"
   },
   "this_tab_copy_disabled_no_uri": {
-    "message": "In diesem Element ist keine URL gespeichert",
+    "message": "Keine URL gespeichert",
     "description": "Tooltip on disabled copy button when the item has no URL"
+  },
+  "this_tab_autofill_password_not_filled": {
+    "message": "Das gespeicherte Passwort passt nicht in die Passwortfelder dieser Seite. Gib es manuell ein.",
+    "description": "Message shown when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   },
   "all_items_list_no_search_results": {
     "message": "Keine Suchergebnisse. Bitte versuche es erneut.",
@@ -2768,15 +2788,15 @@
     "description": "Header message in popup after fetching login data for autofill"
   },
   "keep_item_popup_keep": {
-    "message": "Für 3 Minuten speichern",
+    "message": "3 Minuten behalten",
     "description": "Button label to keep the fetched password for a limited time"
   },
   "keep_item_popup_dont_keep": {
-    "message": "Nicht speichern",
+    "message": "Nicht behalten",
     "description": "Button label to not keep the fetched password for a limited time"
   },
   "search_placeholder": {
-    "message": "Suche zwischen %AMOUNT% Einträgen",
+    "message": "Durchsuche %AMOUNT% Einträge",
     "description": "Placeholder text for the search input showing the number of available items"
   },
   "sort_az": {
@@ -2788,7 +2808,7 @@
     "description": "Sort option for sorting items from Z to A"
   },
   "sort_newest": {
-    "message": "Neuste",
+    "message": "Neueste",
     "description": "Sort option for sorting items by most recently updated first"
   },
   "sort_oldest": {
@@ -2796,7 +2816,7 @@
     "description": "Sort option for sorting items by least recently updated first"
   },
   "tags_info_text": {
-    "message": "Zeigt AMOUNT Einträge mit dem Tag: TAG_NAME",
+    "message": "AMOUNT Einträge mit dem Tag: TAG_NAME",
     "description": "Information text displaying the number of items with a specific tag"
   },
   "tags_info_clear_filter": {
@@ -2812,7 +2832,7 @@
     "description": "Button label to update the extension"
   },
   "update_button_title": {
-    "message": "Aktualisiere die Browser-Erweiterung zu der neusten Version",
+    "message": "Auf neueste Version aktualisieren",
     "description": "Tooltip for the update button"
   },
   "update_manual_required": {
@@ -2820,15 +2840,15 @@
     "description": "Error message when automatic update is not available"
   },
   "login": {
-    "message": "Log-in",
+    "message": "Login",
     "description": "Label for the login functionality"
   },
   "login_plural": {
-    "message": "Log-ins",
+    "message": "Logins",
     "description": "Label for multiple logins"
   },
   "username": {
-    "message": "Benutzername / Email",
+    "message": "Nutzername / E-Mail",
     "description": "Label for the username or email field"
   },
   "password": {
@@ -2844,19 +2864,19 @@
     "description": "Placeholder text for the password input field"
   },
   "notification_username_copied": {
-    "message": "Benutzername wurde in die Zwischenablage kopiert",
+    "message": "Nutzername kopiert",
     "description": "Notification message when the username is successfully copied to the clipboard"
   },
   "notification_password_copied": {
-    "message": "Passwort wurde in die Zwischenablage kopiert",
+    "message": "Passwort kopiert",
     "description": "Notification message when the password is successfully copied to the clipboard"
   },
   "error_login_not_found": {
-    "message": "Es ist ein Fehler aufgetreten. Log-in nicht gefunden.",
+    "message": "Es ist ein Fehler aufgetreten. Login nicht gefunden.",
     "description": "Error message displayed when the requested login item is not found"
   },
   "error_username_copy_failed": {
-    "message": "Fehler beim Kopieren des Benutzernamen in die Zwischenablage.",
+    "message": "Fehler beim Kopieren des Nutzernamens in die Zwischenablage.",
     "description": "Error message displayed when copying the username to the clipboard fails"
   },
   "error_password_copy_failed": {
@@ -2880,7 +2900,7 @@
     "description": "Label for the payment card name field"
   },
   "payment_card_cardholder": {
-    "message": "Besitzer",
+    "message": "Karteninhaber*in",
     "description": "Label for the payment card cardholder field"
   },
   "payment_card_card_number": {
@@ -2892,7 +2912,7 @@
     "description": "Label for the payment card expiration date field"
   },
   "payment_card_security_code": {
-    "message": "Sicherheitsnummer",
+    "message": "Kartenprüfnummer",
     "description": "Label for the payment card security code field"
   },
   "placeholder_payment_card_name": {
@@ -2900,7 +2920,7 @@
     "description": "Placeholder text for the payment card name input field"
   },
   "placeholder_payment_card_cardholder": {
-    "message": "Gib den Kartenbesitzer ein",
+    "message": "Inhabername eingeben",
     "description": "Placeholder text for the cardholder name input field"
   },
   "placeholder_payment_card_number": {
@@ -2908,7 +2928,7 @@
     "description": "Placeholder text for the payment card number input field"
   },
   "placeholder_payment_card_expiration_date": {
-    "message": "MM/YY",
+    "message": "MM/JJ",
     "description": "Placeholder text for the payment card expiration date input field"
   },
   "placeholder_payment_card_security_code": {
@@ -2916,15 +2936,15 @@
     "description": "Placeholder text for the payment card security code input field"
   },
   "notification_card_number_copied": {
-    "message": "Kartennummer in die Zwischenablage kopiert",
+    "message": "Kartennummer kopiert",
     "description": "Notification message when the card number is successfully copied to the clipboard"
   },
   "notification_card_security_code_copied": {
-    "message": "Sicherheitscode in die Zwischenablage kopiert",
+    "message": "Kartenprüfnummer kopiert",
     "description": "Notification message when the security code is successfully copied to the clipboard"
   },
   "notification_expiration_date_copied": {
-    "message": "Ablaufdatum in die Zwischenablage kopiert",
+    "message": "Ablaufdatum kopiert",
     "description": "Notification message when the expiration date is successfully copied to the clipboard"
   },
   "error_card_not_found": {
@@ -2936,7 +2956,7 @@
     "description": "Error message displayed when copying the card number to the clipboard fails"
   },
   "error_card_security_code_copy_failed": {
-    "message": "Fehler beim Kopieren des Sicherheitscodes in die Zwischenablage.",
+    "message": "Fehler beim Kopieren der Kartenprüfnummer in die Zwischenablage.",
     "description": "Error message displayed when copying the security code to the clipboard fails"
   },
   "error_expiration_date_copy_failed": {
@@ -2972,11 +2992,11 @@
     "description": "Validation message indicating that the secure note name is required"
   },
   "secure_note_name_max_length": {
-    "message": "Der Name muss kürzer wie 256 Zeichen sein.",
+    "message": "Der Name der sicheren Notiz muss kürzer als 256 Zeichen sein.",
     "description": "Validation message indicating that the secure note title exceeds the maximum length"
   },
   "secure_note_text_max_length": {
-    "message": "Die sichere Notiz muss kürzer wie 16384 Zeichen lang sein.",
+    "message": "Die sichere Notiz muss kürzer als 16.384 Zeichen sein.",
     "description": "Validation message indicating that the secure note text exceeds the maximum length"
   },
   "placeholder_secure_note": {
@@ -2988,11 +3008,11 @@
     "description": "Placeholder text when there is no Secure Note available"
   },
   "notification_secure_note_name_copied": {
-    "message": "Name in die Zwischenablage kopiert",
+    "message": "Name kopiert",
     "description": "Notification message when the secure note name is successfully copied to the clipboard"
   },
   "notification_secure_note_text_copied": {
-    "message": "Notiz in die Zwischenablage kopiert",
+    "message": "Notiz kopiert",
     "description": "Notification message when the secure note text is successfully copied to the clipboard"
   },
   "error_secure_note_not_found": {
@@ -3000,15 +3020,15 @@
     "description": "Error message displayed when the requested secure note is not found"
   },
   "error_secure_note_name_copy_failed": {
-    "message": "Fehler beim Kopieren des Namens in die Zwischenablage",
+    "message": "Fehler beim Kopieren des Namens in die Zwischenablage.",
     "description": "Error message displayed when copying the secure note name to the clipboard fails"
   },
   "wifi": {
-    "message": "WLAN",
+    "message": "Wi-Fi",
     "description": "Label for the wifi functionality"
   },
   "wifi_plural": {
-    "message": "WLAN",
+    "message": "Wi-Fi",
     "description": "Label for multiple wifi networks"
   },
   "wifi_name": {
@@ -3036,7 +3056,7 @@
     "description": "Label for the wifi notes field"
   },
   "wifi_security_none": {
-    "message": "Kein",
+    "message": "Keine",
     "description": "Label for no wifi security type"
   },
   "wifi_security_wep": {
@@ -3056,7 +3076,7 @@
     "description": "Label for WPA3 wifi security type"
   },
   "placeholder_wifi_name": {
-    "message": "Name des WLAN eingeben",
+    "message": "Wi-Fi-Name eingeben",
     "description": "Placeholder text for the wifi name input field"
   },
   "placeholder_wifi_ssid": {
@@ -3064,7 +3084,7 @@
     "description": "Placeholder text for the wifi SSID input field"
   },
   "placeholder_wifi_password": {
-    "message": "WLAN-Passwort eingeben",
+    "message": "Wi-Fi-Passwort eingeben",
     "description": "Placeholder text for the wifi password input field"
   },
   "placeholder_wifi_notes": {
@@ -3072,23 +3092,23 @@
     "description": "Placeholder text for the wifi notes input field"
   },
   "notification_wifi_password_copied": {
-    "message": "WLAN-Passwort in die Zwischenablage kopiert",
+    "message": "Wi-Fi-Passwort kopiert",
     "description": "Notification message when the wifi password is successfully copied to the clipboard"
   },
   "error_wifi_not_found": {
-    "message": "Etwas ist schiefgelaufen. Das WLAN Netzwerk wurde nicht gefunden.",
+    "message": "Etwas ist schiefgelaufen. Das Wi-Fi-Netzwerk wurde nicht gefunden.",
     "description": "Error message displayed when the requested wifi network is not found"
   },
   "error_wifi_password_copy_failed": {
-    "message": "Fehler beim Kopieren des WLAN-Passworts in die Zwischenablage.",
+    "message": "Fehler beim Kopieren des Wi-Fi-Passworts in die Zwischenablage.",
     "description": "Error message displayed when copying the wifi password to the clipboard fails"
   },
   "notification_wifi_ssid_copied": {
-    "message": "SSID wurde in die Zwischenablage kopiert ",
+    "message": "SSID kopiert",
     "description": "Notification message when the wifi SSID is successfully copied to the clipboard"
   },
   "error_wifi_ssid_copy_failed": {
-    "message": "Fehler beim Kopieren der SSID in die Zwischenablage",
+    "message": "Fehler beim Kopieren der SSID in die Zwischenablage.",
     "description": "Error message displayed when copying the wifi SSID to the clipboard fails"
   }
 }

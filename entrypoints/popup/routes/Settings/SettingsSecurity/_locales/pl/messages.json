@@ -1,10 +1,10 @@
 {
   "settings_safe_browsing": {
-    "message": "Włącz \"Bezpieczne przeglądanie\" w Chrome",
+    "message": "Włącz „Bezpieczne przeglądanie” w Chrome",
     "description": "Option to enable safe browsing in Chrome"
   },
   "settings_safe_browsing_reports": {
-    "message": "Wysyłaj raporty \"Bezpiecznego przeglądania\" do Chrome",
+    "message": "Wysyłaj raporty „Bezpiecznego przeglądania” do Chrome",
     "description": "Option to send safe browsing reports to Chrome"
   },
   "settings_only_on_restart": {
@@ -72,7 +72,7 @@
     "description": "Tooltip explaining that the auto-clear setting applies only to data copied from the extension"
   },
   "settings_auto_clear_clipboard_tooltip_2": {
-    "message": "Funkcja \"Automatyczne czyszczenie schowka\", usuwa zawartość schowka po określonym czasie (można go zmienić powyżej). Zapobiega to trwałemu przechowywaniu haseł.",
+    "message": "Funkcja „Automatyczne czyszczenie schowka” usuwa zawartość schowka po określonym czasie (można go zmienić powyżej). Zapobiega to trwałemu przechowywaniu w nim haseł.",
     "description": "Tooltip clarifying that the auto-clear setting does not affect data copied from outside the extension"
   },
   "settings_auto_clear_clipboard_tooltip_3": {

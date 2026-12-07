@@ -28,7 +28,7 @@
     "description": "Checkbox label for including special characters"
   },
   "password_generator_use_password": {
-    "message": "Use this Password",
+    "message": "Use this password",
     "description": "Button text to use the generated password"
   },
   "password_generator_password_too_short": {

@@ -6,39 +6,38 @@
 
 import S from '../Settings.module.scss';
 import bS from '@/partials/global-styles/buttons.module.scss';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { useI18n } from '@/partials/context/I18nContext';
 import NavigationButton from '@/entrypoints/popup/components/NavigationButton';
-import { getLogStats } from '@/partials/logger/idb';
 import { exportLogsToFile } from '@/partials/logger/exportLogs';
 
+/**
+* Diagnostic logs settings screen with the export button.
+* The button is disabled only while an export runs; any problem is shown as text under it.
+* @param {Object} props - Component props.
+* @param {string} [props.className] - Extra class name.
+* @return {JSX.Element} Element.
+*/
 function SettingsLogs (props) {
   const { getMessage } = useI18n();
-  const [stats, setStats] = useState({ entryCount: 0, bytesUsed: 0 });
-  const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
-
-  const refreshStats = useCallback(async () => {
-    try {
-      const result = await getLogStats();
-      setStats(result);
-    } catch (e) {
-      CatchError(e);
-    }
-  }, []);
+  const [errorKey, setErrorKey] = useState(null);
+  const busyRef = useRef(false);
 
   const handleDownload = useCallback(async () => {
-    if (busy) {
+    if (busyRef.current) {
       return;
     }
 
+    busyRef.current = true;
     setBusy(true);
+    setErrorKey(null);
 
     try {
-      const result = await exportLogsToFile({ bytesUsed: stats.bytesUsed });
+      const result = await exportLogsToFile();
 
       if (!result.exported && result.reason === 'empty') {
-        showToast(getMessage('settings_logs_empty_toast'), 'info');
+        setErrorKey('settings_logs_empty_toast');
 
         return;
       }
@@ -46,56 +45,12 @@ function SettingsLogs (props) {
       showToast(getMessage('settings_logs_download_success'), 'success');
     } catch (e) {
       CatchError(e);
-      showToast(getMessage('settings_logs_download_error'), 'error');
+      setErrorKey('settings_logs_download_error');
     } finally {
+      busyRef.current = false;
       setBusy(false);
     }
-  }, [busy, stats.bytesUsed]);
-
-  useEffect(function loadSettingsLogsStats() {
-    let active = true;
-    let channel = null;
-
-    const init = async () => {
-      await refreshStats();
-
-      if (active) {
-        setLoading(false);
-      }
-    };
-
-    init();
-
-    try {
-      if (typeof BroadcastChannel !== 'undefined') {
-        channel = new BroadcastChannel(LOGGER_CONSTANTS.BROADCAST_CHANNEL);
-
-        channel.onmessage = () => {
-          if (active) {
-            refreshStats();
-          }
-        };
-      }
-    } catch {
-      channel = null;
-    }
-
-    return function teardownSettingsLogs() {
-      active = false;
-
-      if (channel) {
-        try {
-          channel.close();
-        } catch {}
-
-        channel = null;
-      }
-    };
-  }, [refreshStats]);
-
-  if (loading) {
-    return null;
-  }
+  }, [getMessage]);
 
   return (
     <div className={`${props.className ? props.className : ''}`}>
@@ -124,10 +79,16 @@ function SettingsLogs (props) {
                     type='button'
                     className={`${bS.btn} ${bS.btnTheme}`}
                     onClick={handleDownload}
-                    disabled={busy || stats.entryCount === 0}
+                    disabled={busy}
                   >
                     {getMessage('settings_logs_download_button')}
                   </button>
+
+                  {errorKey && (
+                    <p className={S.settingsLogsError} role='alert'>
+                      {getMessage(errorKey)}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

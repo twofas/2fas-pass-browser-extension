@@ -12,7 +12,7 @@
     "description": "Tooltip for the update button"
   },
   "update_manual_required": {
-    "message": "Please update the extension manually from your browser's extension settings",
+    "message": "Please update the extension manually from your browser's extension settings.",
     "description": "Error message when automatic update is not available"
   }
 }

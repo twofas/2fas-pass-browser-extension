@@ -1,18 +1,18 @@
 {
   "connect_header": {
-    "message": "Scanne diesen QR-Code mit deiner 2FAS Pass Mobile App.",
+    "message": "Tippe in der mobilen 2FAS Pass App auf „Verbinden“, um den QR-Code zu scannen.",
     "description": "Header instructing the user to tap Connect in the mobile app to scan the QR code"
   },
   "connect_description": {
-    "message": "Führe diesen Schritt durch, wenn du die Browser-Erweiterung zum ersten Mal startest, um eine Verbindung zur App herzustellen.",
+    "message": "Führe diesen Schritt durch, wenn du die Browser-Erweiterung zum ersten Mal startest, um sie sicher mit deiner mobilen App zu verbinden.",
     "description": "Explains the need to scan the QR code for secure access during each browser launch"
   },
   "connect_add_new_device": {
-    "message": "Neues Gerät hinzufügen",
+    "message": "Gerät hinzufügen",
     "description": "Button text shown on the empty device select view that opens the QR code view"
   },
   "connect_connecting": {
-    "message": "Verbindet ...",
+    "message": "Verbinden…",
     "description": "Message displayed while the connection process is ongoing"
   },
   "connect_connection_opened": {
@@ -44,7 +44,7 @@
     "description": "Text for link to QR code view if having trouble with push notification"
   },
   "connect_push_trouble_tooltip": {
-    "message": "Überprüfe bitte die App, sollte die Benachrichtigung nicht nach ein paar Sekunden ankommen.",
+    "message": "Sollte die Push-Benachrichtigung nicht innerhalb weniger Sekunden ankommen, überprüfe bitte deine mobile App",
     "description": "Tooltip text explaining what to do if the push notification does not arrive"
   },
   "connect_push_trouble_tooltip_or": {
@@ -52,7 +52,7 @@
     "description": "The word 'or' used between two options"
   },
   "connect_push_trouble_tooltip_use_qr": {
-    "message": "Nutze den QR-Code",
+    "message": "nutze den QR-Code",
     "description": "Instruction to use QR code as an alternative method"
   },
   "connect_device_new_header": {

@@ -1,14 +1,14 @@
 {
   "login": {
-    "message": "Log-in",
+    "message": "Login",
     "description": "Label for the login functionality"
   },
   "login_plural": {
-    "message": "Log-ins",
+    "message": "Logins",
     "description": "Label for multiple logins"
   },
   "username": {
-    "message": "Benutzername / Email",
+    "message": "Nutzername / E-Mail",
     "description": "Label for the username or email field"
   },
   "password": {
@@ -24,19 +24,19 @@
     "description": "Placeholder text for the password input field"
   },
   "notification_username_copied": {
-    "message": "Benutzername wurde in die Zwischenablage kopiert",
+    "message": "Nutzername kopiert",
     "description": "Notification message when the username is successfully copied to the clipboard"
   },
   "notification_password_copied": {
-    "message": "Passwort wurde in die Zwischenablage kopiert",
+    "message": "Passwort kopiert",
     "description": "Notification message when the password is successfully copied to the clipboard"
   },
   "error_login_not_found": {
-    "message": "Es ist ein Fehler aufgetreten. Log-in nicht gefunden.",
+    "message": "Es ist ein Fehler aufgetreten. Login nicht gefunden.",
     "description": "Error message displayed when the requested login item is not found"
   },
   "error_username_copy_failed": {
-    "message": "Fehler beim Kopieren des Benutzernamen in die Zwischenablage.",
+    "message": "Fehler beim Kopieren des Nutzernamens in die Zwischenablage.",
     "description": "Error message displayed when copying the username to the clipboard fails"
   },
   "error_password_copy_failed": {

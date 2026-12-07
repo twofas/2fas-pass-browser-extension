@@ -16,7 +16,7 @@
     "description": "Message displayed when there are no trusted devices found"
   },
   "settings_devices_current_device_title": {
-    "message": "To twoje obecne urządzenie. Możesz rozłączyć je tutaj.",
+    "message": "To twoje obecne urządzenie. Nie możesz go tutaj rozłączyć.",
     "description": "Warning message when disconnecting the current trusted device"
   },
   "settings_devices_name_header": {

@@ -1,18 +1,26 @@
 {
   "fetch_push_header": {
-    "message": "Sprawdź powiadomienie push 2FAS Pass w aplikacji mobilnej.",
+    "message": "Zatwierdź żądanie\nw aplikacji 2FAS Pass",
     "description": "Header prompting the user to check their device for a push notification"
   },
   "fetch_push_subheader": {
     "message": "Sprawdź swoje urządzenie mobilne",
     "description": "Subheader explaining that the user should approve the request on their mobile phone"
   },
+  "fetch_push_open_app_header": {
+    "message": "Otwórz aplikację 2FAS Pass,\naby zatwierdzić żądanie",
+    "description": "Header shown when the push notification could not be delivered and the user has to open the mobile app"
+  },
+  "fetch_push_open_app_subheader": {
+    "message": "Żądanie czeka w aplikacji",
+    "description": "Subheader shown when the push notification could not be delivered; the request waits in the mobile app"
+  },
   "fetch_push_waiting_for_mobile": {
-    "message": "Oczekiwanie na odpowiedź...",
+    "message": "Oczekiwanie na odpowiedź…",
     "description": "Message displayed while waiting for a response from the mobile app"
   },
   "fetch_connection_error_header": {
-    "message": "Błąd połączenia!\nSpróbuj ponownie poźniej.",
+    "message": "Błąd połączenia!\nSpróbuj ponownie później.",
     "description": "Error message displayed when there is a connection issue"
   },
   "fetch_token_unregistered_header": {
@@ -20,7 +28,7 @@
     "description": "Error message displayed when the FCM token is unregistered"
   },
   "fetch_connection_timeout_header": {
-    "message": "Przekroczono limit\nczasu połączenia.",
+    "message": "Przekroczono limit czasu\nz powodu braku aktywności.",
     "description": "Error message displayed when the connection times out due to inactivity"
   },
   "fetch_continue_updating_header": {
@@ -28,7 +36,7 @@
     "description": "Header prompting the user to continue updating in the mobile app"
   },
   "fetch_continue_updating_description": {
-    "message": "Aby zaktualizować ten element, kontynuuj w \naplikacji mobilnej. Pozostaw to okno otwarte.",
+    "message": "Aby zaktualizować ten element, kontynuuj w aplikacji mobilnej.",
     "description": "Explains that the user should continue the process on their mobile phone"
   },
   "fetch_full_sync_description": {
@@ -84,19 +92,19 @@
     "description": "Toast message displayed when a unknown request is accepted"
   },
   "fetch_login_request_accept_toast": {
-    "message": "Zaakceptowano pobieranie danych",
+    "message": "Zaakceptowano żądanie hasła",
     "description": "Toast message displayed when a password request is accepted"
   },
   "fetch_secureNote_request_accept_toast": {
-    "message": "Zaakceptowano pobieranie danych",
+    "message": "Zaakceptowano żądanie notatki",
     "description": "Toast message displayed when a secure note request is accepted"
   },
   "fetch_paymentCard_request_accept_toast": {
-    "message": "Zaakceptowano pobieranie danych",
+    "message": "Zaakceptowano żądanie karty",
     "description": "Toast message displayed when a payment card request is accepted"
   },
   "fetch_wifi_request_accept_toast": {
-    "message": "Zaakceptowano pobieranie danych",
+    "message": "Zaakceptowano żądanie hasła Wi-Fi",
     "description": "Toast message displayed when a WiFi password request is accepted"
   },
   "fetch_request_cancel_toast": {
@@ -112,7 +120,7 @@
     "description": "Toast message displayed when the user cancels updating a login item"
   },
   "fetch_update_login_added_in_t1_toast": {
-    "message": "Element zaktualizowany do poziomu ściśle tajnego (dostępny tylko w aplikacji mobilnej)",
+    "message": "Zaktualizowano ściśle tajny element (dostępny tylko w aplikacji mobilnej)",
     "description": "Toast shown when a login is updated in tier 1, available only in the mobile app"
   },
   "fetch_update_login_added_in_another_vault_toast": {

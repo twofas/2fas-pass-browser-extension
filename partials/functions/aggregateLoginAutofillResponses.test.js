@@ -158,3 +158,17 @@ describe('aggregateLoginAutofillResponses', () => {
     });
   });
 });
+
+describe('aggregateLoginAutofillResponses — masked password characters', () => {
+  it('requires a filled password when the request carries only maskedPassword characters', () => {
+    const result = aggregateLoginAutofillResponses([{ status: 'error', code: AUTOFILL_RESULT_CODES.PASSWORD_NOT_FILLED, canAutofillPassword: true }], { maskedPassword: 'enc' });
+
+    expect(result.passwordFilled).toBe(false);
+  });
+
+  it('counts masked password characters filled by a frame', () => {
+    const result = aggregateLoginAutofillResponses([{ status: 'ok', canAutofillPassword: true }], { maskedPassword: 'enc' });
+
+    expect(result.passwordFilled).toBe(true);
+  });
+});

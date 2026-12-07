@@ -8,11 +8,12 @@ import { describe, it, expect } from 'vitest';
 import { AUTOFILL_RESULT_CODES } from './autofillResultCodes.js';
 
 describe('AUTOFILL_RESULT_CODES', () => {
-  it('exposes the three autofill protocol codes', () => {
+  it('exposes the four autofill protocol codes', () => {
     expect(AUTOFILL_RESULT_CODES).toEqual({
       NO_INPUT_FIELDS: 'noInputFields',
       NO_CREDENTIALS: 'noCredentials',
-      CROSS_DOMAIN_DENIED: 'crossDomainDenied'
+      CROSS_DOMAIN_DENIED: 'crossDomainDenied',
+      PASSWORD_NOT_FILLED: 'passwordNotFilled'
     });
   });
 

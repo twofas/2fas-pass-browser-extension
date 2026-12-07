@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router';
 import { useState, lazy } from 'react';
 import GenerateURLs from '@/entrypoints/popup/routes/Details/functions/generateURLs';
 import getEditableAmount from './functions/getEditableAmount';
+import validateLoginDetails from './functions/validateLoginDetails';
 import { Form } from 'react-final-form';
 import usePopupState from '@/entrypoints/popup/store/popupState/usePopupState';
 import Login from '@/models/itemModels/Login';
@@ -38,18 +39,7 @@ function LoginDetailsView(props) {
   const navigate = useNavigate();
 
   const validate = values => {
-    const errors = {};
-
-    if (!values?.content?.name?.trim()) {
-      errors.name = getMessage('details_name_required');
-    } else if (values.content.name.trim().length > 255) {
-      errors.name = getMessage('details_name_max_length');
-    } 
-    
-    if (values?.content?.username && values.content.username.trim().length > 255) {
-      errors.username = getMessage('details_username_max_length');
-    }
-
+    const errors = validateLoginDetails(values, data, getMessage);
     const errorKeys = Object.keys(errors);
 
     if (errorKeys.length > 0) {

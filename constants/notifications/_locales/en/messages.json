@@ -24,11 +24,11 @@
     "description": "Message for the notification when there is no active tab for autofill"
   },
   "notification_shortcut_autofill_internal_page_title": {
-    "message": "Browser Internal page",
+    "message": "Browser Internal Page",
     "description": "Title for the notification when autofill is attempted on a browser internal page"
   },
   "notification_shortcut_autofill_internal_page_message": {
-    "message": "Sorry, but we can't autofill on Browser Internal Pages",
+    "message": "Sorry, but we can't autofill on Browser Internal Pages.",
     "description": "Message shown when autofill isn't supported on browser internal pages"
   },
   "notification_settings_save_success": {
@@ -36,7 +36,7 @@
     "description": "Notification shown when settings are saved successfully"
   },
   "notification_idle_lock_premium_only": {
-    "message": "\"Only on restart\" is a premium feature. Upgrade to the unlimited plan in your mobile app.",
+    "message": "\"Only on restart\" is a premium feature. Upgrade to the Unlimited plan in your mobile app.",
     "description": "Notification message when the idle lock feature is unlimited plan only"
   },
   "notification_test_title": {
@@ -78,5 +78,9 @@
   "notification_autofill_failed_open_popup": {
     "message": "Open popup to copy unfilled details manually",
     "description": "Message for the notification when autofill failed, suggesting to open popup for manual copy"
+  },
+  "notification_send_autofill_to_tab_password_not_filled_message": {
+    "message": "The saved password does not fit the password fields on this page. Enter it manually.",
+    "description": "Message for the notification when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   }
 }

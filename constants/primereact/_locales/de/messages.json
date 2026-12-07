@@ -120,7 +120,7 @@
     "description": "PrimeReact Calendar day name for Friday"
   },
   "primereact_day_saturday": {
-    "message": "Sa",
+    "message": "Samstag",
     "description": "PrimeReact Calendar day name for Saturday"
   },
   "primereact_day_short_sun": {
