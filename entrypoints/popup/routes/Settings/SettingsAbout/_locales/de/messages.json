@@ -4,7 +4,7 @@
     "description": "Prompt to rate the extension in the Chrome Web Store"
   },
   "settings_rate_us_firefox": {
-    "message": "Bewerte uns Firefox Browser Add-ons Store",
+    "message": "Bewerte uns im Firefox Browser Add-ons Store",
     "description": "Prompt to rate the extension in Firefox Browser Add-ons"
   },
   "settings_rate_us_edge": {
@@ -20,7 +20,7 @@
     "description": "Header for the about section in settings"
   },
   "settings_about_thank_you": {
-    "message": "Danke für das Nutzen von 2FAS Pass,\nEin quelloffenes Projekt mit Cyber-Security im Herzen.",
+    "message": "Danke, dass du 2FAS Pass nutzt,\nein Projekt mit offengelegtem Quellcode, bei dem Cybersicherheit im Mittelpunkt steht.",
     "description": "Thank you message for users of the 2FAS Pass extension"
   },
   "settings_about_thank_you_subheader": {
@@ -36,7 +36,7 @@
     "description": "Link to the 2FAS Pass website"
   },
   "settings_privacy_policy": {
-    "message": "Datenschutzerklärung",
+    "message": "Datenschutz",
     "description": "Link to the privacy policy of 2FAS Pass"
   },
   "settings_eula": {
@@ -44,7 +44,7 @@
     "description": "Link to the End User License Agreement for 2FAS Pass"
   },
   "settings_lets_connect": {
-    "message": "Treten wir in Kontakt",
+    "message": "Bleib in Kontakt",
     "description": "Prompt to connect with the 2FAS Pass team or community"
   },
   "settings_licenses_menu_link": {

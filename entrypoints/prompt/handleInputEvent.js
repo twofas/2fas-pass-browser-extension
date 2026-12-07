@@ -15,6 +15,7 @@ import getPromptInputType from './getPromptInputType';
 import { refreshLocalKey, waitForLocalKeyRefresh } from './ensureLocalKey';
 import { isHiddenPasswordValue, isProbablyNotUsername } from './credentialValueRules';
 import getShadowRoots from '../../entrypoints/content/functions/autofillFunctions/getShadowRoots';
+import withoutMaskedPasswordBoxes from './withoutMaskedPasswordBoxes';
 
 let untaggedInputCounter = 0;
 const untaggedInputKeys = new WeakMap();
@@ -134,7 +135,7 @@ const handleInputEvent = async (e, allInputs, localKey, timers, ignore, encrypte
 
     if (!inputId && !isElementInArray(input, allInputs)) {
       const documentShadowRoots = getShadowRoots();
-      const passwordInputs = getPasswordInputs(documentShadowRoots, { includeRevealed: true });
+      const passwordInputs = withoutMaskedPasswordBoxes(getPasswordInputs(documentShadowRoots, { includeRevealed: true }), documentShadowRoots);
       const passwordForms = passwordInputs
         .map(input => input.closest('form'))
         .filter(Boolean);
@@ -155,6 +156,12 @@ const handleInputEvent = async (e, allInputs, localKey, timers, ignore, encrypte
     }
 
     const type = getPromptInputType(input);
+
+    if (type === 'password' && withoutMaskedPasswordBoxes([input]).length === 0) {
+      input.setAttribute('twofas-pass-skip', 'true');
+      delete timers[inputIdentifier];
+      return;
+    }
 
     if (type === 'password' && isHiddenPasswordValue(input.value)) {
       delete timers[inputIdentifier];

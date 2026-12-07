@@ -52,6 +52,9 @@ vi.mock('@/models/itemModels/Login', () => ({
   default: { contentType: 'login' }
 }));
 
+const showToastMock = vi.hoisted(() => vi.fn());
+vi.mock('@/utils/showToast.js', () => ({ default: (...args) => showToastMock(...args) }));
+
 import handleLoginAutofill from './handleLoginAutofill.js';
 
 const navigate = vi.fn();
@@ -148,6 +151,41 @@ describe('handleLoginAutofill — forwards hasPasswordInAnyFrame (finding #47)',
     expect(autofillMessage.hasPasswordInAnyFrame).toBe(true);
     // T2 already probes CHECK_AUTOFILL_INPUTS up front; the fix must not add a second full scan.
     expect(countInputCheckCalls()).toBe(1);
+  });
+});
+
+describe('handleLoginAutofill — password that does not fit the password fields', () => {
+  beforeEach(() => {
+    vi.spyOn(browser.i18n, 'getMessage').mockImplementation(key => key);
+    aggregateLoginAutofillResponses.mockReturnValue({ isOk: false, passwordFilled: false });
+  });
+
+  it('tells the user the password does not fit instead of saying no field was found', async () => {
+    sendMessageToAllFrames.mockImplementation(async (tabId, message) => {
+      if (isAutofillMessage(message)) {
+        return [{ status: 'error', code: 'passwordNotFilled', canAutofillPassword: true, canAutofillUsername: false }];
+      }
+
+      return [{ status: 'ok', canAutofillPassword: true, canAutofillUsername: false }];
+    });
+
+    await handleLoginAutofill(buildSecretItem(), navigate);
+
+    expect(showToastMock).toHaveBeenCalledWith('this_tab_autofill_password_not_filled', 'info');
+  });
+
+  it('keeps the no-field message when no frame found a field', async () => {
+    sendMessageToAllFrames.mockImplementation(async (tabId, message) => {
+      if (isAutofillMessage(message)) {
+        return [{ status: 'error', code: 'noInputFields' }];
+      }
+
+      return [{ status: 'ok', canAutofillPassword: false, canAutofillUsername: false }];
+    });
+
+    await handleLoginAutofill(buildSecretItem(), navigate);
+
+    expect(showToastMock).toHaveBeenCalledWith('this_tab_can_t_find_inputs', 'info');
   });
 });
 

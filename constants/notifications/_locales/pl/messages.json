@@ -36,7 +36,7 @@
     "description": "Notification shown when settings are saved successfully"
   },
   "notification_idle_lock_premium_only": {
-    "message": "Opcja „Tylko przy ponownym uruchomieniu” jest funkcją premium. Ulepsz plan do unlimited w aplikacji mobilnej.",
+    "message": "Opcja „Tylko po restarcie” jest funkcją premium. Przejdź na plan Unlimited w aplikacji mobilnej.",
     "description": "Notification message when the idle lock feature is unlimited plan only"
   },
   "notification_test_title": {
@@ -78,5 +78,9 @@
   "notification_autofill_failed_open_popup": {
     "message": "Otwórz popup, aby ręcznie skopiować niewypełnione dane",
     "description": "Message for the notification when autofill failed, suggesting to open popup for manual copy"
+  },
+  "notification_send_autofill_to_tab_password_not_filled_message": {
+    "message": "Zapisane hasło nie pasuje do pól hasła na tej stronie. Wpisz je ręcznie.",
+    "description": "Message for the notification when the password could not be filled because it does not fit the password fields (field length limit, characters requested by a masked password)"
   }
 }

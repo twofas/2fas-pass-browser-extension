@@ -12,7 +12,7 @@
     "description": "Label for multiple secure notes"
   },
   "secure_note_placeholder": {
-    "message": "Add the Note",
+    "message": "Add a note",
     "description": "Placeholder text for the secure note input field"
   },
   "secure_note_name": {

@@ -90,7 +90,7 @@ export const LOGGER_CONSTANTS = Object.freeze({
   BROADCAST_CHANNEL: 'twofas-logs',
   IDB: Object.freeze({
     NAME: 'twofas-logs',
-    VERSION: 1,
+    VERSION: 2,
     STORE_LOGS: 'logs',
     STORE_META: 'meta',
     META_BYTES_USED: 'bytesUsed',

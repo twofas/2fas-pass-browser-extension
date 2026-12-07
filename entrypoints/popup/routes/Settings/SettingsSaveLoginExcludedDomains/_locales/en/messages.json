@@ -1,6 +1,6 @@
 {
   "settings_excluded_domains_description": {
-    "message": "2FAS Pass will not suggest adding \nnew Items for the following domains.",
+    "message": "2FAS Pass will not suggest adding\nnew Items for the following domains.",
     "description": "Explains that excluded domains won't prompt for adding new logins"
   },
   "settings_excluded_domains_empty": {
@@ -28,7 +28,7 @@
     "description": "Validation message when trying to add a domain that is already in the ignored list"
   },
   "settings_excluded_domains_add_success": {
-    "message": "Successfully added domain to ignored list",
+    "message": "Successfully added domain to the ignored list",
     "description": "Message displayed when a domain is successfully added to the ignored list"
   },
   "settings_excluded_domains_add_domain_text": {

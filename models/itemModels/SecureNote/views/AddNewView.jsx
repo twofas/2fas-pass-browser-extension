@@ -15,6 +15,7 @@ import SecureNote from '@/models/itemModels/SecureNote';
 import { useNavigate, useLocation } from 'react-router';
 import { PULL_REQUEST_TYPES } from '@/constants';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong, limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 /** 
 * SecureNoteAddNewView component for adding a new Secure Note.
@@ -35,7 +36,7 @@ function SecureNoteAddNewView() {
       return false;
     }
 
-    return name.trim().length > 255;
+    return isItemTextTooLong(name);
   }, [data?.name]);
 
   const isTextInvalid = useMemo(() => {
@@ -53,7 +54,7 @@ function SecureNoteAddNewView() {
 
     if (!values?.name?.trim()) {
       errors.name = getMessage('secure_note_name_required');
-    } else if (values.name.trim().length > 255) {
+    } else if (isItemTextTooLong(values.name)) {
       errors.name = getMessage('secure_note_name_max_length');
     }
     
@@ -148,6 +149,7 @@ function SecureNoteAddNewView() {
                     autoComplete='off'
                     autoCapitalize='off'
                     onChange={e => {
+                      limitInputCharacters(e.target);
                       input.onChange(e);
                       setData('name', e.target.value);
                     }}

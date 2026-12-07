@@ -127,6 +127,17 @@ describe('onPromptMessage — PROMPT_SUBMIT_INTENT', () => {
     expect(hasRecentSubmitIntent(7, 'https://spoofed.example', Date.now())).toBe(false);
   });
 
+  it('does not count a request that started before the submit event the content script reported', async () => {
+    const sendResponse = vi.fn();
+    const submittedAt = Date.now();
+
+    onPromptMessage({ ...request, submittedAt }, sender, sendResponse, {});
+
+    await vi.waitFor(() => expect(sendResponse).toHaveBeenCalledWith({ status: 'ok' }));
+    expect(hasRecentSubmitIntent(7, 'https://www.facebook.com', submittedAt - 500)).toBe(false);
+    expect(hasRecentSubmitIntent(7, 'https://www.facebook.com', submittedAt)).toBe(true);
+  });
+
   it('does not record the submit of an ineligible frame', async () => {
     isSavePromptSenderEligible.mockResolvedValue(false);
     const sendResponse = vi.fn();

@@ -1,10 +1,10 @@
 {
   "wifi": {
-    "message": "WLAN",
+    "message": "Wi-Fi",
     "description": "Label for the wifi functionality"
   },
   "wifi_plural": {
-    "message": "WLAN",
+    "message": "Wi-Fi",
     "description": "Label for multiple wifi networks"
   },
   "wifi_name": {
@@ -32,7 +32,7 @@
     "description": "Label for the wifi notes field"
   },
   "wifi_security_none": {
-    "message": "Kein",
+    "message": "Keine",
     "description": "Label for no wifi security type"
   },
   "wifi_security_wep": {
@@ -52,7 +52,7 @@
     "description": "Label for WPA3 wifi security type"
   },
   "placeholder_wifi_name": {
-    "message": "Name des WLAN eingeben",
+    "message": "Wi-Fi-Name eingeben",
     "description": "Placeholder text for the wifi name input field"
   },
   "placeholder_wifi_ssid": {
@@ -60,7 +60,7 @@
     "description": "Placeholder text for the wifi SSID input field"
   },
   "placeholder_wifi_password": {
-    "message": "WLAN-Passwort eingeben",
+    "message": "Wi-Fi-Passwort eingeben",
     "description": "Placeholder text for the wifi password input field"
   },
   "placeholder_wifi_notes": {
@@ -68,23 +68,23 @@
     "description": "Placeholder text for the wifi notes input field"
   },
   "notification_wifi_password_copied": {
-    "message": "WLAN-Passwort in die Zwischenablage kopiert",
+    "message": "Wi-Fi-Passwort kopiert",
     "description": "Notification message when the wifi password is successfully copied to the clipboard"
   },
   "error_wifi_not_found": {
-    "message": "Etwas ist schiefgelaufen. Das WLAN Netzwerk wurde nicht gefunden.",
+    "message": "Etwas ist schiefgelaufen. Das Wi-Fi-Netzwerk wurde nicht gefunden.",
     "description": "Error message displayed when the requested wifi network is not found"
   },
   "error_wifi_password_copy_failed": {
-    "message": "Fehler beim Kopieren des WLAN-Passworts in die Zwischenablage.",
+    "message": "Fehler beim Kopieren des Wi-Fi-Passworts in die Zwischenablage.",
     "description": "Error message displayed when copying the wifi password to the clipboard fails"
   },
   "notification_wifi_ssid_copied": {
-    "message": "SSID wurde in die Zwischenablage kopiert ",
+    "message": "SSID kopiert",
     "description": "Notification message when the wifi SSID is successfully copied to the clipboard"
   },
   "error_wifi_ssid_copy_failed": {
-    "message": "Fehler beim Kopieren der SSID in die Zwischenablage",
+    "message": "Fehler beim Kopieren der SSID in die Zwischenablage.",
     "description": "Error message displayed when copying the wifi SSID to the clipboard fails"
   }
 }

@@ -9,6 +9,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 vi.mock('../utils', () => ({ regenerateLocalKey: vi.fn(async () => {}) }));
 
 import onIdleStateChange from './onIdleStateChange.js';
+import { regenerateLocalKey } from '../utils';
 
 const DAY = 1000 * 60 * 60 * 24;
 
@@ -62,6 +63,41 @@ describe('onIdleStateChange — a timed idle lock', () => {
     const locked = await onIdleStateChange('idle');
 
     expect(locked).toBe(true);
+    expect(await storage.getItem('session:marker')).toBeNull();
+  });
+});
+
+describe('onIdleStateChange — repeated idle events while already locked', () => {
+  it('does not lock again when the session holds only the key left by the previous lock', async () => {
+    await storage.setItem('local:autoIdleLock', 15);
+    await browser.storage.session.clear();
+    await storage.setItem('session:lKey', 'key-from-previous-lock');
+
+    const locked = await onIdleStateChange('idle');
+
+    expect(locked).toBe(false);
+    expect(regenerateLocalKey).not.toHaveBeenCalled();
+    expect(await storage.getItem('session:lKey')).toBe('key-from-previous-lock');
+  });
+
+  it('does not lock when the session is empty', async () => {
+    await storage.setItem('local:autoIdleLock', 15);
+    await browser.storage.session.clear();
+
+    const locked = await onIdleStateChange('idle');
+
+    expect(locked).toBe(false);
+    expect(regenerateLocalKey).not.toHaveBeenCalled();
+  });
+
+  it('locks when the session holds anything besides the local key', async () => {
+    await storage.setItem('local:autoIdleLock', 15);
+    await storage.setItem('session:lKey', 'key');
+
+    const locked = await onIdleStateChange('idle');
+
+    expect(locked).toBe(true);
+    expect(regenerateLocalKey).toHaveBeenCalledTimes(1);
     expect(await storage.getItem('session:marker')).toBeNull();
   });
 });

@@ -7,12 +7,20 @@
     "message": "Check your mobile device",
     "description": "Subheader explaining that the user should approve the request on their mobile phone"
   },
+  "fetch_push_open_app_header": {
+    "message": "Open the 2FAS Pass app\nto approve the request",
+    "description": "Header shown when the push notification could not be delivered and the user has to open the mobile app"
+  },
+  "fetch_push_open_app_subheader": {
+    "message": "The request is waiting in the app",
+    "description": "Subheader shown when the push notification could not be delivered; the request waits in the mobile app"
+  },
   "fetch_push_waiting_for_mobile": {
-    "message": "Waiting for mobile response...",
+    "message": "Waiting for mobile response…",
     "description": "Message displayed while waiting for a response from the mobile app"
   },
   "fetch_connection_error_header": {
-    "message": "Connection error! \nTry again later.",
+    "message": "Connection error!\nTry again later.",
     "description": "Error message displayed when there is a connection issue"
   },
   "fetch_token_unregistered_header": {
@@ -20,7 +28,7 @@
     "description": "Error message displayed when the FCM token is unregistered"
   },
   "fetch_connection_timeout_header": {
-    "message": "Timed out \ndue to inactivity.",
+    "message": "Timed out\ndue to inactivity.",
     "description": "Error message displayed when the connection times out due to inactivity"
   },
   "fetch_continue_updating_header": {
@@ -68,7 +76,7 @@
     "description": "Toast message displayed when a new login item is successfully added"
   },
   "fetch_new_login_added_t1_toast": {
-    "message": "New Item added in Tier 1 (only in the mobile app)",
+    "message": "New Top Secret Item added (available only in the mobile app)",
     "description": "Toast shown when a new login is added in tier 1, available only in the mobile app"
   },
   "fetch_new_login_added_in_another_vault_toast": {
@@ -76,7 +84,7 @@
     "description": "Toast shown when a new login is added in another vault"
   },
   "fetch_new_login_cancel_toast": {
-    "message": "Item adding canceled",
+    "message": "Adding Item canceled",
     "description": "Toast message displayed when the user cancels adding a new login item"
   },
   "fetch_generic_request_accept_toast": {
@@ -112,7 +120,7 @@
     "description": "Toast message displayed when the user cancels updating a login item"
   },
   "fetch_update_login_added_in_t1_toast": {
-    "message": "Item updated in tier 1 (only in mobile app)",
+    "message": "Top Secret Item updated (available only in the mobile app)",
     "description": "Toast shown when a login is updated in tier 1, available only in the mobile app"
   },
   "fetch_update_login_added_in_another_vault_toast": {

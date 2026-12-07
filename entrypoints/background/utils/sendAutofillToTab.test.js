@@ -212,6 +212,56 @@ describe('sendAutofillToTab — AUTOFILL frame resolves to undefined on multi-fr
   });
 });
 
+describe('sendAutofillToTab — password that does not fit the password fields', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    injectCSIfNotAlready.mockResolvedValue(true);
+    getItem.mockResolvedValue(buildItem());
+    sendMessageToTab.mockResolvedValue({ status: 'ok', cryptoAvailable: false });
+    resolveCrossDomainPermissions.mockResolvedValue({ needsDialog: false, allBlocked: false, crossDomainAllowedDomains: [] });
+    vi.spyOn(browser.i18n, 'getMessage').mockImplementation(key => key);
+  });
+
+  it('tells the user the password does not fit when a frame reports it', async () => {
+    sendMessageToAllFrames
+      .mockResolvedValueOnce([{ status: 'ok', canAutofillPassword: true }])
+      .mockResolvedValueOnce([
+        { status: 'error', code: 'noInputFields' },
+        { status: 'error', code: 'passwordNotFilled', canAutofillPassword: true }
+      ]);
+
+    await sendAutofillToTab(73, 'device', 'vault', 'item');
+
+    expect(notificationShow).toHaveBeenCalledTimes(1);
+    expect(notificationShow.mock.calls[0][0].Message).toBe('notification_send_autofill_to_tab_password_not_filled_message');
+  });
+});
+
+describe('sendAutofillToTab — masked password fields get only the characters they ask for', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    injectCSIfNotAlready.mockResolvedValue(true);
+    getItem.mockResolvedValue(buildItem());
+    sendMessageToTab.mockResolvedValue({ status: 'ok', cryptoAvailable: false });
+    resolveCrossDomainPermissions.mockResolvedValue({ needsDialog: false, allBlocked: false, crossDomainAllowedDomains: [] });
+  });
+
+  it('sends the characters at the positions asked for and never the whole password', async () => {
+    sendMessageToAllFrames
+      .mockResolvedValueOnce([{ status: 'ok', canAutofillPassword: true, canAutofillRegularPassword: false, maskedPasswordGroups: [{ positions: [0, 5, 9], boxCount: 20 }] }])
+      .mockResolvedValueOnce([{ status: 'ok', canAutofillPassword: true }]);
+
+    await sendAutofillToTab(74, 'device', 'vault', 'item');
+
+    const autofillMessage = sendMessageToAllFrames.mock.calls[1][1];
+
+    expect(autofillMessage.action).toBe(REQUEST_ACTIONS.AUTOFILL);
+    expect(autofillMessage.password).toBeUndefined();
+    expect(JSON.stringify(autofillMessage)).not.toContain(PLAINTEXT_PASSWORD);
+    expect(JSON.parse(autofillMessage.maskedPassword)).toEqual({ groups: [{ positions: [0, 5, 9], boxCount: 20, characters: ['p', 't', '-'] }] });
+  });
+});
+
 describe('sendAutofillToTab — blank username', () => {
   beforeEach(() => {
     vi.clearAllMocks();

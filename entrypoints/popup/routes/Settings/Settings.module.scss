@@ -861,6 +861,14 @@
     }
   }
 
+  .settings-logs-error {
+    color: var(--error);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    transition: color .3s ease-in-out;
+  }
+
   &-about-send-logs {
     border-top: 1px solid var(--divider);
     margin-top: 18px;

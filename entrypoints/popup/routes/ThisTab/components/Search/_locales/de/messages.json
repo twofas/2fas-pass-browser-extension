@@ -1,6 +1,6 @@
 {
   "search_placeholder": {
-    "message": "Suche zwischen %AMOUNT% Einträgen",
+    "message": "Durchsuche %AMOUNT% Einträge",
     "description": "Placeholder text for the search input showing the number of available items"
   }
 }

@@ -32,7 +32,7 @@
     "description": "Placeholder text for the payment card name input field"
   },
   "placeholder_payment_card_cardholder": {
-    "message": "Wpisz właściciela karty",
+    "message": "Wpisz imię właściciela karty",
     "description": "Placeholder text for the cardholder name input field"
   },
   "placeholder_payment_card_number": {

@@ -11,6 +11,7 @@ import TwofasNotification from '@/partials/TwofasNotification';
 import injectCSIfNotAlready from '@/partials/contentScript/injectCSIfNotAlready';
 import handleAutofillWithPermission from './handleAutofillWithPermission';
 import protectActionDataPassword from './protectActionDataPassword';
+import applyMaskedPasswordToAutofill from '@/partials/functions/applyMaskedPasswordToAutofill';
 
 /**
 * Function to send autofill data to a specific tab.
@@ -109,19 +110,20 @@ const sendAutofillToTab = async (tabId, deviceId, vaultId, itemId, preloadedItem
   }
 
   let hasPasswordInAnyFrame = false;
+  let inputCheckResults = null;
 
   try {
-    const inputCheckResults = await sendMessageToAllFrames(tabId, {
+    inputCheckResults = await sendMessageToAllFrames(tabId, {
       action: REQUEST_ACTIONS.CHECK_AUTOFILL_INPUTS,
       target: REQUEST_TARGETS.CONTENT
     });
 
-    hasPasswordInAnyFrame = Array.isArray(inputCheckResults) && inputCheckResults.some(r => r.canAutofillPassword);
+    hasPasswordInAnyFrame = Array.isArray(inputCheckResults) && inputCheckResults.some(r => r?.canAutofillPassword);
   } catch (e) {
     await CatchError(e);
   }
 
-  const actionData = {
+  const builtActionData = {
     action: REQUEST_ACTIONS.AUTOFILL,
     username: item.content.username,
     password: encryptedValueB64,
@@ -134,6 +136,23 @@ const sendAutofillToTab = async (tabId, deviceId, vaultId, itemId, preloadedItem
     hasPasswordInAnyFrame
   };
 
+  encryptedValueB64 = null;
+
+  // Masked password fields get only the characters they ask for; the whole password stays here.
+  const maskedResult = await applyMaskedPasswordToAutofill(builtActionData, inputCheckResults);
+
+  if (maskedResult.status !== 'ok') {
+    await CatchError(new TwoFasError(TwoFasError.internalErrors.sendAutofillToTabEncryptError, {
+      additional: { func: 'sendAutofillToTab - applyMaskedPasswordToAutofill' }
+    }));
+
+    return TwofasNotification.show({
+      Title: getMessage('notification_send_autofill_to_tab_autofill_error_title'),
+      Message: getMessage('notification_send_autofill_to_tab_autofill_error_message')
+    }, tabId, true);
+  }
+
+  const actionData = maskedResult.actionData;
   let resolution;
 
   try {
@@ -227,6 +246,13 @@ const sendAutofillToTab = async (tabId, deviceId, vaultId, itemId, preloadedItem
             Message: getMessage('notification_shortcut_autofill_no_username_and_password_message')
           }, tabId, true);
         }
+      }
+
+      if (errorResponses.some(frameResponse => frameResponse?.code === AUTOFILL_RESULT_CODES.PASSWORD_NOT_FILLED)) {
+        return TwofasNotification.show({
+          Title: getMessage('notification_send_autofill_to_tab_autofill_error_title'),
+          Message: getMessage('notification_send_autofill_to_tab_password_not_filled_message')
+        }, tabId, true);
       }
     }
   } catch (e) {

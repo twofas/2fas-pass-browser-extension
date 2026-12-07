@@ -6,15 +6,17 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const { getShadowRootsMock, getPasswordInputsMock, getUsernameInputsMock } = vi.hoisted(() => ({
+const { getShadowRootsMock, getPasswordInputsMock, getUsernameInputsMock, getMaskedPasswordGroupsMock } = vi.hoisted(() => ({
   getShadowRootsMock: vi.fn(),
   getPasswordInputsMock: vi.fn(),
-  getUsernameInputsMock: vi.fn()
+  getUsernameInputsMock: vi.fn(),
+  getMaskedPasswordGroupsMock: vi.fn(() => [])
 }));
 
 vi.mock('./getShadowRoots', () => ({ default: getShadowRootsMock }));
 vi.mock('@/partials/inputFunctions/getPasswordInputs', () => ({ default: getPasswordInputsMock }));
 vi.mock('@/partials/inputFunctions/getUsernameInputs', () => ({ default: getUsernameInputsMock }));
+vi.mock('@/partials/inputFunctions/getMaskedPasswordGroups', () => ({ default: getMaskedPasswordGroupsMock }));
 
 import getLoginInputs from './getLoginInputs';
 
@@ -45,6 +47,8 @@ describe('getLoginInputs', () => {
     expect(getPasswordInputsMock.mock.calls[0][0]).toBe(sharedRoots);
     expect(getUsernameInputsMock).toHaveBeenCalledTimes(1);
     expect(getUsernameInputsMock.mock.calls[0][1]).toBe(sharedRoots);
+    expect(getMaskedPasswordGroupsMock).toHaveBeenCalledTimes(1);
+    expect(getMaskedPasswordGroupsMock.mock.calls[0][0]).toBe(sharedRoots);
   });
 
   it('includes revealed (show-password toggled) password fields in detection', () => {
@@ -73,15 +77,18 @@ describe('getLoginInputs', () => {
   it('returns the resolved password and username inputs', () => {
     const passwordInputs = [{ closest: () => null }];
     const usernameInputs = [{ name: 'user' }];
+    const maskedPasswordGroups = [{ inputs: [], required: [], valid: true }];
 
     getShadowRootsMock.mockReturnValue([]);
     getPasswordInputsMock.mockReturnValue(passwordInputs);
     getUsernameInputsMock.mockReturnValue(usernameInputs);
+    getMaskedPasswordGroupsMock.mockReturnValueOnce(maskedPasswordGroups);
 
     const result = getLoginInputs();
 
     expect(result.passwordInputs).toBe(passwordInputs);
     expect(result.usernameInputs).toBe(usernameInputs);
     expect(result.passwordForms).toEqual([]);
+    expect(result.maskedPasswordGroups).toBe(maskedPasswordGroups);
   });
 });

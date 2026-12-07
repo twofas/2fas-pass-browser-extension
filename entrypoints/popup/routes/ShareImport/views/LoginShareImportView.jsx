@@ -18,6 +18,7 @@ import URIMatcher from '@/partials/URIMatcher';
 import { PULL_REQUEST_TYPES } from '@/constants';
 import { getLoginStringField, getLoginPasswordField } from '@/entrypoints/popup/routes/AddNew/functions/loginFormValues';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong, limitInputCharacters } from '@/partials/functions/itemTextLength';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import VisibleIcon from '@/assets/popup-window/visible.svg?react';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
@@ -91,11 +92,11 @@ function LoginShareImportView () {
 
     if (!values?.name?.trim()) {
       errors.name = getMessage('share_import_name_required');
-    } else if (values.name.trim().length > 255) {
+    } else if (isItemTextTooLong(values.name)) {
       errors.name = getMessage('share_import_name_max_length');
     }
 
-    if (values?.username && values.username.trim().length > 255) {
+    if (isItemTextTooLong(values?.username)) {
       errors.username = getMessage('share_import_username_max_length');
     }
 
@@ -179,6 +180,7 @@ function LoginShareImportView () {
                   autoComplete='off'
                   autoCapitalize='off'
                   onChange={e => {
+                    limitInputCharacters(e.target);
                     input.onChange(e);
                     setData('name', e.target.value);
                   }}
@@ -246,6 +248,7 @@ function LoginShareImportView () {
                   id='share-import-username'
                   placeholder={getMessage('placeholder_username')}
                   onChange={e => {
+                    limitInputCharacters(e.target);
                     input.onChange(e);
                     setData('username', e.target.value);
                   }}

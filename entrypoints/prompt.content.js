@@ -23,6 +23,7 @@ import checkInitialInputsValues from './prompt/checkInitialInputsValues';
 import flushPendingInputs, { BEACON_URL } from './prompt/flushPendingInputs';
 import sendPromptInputs from './prompt/sendPromptInputs';
 import createLocalKeyFreshnessCheck from './prompt/createLocalKeyFreshnessCheck';
+import withoutMaskedPasswordBoxes from './prompt/withoutMaskedPasswordBoxes';
 
 /**
 * Idle time after which the first interaction fetches the local key again (the key rotates on every lock).
@@ -94,7 +95,7 @@ export default defineContentScript({
     const checkLocalKey = createLocalKeyFreshnessCheck(localKey, LOCAL_KEY_IDLE_CHECK);
 
     const documentShadowRoots = getShadowRoots();
-    const passwordInputs = getPasswordInputs(documentShadowRoots, { includeRevealed: true });
+    const passwordInputs = withoutMaskedPasswordBoxes(getPasswordInputs(documentShadowRoots, { includeRevealed: true }), documentShadowRoots);
     const passwordForms = passwordInputs
       .map(input => input.closest('form'))
       .filter(Boolean);
@@ -120,7 +121,7 @@ export default defineContentScript({
     const trackNewInputs = () => {
       try {
         const shadowRoots = getShadowRoots();
-        const newPasswordInputs = getPasswordInputs(shadowRoots, { includeRevealed: true });
+        const newPasswordInputs = withoutMaskedPasswordBoxes(getPasswordInputs(shadowRoots, { includeRevealed: true }), shadowRoots);
         const newPasswordForms = newPasswordInputs
           .map(input => input.closest('form'))
           .filter(Boolean);
@@ -149,7 +150,8 @@ export default defineContentScript({
     /**
     * Tells the background that the user submitted a login form, so the request sent right after it counts as a login
     * even when the page transforms the password before sending it. Sent before the page's own handlers run; call it
-    * after flushAndSendPending, which tracks the inputs added since the last scan.
+    * after flushAndSendPending, which tracks the inputs added since the last scan. The submit time lets the background
+    * tell a request sent from the submit from one the page sent while the user was still typing.
     * @param {Element} target - The submit control, field or form.
     * @return {void}
     */
@@ -160,7 +162,8 @@ export default defineContentScript({
 
       browser.runtime.sendMessage({
         action: REQUEST_ACTIONS.PROMPT_SUBMIT_INTENT,
-        target: REQUEST_TARGETS.BACKGROUND_PROMPT
+        target: REQUEST_TARGETS.BACKGROUND_PROMPT,
+        submittedAt: Date.now()
       }).catch(() => {});
     };
 

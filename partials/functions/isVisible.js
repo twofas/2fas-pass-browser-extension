@@ -133,6 +133,15 @@ const isVisible = domElement => {
       }
     }
 
+    // A positioned ancestor (e.g. a position:fixed login modal) escapes the clipping of the
+    // ancestors above it, just like a positioned element does, so they cannot hide what it holds
+    // (e.g. a zero-height page wrapper with overflow:clip under an open modal).
+    const ancestorPosition = scrollAncestorStyle.position;
+
+    if (ancestorPosition === 'fixed' || ancestorPosition === 'absolute' || ancestorPosition === 'sticky') {
+      break;
+    }
+
     scrollAncestor = scrollAncestor.parentElement;
   }
 

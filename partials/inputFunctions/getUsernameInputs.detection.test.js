@@ -136,6 +136,18 @@ describe('getUsernameInputs detection', () => {
       expect(getUsernameInputs()).toEqual([]);
     });
 
+    it('does not return hidden, disabled, read-only or submit fields matched by the username selectors', () => {
+      document.body.innerHTML = `
+        <input type="hidden" autocomplete="username" name="acct-hidden" />
+        <input type="email" autocomplete="username" name="acct-disabled" disabled />
+        <input type="email" autocomplete="username" name="acct-readonly" readonly />
+        <input type="submit" autocomplete="username" name="acct-submit" />
+        <input type="email" autocomplete="username" name="acct" />
+      `;
+
+      expect(getUsernameInputs().map(input => input.name)).toEqual(['acct']);
+    });
+
     it('rejects a field whose name contains a denied keyword (password)', () => {
       document.body.innerHTML = '<input type="email" name="user-password" />';
 

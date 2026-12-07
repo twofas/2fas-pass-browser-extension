@@ -52,3 +52,30 @@ describe('restoreActionDataPassword — unwrap at-rest password before transmiss
     expect(actionData.passwordEncryptedAtRest).toBe(true);
   });
 });
+
+describe('restoreActionDataPassword — characters for masked password fields', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('decrypts marked maskedPassword characters back to plaintext and removes the marker', async () => {
+    decryptValueFromTransmission.mockResolvedValue({ status: 'ok', data: '{"groups":[]}' });
+    const actionData = { maskedPassword: 'enc-at-rest', maskedPasswordEncryptedAtRest: true };
+
+    const result = await restoreActionDataPassword(actionData);
+
+    expect(result.status).toBe('ok');
+    expect(actionData.maskedPassword).toBe('{"groups":[]}');
+    expect('maskedPasswordEncryptedAtRest' in actionData).toBe(false);
+  });
+
+  it('reports an error and keeps the marker when the characters cannot be decrypted', async () => {
+    decryptValueFromTransmission.mockResolvedValue({ status: 'error' });
+    const actionData = { maskedPassword: 'enc-at-rest', maskedPasswordEncryptedAtRest: true };
+
+    const result = await restoreActionDataPassword(actionData);
+
+    expect(result.status).toBe('error');
+    expect(actionData.maskedPasswordEncryptedAtRest).toBe(true);
+  });
+});

@@ -24,11 +24,11 @@
     "description": "Firefox: numbered steps, one per line (separated by \\n). Keep the menu and setting names exactly as Firefox shows them."
   },
   "private_access_copy_info": {
-    "message": "If you don't want to allow it, copy the username and password from the list of items and paste them yourself.",
+    "message": "If you don't want to allow it, copy the username and password from the list of Items and paste them yourself.",
     "description": "Alternative shown below the steps: copy the credentials from the item list instead of allowing the extension."
   },
   "private_access_go_to_list": {
-    "message": "Go to the list of items",
+    "message": "Go to the list of Items",
     "description": "Button label that opens the list of items in the popup."
   }
 }

@@ -52,6 +52,7 @@ const saveWsSession = async data => {
       deviceId: data.deviceId || null,
       fetchAction: data.fetchAction || null,
       fetchLocationState: data.fetchLocationState || null,
+      openAppRequired: data.openAppRequired === true,
       lastActivityAt: Date.now(),
       savedAt: typeof data.savedAt === 'number' ? data.savedAt : Date.now()
     });
@@ -121,6 +122,8 @@ const bumpWsSessionActivity = () => updateWsSession(descriptor => ({ ...descript
 
 const markWsSessionConversation = () => updateWsSession(descriptor => ({ ...descriptor, phase: 'active_conversation', lastActivityAt: Date.now() }));
 
+const markWsSessionOpenAppRequired = () => updateWsSession(descriptor => ({ ...descriptor, openAppRequired: true }));
+
 const clearWsSession = async () => {
   sessionEpoch += 1;
 
@@ -129,4 +132,4 @@ const clearWsSession = async () => {
   } catch {}
 };
 
-export { saveWsSession, loadWsSession, clearWsSession, bumpWsSessionActivity, markWsSessionConversation };
+export { saveWsSession, loadWsSession, clearWsSession, bumpWsSessionActivity, markWsSessionConversation, markWsSessionOpenAppRequired };

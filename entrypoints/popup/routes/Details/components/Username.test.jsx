@@ -47,6 +47,7 @@ vi.mock('@/assets/popup-window/copy-to-clipboard.svg?react', () => ({ default: (
 
 import Username from './Username';
 import copyValue from '@/partials/functions/copyValue';
+import updateItem from '../functions/updateItem';
 
 const renderUsername = () => render(createElement(Username, { formData: { inputError: null } }));
 
@@ -98,5 +99,18 @@ describe('Username — copy button for empty and non-empty usernames', () => {
     });
 
     expect(copyValue).toHaveBeenCalledWith('john', 'd', 'v', 'i', 'username');
+  });
+
+  it('cuts a typed username to 255 characters without splitting an emoji', async () => {
+    mockData.usernameEditable = true;
+
+    const { container } = renderUsername();
+    const fire = '\u{1F525}';
+
+    await act(async () => {
+      fireEvent.change(container.querySelector('#username'), { target: { value: `${'u'.repeat(254)}${fire}${fire}` } });
+    });
+
+    expect(updateItem).toHaveBeenCalledWith(mockData.item, expect.objectContaining({ content: { username: `${'u'.repeat(254)}${fire}` } }));
   });
 });

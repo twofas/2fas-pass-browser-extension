@@ -24,7 +24,7 @@
     "description": "Label for expiration in share result summary"
   },
   "share_result_one_time": {
-    "message": "One time access",
+    "message": "One-time access",
     "description": "Label for one-time access in share result summary"
   },
   "share_result_password": {

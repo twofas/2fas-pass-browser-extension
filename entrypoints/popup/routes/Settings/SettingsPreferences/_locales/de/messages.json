@@ -1,6 +1,6 @@
 {
   "settings_save_prompt_header": {
-    "message": "\"Eintrag speichern\" Abfrage",
+    "message": "„Eintrag speichern“-Abfrage",
     "description": "Header for the save login prompt settings"
   },
   "settings_save_prompt_description": {
@@ -24,7 +24,7 @@
     "description": "Option to disable save login prompts"
   },
   "settings_theme": {
-    "message": "Thema",
+    "message": "Design",
     "description": "Label for the theme settings"
   },
   "settings_language": {
@@ -68,7 +68,7 @@
     "description": "Header for the notifications settings"
   },
   "settings_notifications_description": {
-    "message": "Wähle einen Benachrichtigungsmechanismus, der dich über die Kommunikation von der Browser-Erweiterung und der App informiert.",
+    "message": "Wähle einen Benachrichtigungsmechanismus, der dich über die Kommunikation zwischen der mobilen 2FAS Pass App und dieser Browser-Erweiterung informiert.",
     "description": "Explains how to configure notifications for communication between the mobile app and extension"
   },
   "settings_notifications_send_test": {
@@ -76,7 +76,7 @@
     "description": "Button label to send a test notification"
   },
   "settings_allow_logs": {
-    "message": "Erlaube es anonyme Fehlerberichte zu senden",
+    "message": "Erlaube das Senden anonymer Absturzberichte",
     "description": "Option to enable sending anonymous crash logs"
   },
   "settings_ext_name_label": {
@@ -92,11 +92,11 @@
     "description": "Validation message when the extension name is not provided"
   },
   "settings_ext_name_validate_min_length": {
-    "message": "Bitte wähle einen Namen für die Browser-Erweiterung der mindestens 3 Zeichen lang ist.",
+    "message": "Bitte gib einen Namen für die Browser-Erweiterung mit mindestens 3 Zeichen ein.",
     "description": "Validation message when the extension name is too short"
   },
   "settings_ext_name_validate_max_length": {
-    "message": "Bitte wähle einen Namen für die Browser-Erweiterung. Dieser muss kürzer wie 32 Zeichen sein.",
+    "message": "Bitte gib einen Namen für die Browser-Erweiterung mit höchstens 32 Zeichen ein.",
     "description": "Validation message when the extension name is too long"
   },
   "settings_context_menu_text": {
@@ -104,7 +104,7 @@
     "description": "Option to enable or disable the extension's context menu options"
   },
   "settings_excluded_domains": {
-    "message": "Domains ignorieren",
+    "message": "Ignorierte Domains",
     "description": "Label for the excluded domains settings"
   },
   "settings_danger_zone": {

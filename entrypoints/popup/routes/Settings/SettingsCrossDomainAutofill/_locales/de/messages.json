@@ -1,10 +1,10 @@
 {
   "settings_cross_domain_autofill_domains": {
-    "message": "Automatisch Ausfüllen Domains",
+    "message": "Domain-Regeln",
     "description": "Page title for the cross-domain autofill domains settings page"
   },
   "settings_cross_domain_autofill_domains_subtitle": {
-    "message": "Domains mit benutzerdefinierten \"automatisch Ausfüllen\"-Einstellungen.",
+    "message": "Domains mit benutzerdefinierten Einstellungen für das automatische Ausfüllen",
     "description": "Subtitle for the cross-domain autofill domains settings page"
   },
   "settings_cross_domain_tab_always_autofill": {
@@ -12,23 +12,23 @@
     "description": "Tab label for the always autofill (trusted) domains list"
   },
   "settings_cross_domain_tab_never_autofill": {
-    "message": "Niemals automatisch ausfüllen",
+    "message": "Nie automatisch ausfüllen",
     "description": "Tab label for the never autofill (untrusted) domains list"
   },
   "settings_cross_domains_description": {
-    "message": "Vorschläge für das automatische Ausfüllen über verschiedene Domains hinweg werden für die folgenden Domains übersprungen, und die Eingabefelder werden automatisch ausgefüllt.",
+    "message": "Abfragen zum domänenübergreifenden automatischen Ausfüllen werden für die folgenden Domains übersprungen und die Eingabefelder werden automatisch ausgefüllt.",
     "description": "Explains that trusted domains won't show cross-domain confirmation prompts"
   },
   "settings_cross_domains_empty": {
-    "message": "Es gibt keinen Domains, denen du momentan vertraust.",
+    "message": "Es gibt noch keine vertrauenswürdigen Domains.",
     "description": "Message displayed when no domains are trusted for cross-domain autofill"
   },
   "settings_cross_domains_remove": {
-    "message": "Entferne ausgewählte Domains von der Vertrauenliste.",
+    "message": "Entferne die ausgewählte Domain von der Liste vertrauenswürdiger Domains.",
     "description": "Button label to remove a domain from the trusted list"
   },
   "settings_cross_domains_remove_toast": {
-    "message": "Die Domain wurde von der Vertrauenliste entfernt",
+    "message": "Die Domain wurde von der Liste vertrauenswürdiger Domains entfernt",
     "description": "Message displayed when a domain is successfully removed from the trusted list"
   },
   "settings_cross_domains_add_required": {
@@ -44,7 +44,7 @@
     "description": "Validation message when trying to add a domain that is already in the trusted list"
   },
   "settings_cross_domains_add_success": {
-    "message": "Die Domain wurde erfolgreich zu deiner Vertrautenlisten hinzugefügt",
+    "message": "Die Domain wurde erfolgreich zur Liste vertrauenswürdiger Domains hinzugefügt",
     "description": "Message displayed when a domain is successfully added to the trusted list"
   },
   "settings_cross_domains_add_domain_text": {
@@ -56,7 +56,7 @@
     "description": "Label for the button to add another domain to the trusted list"
   },
   "settings_cross_domains_add_input_placeholder": {
-    "message": "Zu vertrauender Domain eingeben",
+    "message": "Vertrauenswürdige Domain",
     "description": "Placeholder text for the input field to add a new domain to the trusted list"
   },
   "settings_cross_domains_add_submit_title": {
@@ -64,11 +64,11 @@
     "description": "Title for the button to submit a new domain to the trusted list"
   },
   "settings_cross_domains_add_cancel_title": {
-    "message": "Vorgang abgebrochen",
+    "message": "Vertrauen dieser Domain abbrechen",
     "description": "Title for the button to cancel trusting a new domain"
   },
   "settings_cross_domains_remove_dialog_message": {
-    "message": "Bist du dir sicher, dass du die Domain DOMAIN von der Vertrautenliste entfernen möchtest?",
+    "message": "Bist du dir sicher, dass du DOMAIN von der Liste vertrauenswürdiger Domains entfernen möchtest?",
     "description": "Confirmation message when removing a domain from the trusted list"
   },
   "settings_cross_domains_remove_dialog_message_replace_fallback": {
@@ -92,7 +92,7 @@
     "description": "Message displayed when no domains are blocked for cross-domain autofill"
   },
   "settings_cross_domains_untrusted_remove": {
-    "message": "Ausgewählte Domain von der Liste entfernen.",
+    "message": "Entferne die ausgewählte Domain von der Blockierliste.",
     "description": "Button label to remove a domain from the untrusted list"
   },
   "settings_cross_domains_untrusted_remove_toast": {
@@ -120,7 +120,7 @@
     "description": "Label for the button to add another domain to the untrusted list"
   },
   "settings_cross_domains_untrusted_add_input_placeholder": {
-    "message": "Zu blockierende Domain eingeben",
+    "message": "Zu blockierende Domain",
     "description": "Placeholder text for the input field to add a new domain to the untrusted list"
   },
   "settings_cross_domains_untrusted_add_submit_title": {
@@ -128,11 +128,11 @@
     "description": "Title for the button to submit a new domain to the untrusted list"
   },
   "settings_cross_domains_untrusted_add_cancel_title": {
-    "message": "Aufhören diese Domain zu blockieren",
+    "message": "Aufhören, diese Domain zu blockieren",
     "description": "Title for the button to cancel blocking a new domain"
   },
   "settings_cross_domains_untrusted_remove_dialog_message": {
-    "message": "Bist du dir sicher, dass du die Domain DOMAIN von der Blockierenliste entfernen möchtest?",
+    "message": "Bist du dir sicher, dass du DOMAIN von der Blockierliste entfernen möchtest?",
     "description": "Confirmation message when removing a domain from the untrusted list"
   },
   "settings_cross_domains_untrusted_remove_dialog_message_replace_fallback": {

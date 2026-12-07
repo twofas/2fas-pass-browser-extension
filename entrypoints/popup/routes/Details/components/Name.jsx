@@ -15,6 +15,7 @@ import updateItem from '../functions/updateItem';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong, limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 /** 
 * Function to render the name input field.
@@ -33,12 +34,12 @@ function Name (props) {
   const isNameInvalid = useMemo(() => {
     const name = data?.item?.content?.name;
 
-    if (!name || name.length === 0) {
+    if (!data?.nameEditable || !name || name.length === 0) {
       return false;
     }
 
-    return name.length > 255;
-  }, [data?.item?.content?.name]);
+    return isItemTextTooLong(name);
+  }, [data?.nameEditable, data?.item?.content?.name]);
 
   const handleCopyName = useCallback(async name => {
     if (!name || name.length === 0) {
@@ -112,6 +113,7 @@ function Name (props) {
               ref={inputRef}
               className={isNameInvalid ? pI.inputTextError : ''}
               onChange={e => {
+                limitInputCharacters(e.target);
                 input.onChange(e);
                 handleNameChange(e);
               }}

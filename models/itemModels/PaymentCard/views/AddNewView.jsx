@@ -21,6 +21,7 @@ import isCardNumberInvalid from '@/entrypoints/popup/components/PaymentCardNumbe
 import isExpirationDateInvalid from '@/entrypoints/popup/components/PaymentCardExpirationDate/validateExpirationDate';
 import isSecurityCodeInvalid from '@/entrypoints/popup/components/PaymentCardSecurityCodeInput/validateSecurityCode';
 import { useI18n } from '@/partials/context/I18nContext';
+import { isItemTextTooLong, limitInputCharacters } from '@/partials/functions/itemTextLength';
 
 /** 
 * PaymentCardAddNewView component for adding a new Payment Card.
@@ -52,11 +53,11 @@ function PaymentCardAddNewView () {
 
     if (!values?.name?.trim()) {
       errors.name = getMessage('add_new_validate_card_name_required');
-    } else if (values.name.trim().length > 255) {
+    } else if (isItemTextTooLong(values.name)) {
       errors.name = getMessage('add_new_validate_card_name_length');
     }
 
-    if (values?.cardHolder && values.cardHolder.trim().length > 255) {
+    if (isItemTextTooLong(values?.cardHolder)) {
       errors.cardHolder = getMessage('add_new_validate_cardholder_length');
     }
 
@@ -185,6 +186,7 @@ function PaymentCardAddNewView () {
                     autoComplete='off'
                     autoCapitalize='off'
                     onChange={e => {
+                      limitInputCharacters(e.target);
                       input.onChange(e);
                       setData('name', e.target.value);
                     }}
@@ -211,6 +213,7 @@ function PaymentCardAddNewView () {
                     autoComplete='off'
                     autoCapitalize='off'
                     onChange={e => {
+                      limitInputCharacters(e.target);
                       input.onChange(e);
                       setData('cardHolder', e.target.value);
                     }}

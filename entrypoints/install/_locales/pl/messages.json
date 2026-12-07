@@ -1,6 +1,6 @@
 {
   "install_please_pin_extension": {
-    "message": "Przypnij te rozszerzenie do paska zadań.",
+    "message": "Przypnij to rozszerzenie do paska narzędzi.",
     "description": "Prompt asking the user to pin the browser extension to the toolbar"
   },
   "install_made_to_work_together": {
@@ -8,7 +8,7 @@
     "description": "Subtitle on the left card indicating extension and mobile app work together"
   },
   "install_extension_requires_mobile": {
-    "message": "Rozszerzenie wymaga aplikacji mobilnej 2FAS Pass.",
+    "message": "Rozszerzenie wymaga \naplikacji mobilnej 2FAS Pass.",
     "description": "Description explaining the mobile app requirement"
   },
   "install_dont_have_app": {
@@ -32,7 +32,7 @@
     "description": "Second part of the pinning instruction, between puzzle and pin icons"
   },
   "install_i_have_pinned_it": {
-    "message": "PRZYPIĄŁEM",
+    "message": "PRZYPIĘTO",
     "description": "Primary button label confirming user has pinned the extension"
   },
   "install_skip_for_now": {
@@ -48,7 +48,7 @@
     "description": "The underlined word in step 2 heading, shown with decorative underline"
   },
   "install_step2_description": {
-    "message": "Zakończ proces łączenia w aplikacji mobilnej 2FAS Pass i zacznij korzystać od razu.",
+    "message": "Zakończ proces łączenia w aplikacji \nmobilnej 2FAS Pass i zacznij z niej korzystać od razu.",
     "description": "Description text for step 2 explaining next steps"
   },
   "install_get_mobile_app": {

@@ -4,11 +4,11 @@
     "description": "Description of the 2FAS Pass Browser Extension highlighting its features"
   },
   "autofill": {
-    "message": "automatisches Ausfüllen",
+    "message": "Automatisches Ausfüllen",
     "description": "Label for the autofill functionality"
   },
   "autofillCommand": {
-    "message": "2FAS Pass automatisch Ausfüllen",
+    "message": "2FAS Pass automatisch ausfüllen",
     "description": "Label for the command used to trigger autofill"
   },
   "fetch": {
@@ -28,7 +28,7 @@
     "description": "Option to open a link or page in a new browser window"
   },
   "go_to_settings": {
-    "message": "Zu den Einstellungen gehen",
+    "message": "Zu den Einstellungen",
     "description": "Button label to navigate to the settings page"
   },
   "fetch_from_mobile": {
@@ -40,7 +40,7 @@
     "description": "Button label to navigate to the home page"
   },
   "scroll_to_top": {
-    "message": "Nach oben scrollen",
+    "message": "Nach oben",
     "description": "Button label to scroll to the top of the page"
   },
   "cancel": {
@@ -76,7 +76,7 @@
     "description": "Option to autogenerate a password in the mobile app"
   },
   "set_login_and_password_in_the_mobile_app": {
-    "message": "Setze ein Nutzername und ein Passwort in der App",
+    "message": "Lege einen Nutzernamen und ein Passwort in der mobilen App fest",
     "description": "Instruction to set login and password in the mobile app"
   },
   "reload": {
@@ -88,7 +88,7 @@
     "description": "Button label to update an item or data"
   },
   "try_again": {
-    "message": "Versuche es erneut",
+    "message": "Erneut versuchen",
     "description": "Button label to retry an action"
   },
   "version": {
@@ -100,7 +100,7 @@
     "description": "Button label to navigate to the previous page or step"
   },
   "advanced": {
-    "message": "Fortgeschritten",
+    "message": "Erweitert",
     "description": "Label for advanced settings or options"
   },
   "light_mode": {
@@ -144,7 +144,7 @@
     "description": "Button label to access additional information"
   },
   "tier_0_name": {
-    "message": "Extrem Sicher",
+    "message": "Extrem sicher",
     "description": "Label for the highest security tier"
   },
   "tier_0_description": {
@@ -152,7 +152,7 @@
     "description": "Description for the top-secret security tier"
   },
   "tier_1_name": {
-    "message": "Sehr Sicher",
+    "message": "Sehr sicher",
     "description": "Label for the second-highest security tier"
   },
   "tier_1_description": {
@@ -160,7 +160,7 @@
     "description": "Explains the ultra-secure tier where passwords are shared after mobile app confirmation"
   },
   "tier_2_name": {
-    "message": "Geheim",
+    "message": "Sicher",
     "description": "Label for the standard security tier"
   },
   "tier_2_description": {
@@ -176,15 +176,15 @@
     "description": "Label for a state where no value is available"
   },
   "no_valid_domain": {
-    "message": "Keine gültige Domain erkannt. Wenn es sich um eine Nicht-Standard-Domain handelt, füge am Anfang das entsprechende Protokoll (z. B. https) hinzu.\n",
+    "message": "Keine gültige Domain erkannt. Wenn es sich um eine Nicht-Standard-Domain handelt, füge am Anfang das entsprechende Protokoll (z. B. https) hinzu.",
     "description": "Label for a state where no valid domain is provided"
   },
   "sync": {
-    "message": "Synchronisieren",
+    "message": "Sync",
     "description": "Label for the sync functionality"
   },
   "sync_title": {
-    "message": "Mit der 2FAS App Synchronisieren",
+    "message": "Mit deiner 2FAS Pass App synchronisieren",
     "description": "Title for the sync data section"
   },
   "ssh_key": {

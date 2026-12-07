@@ -28,11 +28,11 @@
     "description": "Validation message indicating that the secure note name is required"
   },
   "secure_note_name_max_length": {
-    "message": "Der Name muss kürzer wie 256 Zeichen sein.",
+    "message": "Der Name der sicheren Notiz muss kürzer als 256 Zeichen sein.",
     "description": "Validation message indicating that the secure note title exceeds the maximum length"
   },
   "secure_note_text_max_length": {
-    "message": "Die sichere Notiz muss kürzer wie 16384 Zeichen lang sein.",
+    "message": "Die sichere Notiz muss kürzer als 16.384 Zeichen sein.",
     "description": "Validation message indicating that the secure note text exceeds the maximum length"
   },
   "placeholder_secure_note": {
@@ -44,11 +44,11 @@
     "description": "Placeholder text when there is no Secure Note available"
   },
   "notification_secure_note_name_copied": {
-    "message": "Name in die Zwischenablage kopiert",
+    "message": "Name kopiert",
     "description": "Notification message when the secure note name is successfully copied to the clipboard"
   },
   "notification_secure_note_text_copied": {
-    "message": "Notiz in die Zwischenablage kopiert",
+    "message": "Notiz kopiert",
     "description": "Notification message when the secure note text is successfully copied to the clipboard"
   },
   "error_secure_note_not_found": {
@@ -56,7 +56,7 @@
     "description": "Error message displayed when the requested secure note is not found"
   },
   "error_secure_note_name_copy_failed": {
-    "message": "Fehler beim Kopieren des Namens in die Zwischenablage",
+    "message": "Fehler beim Kopieren des Namens in die Zwischenablage.",
     "description": "Error message displayed when copying the secure note name to the clipboard fails"
   }
 }

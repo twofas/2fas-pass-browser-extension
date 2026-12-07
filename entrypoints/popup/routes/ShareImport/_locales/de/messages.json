@@ -1,22 +1,22 @@
 {
   "share_import_header_login": {
-    "message": "Importiere Log-in für \n2FAS Pass...",
+    "message": "Einen Login in \n2FAS Pass importieren",
     "description": "Header for importing a shared Login item"
   },
   "share_import_header_secure_note": {
-    "message": "Importiere eine sichere Notiz für \n2FAS Pass...",
+    "message": "Eine sichere Notiz in \n2FAS Pass importieren",
     "description": "Header for importing a shared Secure Note item"
   },
   "share_import_header_payment_card": {
-    "message": "Importiere Zahlungsinformationen für \n2FAS Pass...",
+    "message": "Eine Zahlungskarte in \n2FAS Pass importieren",
     "description": "Header for importing a shared Payment Card item"
   },
   "share_import_header_wifi": {
-    "message": "Importiere WLAN für \n2FAS Pass...",
+    "message": "Ein Wi-Fi in \n2FAS Pass importieren",
     "description": "Header for importing a shared Wi-Fi item"
   },
   "share_import_header_custom": {
-    "message": "Importiere Notiz für \n2FAS Pass...",
+    "message": "Eine Notiz in \n2FAS Pass importieren",
     "description": "Header for importing a shared custom/text item"
   },
   "share_import_subheader": {
@@ -32,7 +32,7 @@
     "description": "Header for the password entry view"
   },
   "share_import_password_subheader": {
-    "message": "Die geteilten Daten sind passwortgeschützt. Bitte gib das Passwort ein, um es zu entschlüsseln.",
+    "message": "Die geteilten Daten sind passwortgeschützt. Bitte gib das Passwort ein, um sie zu entschlüsseln.",
     "description": "Subheader explaining password requirement"
   },
   "share_import_password_placeholder": {
@@ -48,7 +48,7 @@
     "description": "Error message when decryption fails due to wrong password"
   },
   "share_import_loading": {
-    "message": "Entschlüsselt geteilte Daten ...",
+    "message": "Geteilte Daten werden entschlüsselt…",
     "description": "Loading message while decrypting"
   },
   "share_import_fetch_error": {
@@ -60,7 +60,7 @@
     "description": "Error message when decryption fails"
   },
   "share_import_invalid_params": {
-    "message": "Ungültige Share-Link Parameter",
+    "message": "Ungültige Share-Link-Parameter.",
     "description": "Error message when share params are missing or invalid"
   },
   "share_import_name_required": {
@@ -68,19 +68,19 @@
     "description": "Validation message when name field is empty"
   },
   "share_import_name_max_length": {
-    "message": "Namen müssen kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Name muss kürzer als 256 Zeichen sein.",
     "description": "Validation message when name exceeds 255 characters"
   },
   "share_import_username_max_length": {
-    "message": "Benutzernamen müssen kürzer wie 256 Zeichen lang sein.",
+    "message": "Der Nutzername muss kürzer als 256 Zeichen sein.",
     "description": "Validation message when username exceeds 255 characters"
   },
   "share_import_text_max_length": {
-    "message": "Texte müssen kürzer wie 16,385 Zeichen lang sein.",
+    "message": "Der Text muss kürzer als 16.385 Zeichen sein.",
     "description": "Validation message when secure note text exceeds 16384 characters"
   },
   "share_import_notes_max_length": {
-    "message": "Notizen müssen kürzer wie 16,385 Zeichen lang sein.",
+    "message": "Die Notizen müssen kürzer als 16.385 Zeichen sein.",
     "description": "Validation message when notes exceed 16384 characters"
   },
   "share_import_unsupported_type": {

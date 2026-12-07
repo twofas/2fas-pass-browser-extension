@@ -1,10 +1,10 @@
 {
   "settings_safe_browsing": {
-    "message": "Turn on \"Safe browsing\" in Chrome",
+    "message": "Turn on \"Safe Browsing\" in Chrome",
     "description": "Option to enable safe browsing in Chrome"
   },
   "settings_safe_browsing_reports": {
-    "message": "Send \"Safe browsing\" reports to Chrome",
+    "message": "Send \"Safe Browsing\" reports to Chrome",
     "description": "Option to send safe browsing reports to Chrome"
   },
   "settings_only_on_restart": {
@@ -44,11 +44,11 @@
     "description": "Description for configuring idle lock behavior"
   },
   "settings_idle_lock_premium_inactive": {
-    "message": "\"Only on restart\" requires the unlimited plan. Until your mobile app confirms it, the Browser Extension locks after MINUTES minutes of inactivity.",
+    "message": "\"Only on restart\" requires the Unlimited plan. Until your mobile app confirms it, the Browser Extension locks after MINUTES minutes of inactivity.",
     "description": "Hint shown when \"Only on restart\" is stored but no active unlimited plan is confirmed, so the idle lock falls back to MINUTES minutes"
   },
   "settings_idle_lock_tooltip_1": {
-    "message": "Autolock browser extensions when idle",
+    "message": "Auto-lock Browser Extension when idle",
     "description": "Tooltip explaining that the idle lock setting applies only to the extension"
   },
   "settings_idle_lock_tooltip_2": {
@@ -60,7 +60,7 @@
     "description": "Tooltip explaining that the idle lock function only applies to the extension"
   },
   "settings_auto_clear_clipboard_header": {
-    "message": "Auto clear clipboard",
+    "message": "Auto-clear clipboard",
     "description": "Header for the auto clear clipboard settings"
   },
   "settings_auto_clear_clipboard_description": {
@@ -68,11 +68,11 @@
     "description": "Description for configuring clipboard auto-clear behavior"
   },
   "settings_auto_clear_clipboard_tooltip_1": {
-    "message": "Auto Clear Clipboard",
+    "message": "Auto-clear clipboard",
     "description": "Tooltip explaining that the auto-clear setting applies only to data copied from the extension"
   },
   "settings_auto_clear_clipboard_tooltip_2": {
-    "message": "The \"Auto Clear Clipboard\" function automatically clears the clipboard contents after a specified period (can be changed above). This prevents the password from being permanently stored there.",
+    "message": "The \"Auto-clear clipboard\" function automatically clears the clipboard contents after a specified period (can be changed above). This prevents the password from being permanently stored there.",
     "description": "Tooltip clarifying that the auto-clear setting does not affect data copied from outside the extension"
   },
   "settings_auto_clear_clipboard_tooltip_3": {

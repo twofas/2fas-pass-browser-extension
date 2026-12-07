@@ -33,8 +33,8 @@
 * @param {Array<Object>|*} responses - Per-frame responses from sendMessageToAllFrames.
 *   Non-array values and non-object / `false` entries (rejected broadcasts) are
 *   treated as neutral.
-* @param {Object} actionData - The autofill request; its `username` / `password`
-*   `password` presence determines whether a password had to be filled.
+* @param {Object} actionData - The autofill request; the presence of its `password` or
+*   `maskedPassword` (characters for masked password fields) determines whether a password had to be filled.
 * @return {{ isOk: boolean, passwordFilled: boolean }} Aggregated outcome.
 */
 const aggregateLoginAutofillResponses = (responses, actionData) => {
@@ -43,7 +43,7 @@ const aggregateLoginAutofillResponses = (responses, actionData) => {
   const isOk = frames.some(frameResponse => frameResponse?.status === 'ok');
   const filledPassword = frames.some(frameResponse => frameResponse?.status === 'ok' && frameResponse.canAutofillPassword);
 
-  const passwordFilled = !actionData?.password || filledPassword;
+  const passwordFilled = !(actionData?.password || actionData?.maskedPassword) || filledPassword;
 
   return { isOk, passwordFilled };
 };

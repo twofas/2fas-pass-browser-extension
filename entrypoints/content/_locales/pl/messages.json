@@ -8,7 +8,7 @@
     "description": "Header asking if the user wants to save a new login item"
   },
   "content_save_prompt_update_header": {
-    "message": "Czy chcesz zapisać zmiany?",
+    "message": "Czy chcesz zapisać zmiany wprowadzone w tym elemencie?",
     "description": "Header asking if the user wants to update an existing login item"
   },
   "content_save_prompt_don_t_ask": {

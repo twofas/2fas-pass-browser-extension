@@ -7,7 +7,19 @@
 import { cleanupDevices, isPaidDeviceConnected } from '@/partials/functions';
 import { regenerateLocalKey } from '../utils';
 
-/** 
+/**
+* Checks whether there is nothing left to lock: the session storage is empty or holds only the local key written by the previous lock.
+* Firefox re-registers its idle observer every time the background is suspended, which fires "idle" again every ~30 s while the user stays idle.
+* @async
+* @return {Promise<boolean>} True if the extension is already locked.
+*/
+const isAlreadyLocked = async () => {
+  const sessionKeys = Object.keys(await storage.snapshot('session'));
+
+  return sessionKeys.length === 0 || (sessionKeys.length === 1 && sessionKeys[0] === 'lKey');
+};
+
+/**
 * Function to handle idle state changes.
 * @async
 * @param {string} state - The new idle state.
@@ -19,6 +31,10 @@ const onIdleStateChange = async state => {
   }
 
   try {
+    if (await isAlreadyLocked()) {
+      return false;
+    }
+
     const autoIdleLock = await storage.getItem('local:autoIdleLock');
     const paidDeviceConnected = await isPaidDeviceConnected();
 

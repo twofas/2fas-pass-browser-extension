@@ -4,7 +4,7 @@
     "description": "Header title for the share item view"
   },
   "share_settings_title": {
-    "message": "Einstellung zum Teilen",
+    "message": "Freigabeeinstellungen",
     "description": "Section title for share configuration options"
   },
   "share_expiration_title": {
@@ -68,11 +68,11 @@
     "description": "Label for the share submit button"
   },
   "share_submitting": {
-    "message": "Wird geteilt ...",
+    "message": "Wird geteilt…",
     "description": "Label for the share button while submitting"
   },
   "share_error_encrypt": {
-    "message": "Fehler beim Entschlüsseln der Eintragsdaten. Bitte versuche es erneut.",
+    "message": "Fehler beim Verschlüsseln der Eintragsdaten. Bitte versuche es erneut.",
     "description": "Error message when encryption fails during sharing"
   },
   "share_error_api": {
@@ -84,7 +84,7 @@
     "description": "Error message when trying to share an item without decrypted sensitive data"
   },
   "share_error_size_exceeded": {
-    "message": "Die Eintragsdaten sind zu lang zum Teilen. Bitte reduziere den Inhalt und versuche es erneut.",
+    "message": "Dieser Eintrag ist zu groß, um ihn per Link zu teilen. Bitte reduziere den Inhalt und versuche es erneut.",
     "description": "Error message when encrypted share data exceeds the maximum allowed size of 16384 bytes"
   },
   "share_error_nothing_to_share": {

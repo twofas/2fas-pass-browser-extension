@@ -13,6 +13,9 @@ import inputSetValue from './autofillFunctions/inputSetValue';
 import getLoginInputs from './autofillFunctions/getLoginInputs';
 import decryptTransmittedValue from './autofillFunctions/decryptTransmittedValue';
 import checkCrossDomainFramePermission from './autofillFunctions/checkCrossDomainFramePermission';
+import fillMaskedPasswordGroup from './autofillFunctions/fillMaskedPasswordGroup';
+import readMaskedPasswordPayload from './autofillFunctions/readMaskedPasswordPayload';
+import fitsMaxLength from './autofillFunctions/fitsMaxLength';
 
 /**
 * Tells whether an input may receive the password: a masked password field or a password field a
@@ -28,7 +31,8 @@ const isPasswordTarget = input => input?.type === 'password' || isRevealedPasswo
 * Passwords are never trimmed or changed.
 * @param {Object} request - The request object containing username and password data.
 * @param {string} [request.username] - The username to fill.
-* @param {string} [request.password] - The password to fill (may be encrypted).
+* @param {string} [request.password] - The password to fill (may be encrypted); absent when the tab has only masked password fields.
+* @param {string} [request.maskedPassword] - The characters approved for masked password (partial password) groups (may be encrypted), see applyMaskedPasswordToAutofill.
 * @param {boolean} [request.noUsername] - Flag indicating no username is available.
 * @param {boolean} [request.noPassword] - Flag indicating no password is available.
 * @param {boolean} [request.cryptoAvailable] - Flag indicating password is encrypted.
@@ -39,24 +43,30 @@ const isPasswordTarget = input => input?.type === 'password' || isRevealedPasswo
 const autofill = async request => {
   const username = trimString(request.username);
   const hasUsernameData = username?.length > 0;
-  const hasPasswordData = request.password?.length > 0;
+  const hasWholePassword = request.password?.length > 0;
+  const hasMaskedPassword = typeof request.maskedPassword === 'string' && request.maskedPassword.length > 0;
+  const hasPasswordData = hasWholePassword || hasMaskedPassword;
 
   if ((request.noPassword && request.noUsername) || (!hasUsernameData && !hasPasswordData)) {
     return { status: 'error', code: AUTOFILL_RESULT_CODES.NO_CREDENTIALS, message: 'No username and password provided' };
   }
 
-  const { passwordInputs, passwordForms, usernameInputs } = getLoginInputs();
-  const canAutofillPassword = passwordInputs.length > 0;
+  const { passwordInputs, passwordForms, usernameInputs, maskedPasswordGroups = [] } = getLoginInputs();
+  const canAutofillPassword = passwordInputs.length > 0 || maskedPasswordGroups.length > 0;
   const canAutofillUsername = usernameInputs.length > 0;
 
   setUsernameSkips(passwordInputs, usernameInputs, request.hasPasswordInAnyFrame, passwordForms);
 
+  // The boxes of a masked password get only the characters the sender approved (request.maskedPassword), never the whole password.
+  const maskedPasswordBoxes = new Set(maskedPasswordGroups.flatMap(group => group.inputs));
+  const regularPasswordInputs = passwordInputs.filter(input => !maskedPasswordBoxes.has(input));
+
   // Restrict the fill to the password fields that should receive the stored password: new and
   // confirm fields on multi-field registration and change-password forms are excluded.
-  const fillablePasswordInputs = getAutofillPasswordInputs(passwordInputs, usernameInputs);
+  const fillablePasswordInputs = getAutofillPasswordInputs(regularPasswordInputs, usernameInputs);
 
   const canFillUsername = hasUsernameData && usernameInputs.length > 0;
-  const canFillPassword = hasPasswordData && fillablePasswordInputs.length > 0;
+  const canFillPassword = hasPasswordData && (fillablePasswordInputs.length > 0 || maskedPasswordGroups.length > 0);
 
   if (!canFillUsername && !canFillPassword) {
     return {
@@ -82,26 +92,41 @@ const autofill = async request => {
 
   if (canFillUsername) {
     usernameInputs
-      .filter(input => !isPasswordTarget(input))
+      .filter(input => !isPasswordTarget(input) && fitsMaxLength(input, username))
       .forEach(input => inputSetValue(input, username, { respectSkipAttribute: false }));
   }
 
   if (canFillPassword) {
-    let passwordValue;
+    let passwordValue = null;
 
-    if (request.cryptoAvailable) {
-      const decryptResult = await decryptTransmittedValue(request.password);
+    if (hasWholePassword) {
+      if (request.cryptoAvailable) {
+        const decryptResult = await decryptTransmittedValue(request.password);
 
-      if (decryptResult.status !== 'ok') {
-        return { ...decryptResult, canAutofillPassword, canAutofillUsername };
+        if (decryptResult.status !== 'ok') {
+          return { ...decryptResult, canAutofillPassword, canAutofillUsername };
+        }
+
+        passwordValue = decryptResult.data;
+      } else {
+        passwordValue = request.password;
       }
-
-      passwordValue = decryptResult.data;
-    } else {
-      passwordValue = request.password;
     }
 
-    if (!passwordValue && !canFillUsername) {
+    let approvedGroups = null;
+
+    if (hasMaskedPassword) {
+      const payloadResult = await readMaskedPasswordPayload(request);
+
+      if (payloadResult.status !== 'ok') {
+        passwordValue = null;
+        return { ...payloadResult, canAutofillPassword, canAutofillUsername };
+      }
+
+      approvedGroups = payloadResult.groups;
+    }
+
+    if (!passwordValue && !approvedGroups && !canFillUsername) {
       return {
         status: 'error',
         code: AUTOFILL_RESULT_CODES.NO_CREDENTIALS,
@@ -111,13 +136,36 @@ const autofill = async request => {
       };
     }
 
+    const attemptedPassword = Boolean(passwordValue) || Boolean(approvedGroups);
+    let passwordFilled = false;
+
     if (passwordValue) {
-      fillablePasswordInputs
-        .filter(isPasswordTarget)
-        .forEach(input => inputSetValue(input, passwordValue, { respectSkipAttribute: false }));
+      const fittingPasswordInputs = fillablePasswordInputs
+        .filter(input => isPasswordTarget(input) && fitsMaxLength(input, passwordValue));
+
+      fittingPasswordInputs.forEach(input => inputSetValue(input, passwordValue, { respectSkipAttribute: false }));
+      passwordFilled = fittingPasswordInputs.length > 0;
     }
 
     passwordValue = null;
+
+    if (approvedGroups) {
+      const filledGroups = maskedPasswordGroups.filter(group => fillMaskedPasswordGroup(group, approvedGroups));
+
+      approvedGroups.forEach(group => group.characters.fill(''));
+      approvedGroups = null;
+      passwordFilled = passwordFilled || filledGroups.length > 0;
+    }
+
+    if (attemptedPassword && !passwordFilled) {
+      return {
+        status: 'error',
+        code: AUTOFILL_RESULT_CODES.PASSWORD_NOT_FILLED,
+        message: 'The password does not fit the password fields',
+        canAutofillPassword,
+        canAutofillUsername
+      };
+    }
   }
 
   return { status: 'ok', canAutofillPassword, canAutofillUsername };

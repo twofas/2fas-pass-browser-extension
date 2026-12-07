@@ -4,7 +4,7 @@
     "description": "Header message displayed on the error fallback screen"
   },
   "error_fallback_description": {
-    "message": "Ein unerwarteter Fehler ist aufgetreten. Klicke auf die Button, um es erneut zu versuchen.",
+    "message": "Ein unerwarteter Fehler ist aufgetreten. Klicke auf den Button unten, um es erneut zu versuchen.",
     "description": "Description message displayed on the error fallback screen"
   },
   "error_fallback_retry_button": {

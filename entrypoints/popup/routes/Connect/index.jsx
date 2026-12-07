@@ -548,7 +548,7 @@ function Connect (props) {
               onClick={handleCancelPushSent}
             />
 
-            <PushNotification />
+            <PushNotification openAppRequired={bgState?.openAppRequired === true} />
 
             <div className={`${S.pushDeviceName} ${deviceName ? S.visible : ''}`}>
               <span>{deviceName}</span>

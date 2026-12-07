@@ -76,7 +76,7 @@
     "description": "Option to autogenerate a password in the mobile app"
   },
   "set_login_and_password_in_the_mobile_app": {
-    "message": "Ustaw użytkownika i hasło w aplikacji mobilnej",
+    "message": "Ustaw nazwę użytkownika i hasło w aplikacji mobilnej",
     "description": "Instruction to set login and password in the mobile app"
   },
   "reload": {
@@ -96,7 +96,7 @@
     "description": "Label for displaying the version of the extension"
   },
   "back": {
-    "message": "Cofnij",
+    "message": "Wstecz",
     "description": "Button label to navigate to the previous page or step"
   },
   "advanced": {
@@ -184,7 +184,7 @@
     "description": "Label for the sync functionality"
   },
   "sync_title": {
-    "message": "Synchronizuj z aplikacją mobilną 2FAS Pass.",
+    "message": "Synchronizuj z aplikacją mobilną 2FAS Pass",
     "description": "Title for the sync data section"
   },
   "ssh_key": {

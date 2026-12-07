@@ -56,7 +56,7 @@
     "description": "Error shown when the mobile device disconnects"
   },
   "error_timeout": {
-    "message": "Przekroczono limit czasu połączenia.",
+    "message": "Przekroczono limit czasu z powodu braku aktywności.",
     "description": "Error message displayed when an operation times out due to inactivity"
   },
   "error_feature_wrong_data": {
@@ -70,6 +70,10 @@
   "error_connection_error": {
     "message": "Błąd połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.",
     "description": "Error message displayed when a connection error occurs"
+  },
+  "error_server_connection": {
+    "message": "Nie można połączyć z serwerem 2FAS. Sprawdź połączenie.",
+    "description": "Error message displayed when the extension cannot open a connection to the 2FAS server"
   },
   "error_error_message_copy_failed": {
     "message": "Nie udało się skopiować treści błędu do schowka.",
