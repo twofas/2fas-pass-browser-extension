@@ -4,6 +4,8 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
+import detectBrowser from '@/partials/browserInfo/detectBrowser';
+
 const STORED_VALUE_IN_MESSAGE = /Failed to insert value[\s\S]*/g;
 
 /**
@@ -55,6 +57,104 @@ const describeEvent = event => {
   return redactStoredValue(String(event));
 };
 
+/**
+* Checks whether the extension context of the current script is still alive. A content script
+* outlives its context when the extension is updated, reloaded or disabled while the page stays
+* open: every extension API then fails, so nothing can be read or logged from it.
+* @return {boolean} True when the extension APIs can be used.
+*/
+const isExtensionContextValid = () => {
+  try {
+    return Boolean(browser.runtime?.id);
+  } catch {
+    return false;
+  }
+};
+
+/**
+* Prints the caught error to the console; a TwoFasError only when its `consoleLog` flag allows it.
+* @param {*} errObj - The caught value.
+* @return {void}
+*/
+const printToConsole = errObj => {
+  if (errObj instanceof TwoFasError) {
+    if (errObj.consoleLog) {
+      console.error(errObj.event || errObj);
+      console.trace(errObj);
+    }
+  } else {
+    console.trace(errObj);
+  }
+};
+
+/**
+* Runs the callback passed to CatchError; an error thrown by it is ignored.
+* @param {Function} callback - The callback.
+* @param {*} errObj - The caught value.
+* @return {void}
+*/
+const runCallback = (callback, errObj) => {
+  if (typeof callback === 'function') {
+    try {
+      callback(errObj);
+    } catch {}
+  }
+};
+
+/**
+* Reads the extension manifest without ever throwing: the call fails in a content script
+* whose extension context has been invalidated (extension updated, reloaded or disabled).
+* @return {Object|null} The manifest, or null when it cannot be read.
+*/
+const readManifest = () => {
+  try {
+    return browser.runtime.getManifest();
+  } catch {
+    return null;
+  }
+};
+
+/**
+* Reads a value from the extension storage without ever throwing: an error handler must
+* keep working when the storage itself is what failed.
+* @async
+* @param {string} key - The storage key.
+* @return {Promise<*>} The stored value, or null when it is missing or cannot be read.
+*/
+const readStorage = async key => {
+  try {
+    return await storage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+/**
+* Returns the browser name and version for the log labels. The stored values are used when present;
+* missing ones are detected from the user agent of the current context.
+* @param {Object|null} storedBrowserInfo - The value of `local:browserInfo`, if any.
+* @return {{ browserName: string|null, browserVersion: string|null }} The name and version, null when unknown.
+*/
+const resolveBrowserInfo = storedBrowserInfo => {
+  let browserName = storedBrowserInfo?.browserName || null;
+  let browserVersion = storedBrowserInfo?.browserVersion || null;
+
+  if (browserName && browserVersion) {
+    return { browserName, browserVersion };
+  }
+
+  try {
+    const detected = detectBrowser();
+
+    if (detected.browserName !== 'unknown') {
+      browserName = browserName || detected.browserName;
+      browserVersion = browserVersion || detected.browserVersion;
+    }
+  } catch {}
+
+  return { browserName, browserVersion };
+};
+
 /** 
 * This function is used to catch errors and log them to the API and/or console. It also allows for a callback function to be executed after the error is caught.
 * @async
@@ -63,9 +163,16 @@ const describeEvent = event => {
 * @return {void} No return value.
 */
 const CatchError = async (errObj, callback = () => {}) => {
-  const manifest = browser.runtime.getManifest();
-  const browserInfo = await storage.getItem('local:browserInfo');
-  const storageLogging = await storage.getItem('local:logging');
+  if (!isExtensionContextValid()) {
+    printToConsole(errObj);
+    runCallback(callback, errObj);
+
+    return errObj;
+  }
+
+  const manifest = readManifest();
+  const browserInfo = resolveBrowserInfo(await readStorage('local:browserInfo'));
+  const storageLogging = await readStorage('local:logging');
 
   const logObj = {
     streams: [
@@ -143,14 +250,7 @@ const CatchError = async (errObj, callback = () => {}) => {
     }
   }
 
-  if (errObj instanceof TwoFasError) {
-    if (errObj.consoleLog) {
-      console.error(errObj.event || errObj);
-      console.trace(errObj);
-    }
-  } else {
-    console.trace(errObj);
-  }
+  printToConsole(errObj);
 
   try {
     logger.error(LOGGER_CONSTANTS.CATEGORIES.ERROR, `CatchError - ${valueObj.name || 'UnknownError'}`, {
@@ -178,11 +278,7 @@ const CatchError = async (errObj, callback = () => {}) => {
     } catch {}
   }
 
-  if (typeof callback === 'function') {
-    try {
-      callback(errObj);
-    } catch {}
-  }
+  runCallback(callback, errObj);
 
   return errObj;
 };
