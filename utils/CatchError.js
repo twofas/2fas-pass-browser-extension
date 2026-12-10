@@ -4,6 +4,22 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
+const STORED_VALUE_IN_MESSAGE = /Failed to insert value[\s\S]*/g;
+
+/**
+* Removes stored data from an error text. Safari reports a failed storage write as
+* "Failed to insert value <value> for key <key>", which would put the stored value in the logs.
+* @param {*} text - The error message, string form or stack.
+* @return {*} The text without the value and key, or the input unchanged when it is not a string.
+*/
+const redactStoredValue = text => {
+  if (typeof text !== 'string') {
+    return text;
+  }
+
+  return text.replace(STORED_VALUE_IN_MESSAGE, 'Failed to insert value [REDACTED]');
+};
+
 /**
 * Describes the original event of a TwoFasError with fields that are readable and safe to log.
 * An exception keeps its name, message and code; a DOM event its type and socket state (never the socket URL,
@@ -17,7 +33,7 @@ const describeEvent = event => {
   }
 
   if (event instanceof Error) {
-    return { name: event.name || 'Error', message: event.message || '', code: event.code ?? '' };
+    return { name: event.name || 'Error', message: redactStoredValue(event.message || ''), code: event.code ?? '' };
   }
 
   if (typeof Event !== 'undefined' && event instanceof Event) {
@@ -36,7 +52,7 @@ const describeEvent = event => {
     return { action: typeof event.action === 'string' ? event.action.slice(0, 64) : null };
   }
 
-  return String(event);
+  return redactStoredValue(String(event));
 };
 
 /** 
@@ -78,22 +94,22 @@ const CatchError = async (errObj, callback = () => {}) => {
       valueObj.currentTargetURL = errObj?.currentTarget?.url || '';
       valueObj.path = errObj?.path || [];
       valueObj.type = errObj?.type || '';
-      valueObj.stringify = JSON.stringify(errObj);
+      valueObj.stringify = redactStoredValue(JSON.stringify(errObj));
 
       break;
     }
 
     case errObj instanceof TwoFasError: {
       valueObj.name = errObj?.name || 'TwoFasError';
-      valueObj.message = errObj?.message || '';
-      valueObj.stack = JSON.stringify(errObj?.stack) || errObj?.stack || '';
+      valueObj.message = redactStoredValue(errObj?.message || '');
+      valueObj.stack = redactStoredValue(JSON.stringify(errObj?.stack) || errObj?.stack || '');
       valueObj.timestamp = errObj?.timestamp || '';
       valueObj.code = errObj?.code || '';
       valueObj.apiLog = errObj?.apiLog ?? true;
       valueObj.consoleLog = errObj?.consoleLog ?? true;
       valueObj.event = describeEvent(errObj?.event);
       valueObj.additional = errObj?.additional || {};
-      valueObj.stringify = JSON.stringify({ ...errObj, event: valueObj.event });
+      valueObj.stringify = redactStoredValue(JSON.stringify({ ...errObj, event: valueObj.event }));
 
       break;
     }
@@ -103,24 +119,24 @@ const CatchError = async (errObj, callback = () => {}) => {
     case errObj instanceof ReferenceError:
     case errObj instanceof TypeError: {
       valueObj.name = errObj?.name || 'Error';
-      valueObj.message = errObj?.message || '';
-      valueObj.stack = JSON.stringify(errObj?.stack) || errObj?.stack || '';
-      valueObj.toString = errObj?.toString() || '';
-      valueObj.cause = errObj?.cause || '';
+      valueObj.message = redactStoredValue(errObj?.message || '');
+      valueObj.stack = redactStoredValue(JSON.stringify(errObj?.stack) || errObj?.stack || '');
+      valueObj.toString = redactStoredValue(errObj?.toString() || '');
+      valueObj.cause = describeEvent(errObj?.cause) || '';
       valueObj.code = errObj?.code || '';
-      valueObj.stringify = JSON.stringify(errObj);
+      valueObj.stringify = redactStoredValue(JSON.stringify(errObj));
 
       break;
     }
 
     default: {
       valueObj.name = errObj?.name || 'UnknownError';
-      valueObj.message = errObj?.message || '';
-      valueObj.stack = JSON.stringify(errObj?.stack) || errObj?.stack || '';
-      valueObj.toString = errObj?.toString() || '';
-      valueObj.cause = errObj?.cause || '';
+      valueObj.message = redactStoredValue(errObj?.message || '');
+      valueObj.stack = redactStoredValue(JSON.stringify(errObj?.stack) || errObj?.stack || '');
+      valueObj.toString = redactStoredValue(errObj?.toString() || '');
+      valueObj.cause = describeEvent(errObj?.cause) || '';
       valueObj.code = errObj?.code || '';
-      valueObj.stringify = JSON.stringify(errObj);
+      valueObj.stringify = redactStoredValue(JSON.stringify(errObj));
       valueObj.additional = errObj?.additional || {};
 
       break;
@@ -140,7 +156,7 @@ const CatchError = async (errObj, callback = () => {}) => {
     logger.error(LOGGER_CONSTANTS.CATEGORIES.ERROR, `CatchError - ${valueObj.name || 'UnknownError'}`, {
       message: valueObj.message,
       code: valueObj.code,
-      cause: errObj?.cause || valueObj.event || '',
+      cause: valueObj.cause || valueObj.event || '',
       type: valueObj.type
     });
   } catch {}

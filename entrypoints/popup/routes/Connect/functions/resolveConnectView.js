@@ -20,9 +20,10 @@ import CONNECT_VIEWS from '@/constants/CONNECT_VIEWS.js';
 * @param {string|null} params.rawConnectView - The view from the active background WS session or local state, if any.
 * @param {boolean} params.devicesLoaded - Whether the saved device list has finished its first load.
 * @param {number} params.readyDevicesCount - Number of ready saved devices.
+* @param {boolean} [params.storageUnavailable] - Whether reading the saved device list failed. The list is then unknown, so a storage notice is shown instead of the "connect a new device" screen.
 * @return {string|null} The resolved CONNECT_VIEWS value, or null when nothing should be shown yet.
 */
-const resolveConnectView = ({ rawConnectView, devicesLoaded, readyDevicesCount }) => {
+const resolveConnectView = ({ rawConnectView, devicesLoaded, readyDevicesCount, storageUnavailable = false }) => {
   const resolved = rawConnectView || CONNECT_VIEWS.DeviceSelect;
 
   if (resolved !== CONNECT_VIEWS.DeviceSelect) {
@@ -31,6 +32,10 @@ const resolveConnectView = ({ rawConnectView, devicesLoaded, readyDevicesCount }
 
   if (!devicesLoaded) {
     return null;
+  }
+
+  if (storageUnavailable) {
+    return CONNECT_VIEWS.StorageUnavailable;
   }
 
   return readyDevicesCount === 0 ? CONNECT_VIEWS.DeviceNew : CONNECT_VIEWS.DeviceSelect;

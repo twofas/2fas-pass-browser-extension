@@ -196,4 +196,45 @@ describe('CatchError', () => {
       expect(console.trace).toHaveBeenCalledWith(error);
     });
   });
+
+  describe('stored values in browser storage errors', () => {
+    const storageMessage = 'Invalid call to browser.storage.local.set(). Failed to insert value [{"uuid":"stored-device-uuid"}] for key stored-key-name';
+
+    it('does not log the value of a failed storage write thrown as a plain error', async () => {
+      await CatchError(new Error(storageMessage));
+
+      const remote = JSON.stringify(lastRemoteValue());
+      const local = JSON.stringify(lastLogEntry());
+
+      expect(remote).not.toContain('stored-device-uuid');
+      expect(remote).not.toContain('stored-key-name');
+      expect(local).not.toContain('stored-device-uuid');
+      expect(local).not.toContain('stored-key-name');
+      expect(lastLogEntry().e.message).toBe('Invalid call to browser.storage.local.set(). Failed to insert value [REDACTED]');
+    });
+
+    it('does not log the value of a failed storage write wrapped in a TwoFasError', async () => {
+      await CatchError(new TwoFasError(TwoFasError.errors.generateEphemeralKeys, { event: new Error(storageMessage) }));
+
+      const remote = JSON.stringify(lastRemoteValue());
+      const local = JSON.stringify(lastLogEntry());
+
+      expect(remote).not.toContain('stored-device-uuid');
+      expect(local).not.toContain('stored-device-uuid');
+      expect(lastLogEntry().e.cause.message).toBe('Invalid call to browser.storage.local.set(). Failed to insert value [REDACTED]');
+    });
+
+    it('does not log the value of a failed storage write passed as a native cause', async () => {
+      await CatchError(new Error('outer', { cause: new Error(storageMessage) }));
+
+      expect(JSON.stringify(lastRemoteValue())).not.toContain('stored-device-uuid');
+      expect(JSON.stringify(lastLogEntry())).not.toContain('stored-device-uuid');
+    });
+
+    it('keeps other storage error messages readable', async () => {
+      await CatchError(new Error('Invalid call to browser.storage.local.set(). Disk I/O error.'));
+
+      expect(lastLogEntry().e.message).toBe('Invalid call to browser.storage.local.set(). Disk I/O error.');
+    });
+  });
 });

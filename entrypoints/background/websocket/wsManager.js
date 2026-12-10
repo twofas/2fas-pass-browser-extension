@@ -10,6 +10,7 @@ import generateEphemeralKeys from './connect/generateEphemeralKeys.js';
 import generateSessionID from './connect/generateSessionID.js';
 import calculateConnectSignature from './connect/calculateConnectSignature.js';
 import generateQRData from './connect/generateQRData.js';
+import getGeneralErrorKey from '@/partials/functions/getGeneralErrorKey.js';
 import calculateFetchSignature from './fetch/calculateFetchSignature.js';
 import { getCurrentDevice, sendPush, getNTPTime, networkTest, deletePush } from '@/partials/functions';
 import { PULL_REQUEST_TYPES, SOCKET_PATHS, CONNECT_VIEWS } from '@/constants';
@@ -110,7 +111,7 @@ const startConnectQR = async () => {
   } catch (e) {
     resetState();
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   let sessionID, signature, qrData;
@@ -122,7 +123,7 @@ const startConnectQR = async () => {
   } catch (e) {
     resetState();
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   wsState.qrData = qrData;
@@ -183,7 +184,7 @@ const startConnectPush = async deviceId => {
     resetState();
     wsNotify('stateChange', { active: false });
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   device.uuid = wsState._ephemeralData.uuid;
@@ -199,7 +200,7 @@ const startConnectPush = async deviceId => {
     resetState();
     wsNotify('stateChange', { active: false });
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   wsState._socketData = {
@@ -302,7 +303,7 @@ const startFetch = async (fetchAction, fetchData, from) => {
     sigPush = await calculateFetchSignature(sessionId, device?.id, device?.uuid, timestamp);
   } catch (e) {
     wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
-    wsState.fetchErrorText = getMessage('error_general');
+    wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));
     await CatchError(e);
     wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchErrorText: wsState.fetchErrorText });
     return { status: 'ok', state: getPublicState() };
@@ -338,7 +339,7 @@ const startFetch = async (fetchAction, fetchData, from) => {
     await socket.waitForOpen();
   } catch (e) {
     wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
-    wsState.fetchErrorText = getMessage('error_general');
+    wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));
     await CatchError(e);
     wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchErrorText: wsState.fetchErrorText });
     return { status: 'ok', state: getPublicState() };
@@ -377,7 +378,7 @@ const startFetch = async (fetchAction, fetchData, from) => {
   } catch (e) {
     cancelCurrentAction();
     wsState.fetchState = 1;
-    wsState.fetchErrorText = getMessage('error_general');
+    wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));
     await CatchError(e);
     wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchErrorText: wsState.fetchErrorText });
     return { status: 'ok', state: getPublicState() };
@@ -434,7 +435,7 @@ const reloadConnectQR = async () => {
   } catch (e) {
     resetState();
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   let sessionID, signature, qrData;
@@ -446,7 +447,7 @@ const reloadConnectQR = async () => {
   } catch (e) {
     resetState();
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   wsState.qrData = qrData;
