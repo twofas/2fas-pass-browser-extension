@@ -146,7 +146,7 @@
     "requiredBy": {
       "@babel/core@7.29.17": "^7.29.17",
       "@babel/template@7.29.17": "^7.29.17",
-      "@babel/traverse@7.29.17": "^7.29.17",
+      "@babel/traverse@7.29.18": "^7.29.17",
       "@testing-library/dom@10.4.2": "^7.10.4",
       "parse-json@5.2.0": "^7.0.0",
       "parse-json@8.3.0": "^7.26.2"
@@ -304,7 +304,7 @@
     "depth": 4,
     "requiredBy": {
       "@babel/core@7.29.17": "^7.29.17",
-      "@babel/traverse@7.29.17": "^7.29.17"
+      "@babel/traverse@7.29.18": "^7.29.17"
     },
     "description": "Turns an AST into code.",
     "homepage": "https://babel.dev/docs/en/next/babel-generator",
@@ -398,7 +398,7 @@
     "direct": false,
     "depth": 5,
     "requiredBy": {
-      "@babel/traverse@7.29.17": "^7.29.17"
+      "@babel/traverse@7.29.18": "^7.29.17"
     },
     "description": "A collection of JavaScript globals for Babel internal usage",
     "homepage": "",
@@ -531,7 +531,7 @@
     "direct": false,
     "depth": 4,
     "requiredBy": {
-      "@babel/types@7.29.17": "^7.29.17"
+      "@babel/types@7.29.18": "^7.29.17"
     },
     "description": "A utility package to parse strings",
     "homepage": "https://babel.dev/docs/en/next/babel-helper-string-parser",
@@ -574,7 +574,7 @@
     "requiredBy": {
       "@babel/code-frame@7.29.17": "^7.29.17",
       "@babel/helper-module-transforms@7.29.17": "^7.29.17",
-      "@babel/types@7.29.17": "^7.29.17"
+      "@babel/types@7.29.18": "^7.29.17"
     },
     "description": "Validate identifier/keywords name",
     "homepage": "",
@@ -692,9 +692,9 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/babel/babel.git (directory: packages/babel-parser)",
-    "remoteVersion": "8.1.5",
-    "installedVersion": "7.29.17",
-    "definedVersion": "^7.29.17, ^7.29.17, ^7.29.17, ^7.29.17, ^7.29.7",
+    "remoteVersion": "8.1.6",
+    "installedVersion": "7.29.18",
+    "definedVersion": "^7.29.17, ^7.29.17, ^7.29.17, ^7.29.18, ^7.29.7",
     "author": "The Babel Team (https://babel.dev/team)",
     "dependencyType": "dependencies",
     "direct": false,
@@ -703,7 +703,7 @@
       "@babel/core@7.29.17": "^7.29.17",
       "@babel/generator@7.29.17": "^7.29.17",
       "@babel/template@7.29.17": "^7.29.17",
-      "@babel/traverse@7.29.17": "^7.29.17",
+      "@babel/traverse@7.29.18": "^7.29.18",
       "magicast@0.5.5": "^7.29.7"
     },
     "description": "A JavaScript parser",
@@ -718,13 +718,13 @@
       "node": ">=6.0.0"
     },
     "dependencies": {
-      "@babel/types": "^7.29.17"
+      "@babel/types": "^7.29.18"
     },
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.17.tgz#23f02b48c533879bf26a076bdca9a6520d754468",
-    "integrity": "sha512-I+0olVqWMm9bimQJc/5B3jn1nivNDXtnMtDVs07XdHzZLcWa2N/mlCTPmAsQg95QcKoXSuFD2Yz4fwdtoyk7DQ==",
+    "resolved": "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.18.tgz#206f34b823f2fe4f4d4b14bd4e65690bf76e44fb",
+    "integrity": "sha512-4FReFlhYgNWMP0TtJaRKdaaARKakI6Gy6j47eOX5fEqVDO3UyftaxM9vHWvGLgWcX88sYJ8w+3ofHuBTrrpXDA==",
     "paths": "node_modules/@babel/parser",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -838,7 +838,7 @@
     "requiredBy": {
       "@babel/core@7.29.17": "^7.29.17",
       "@babel/helpers@7.29.17": "^7.29.17",
-      "@babel/traverse@7.29.17": "^7.29.17"
+      "@babel/traverse@7.29.18": "^7.29.17"
     },
     "description": "Generate an AST from a string template.",
     "homepage": "https://babel.dev/docs/en/next/babel-template",
@@ -875,8 +875,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/babel/babel.git (directory: packages/babel-traverse)",
-    "remoteVersion": "8.1.5",
-    "installedVersion": "7.29.17",
+    "remoteVersion": "8.1.6",
+    "installedVersion": "7.29.18",
     "definedVersion": "^7.29.17, ^7.29.17, ^7.29.17",
     "author": "The Babel Team (https://babel.dev/team)",
     "dependencyType": "dependencies",
@@ -902,16 +902,16 @@
       "@babel/code-frame": "^7.29.17",
       "@babel/generator": "^7.29.17",
       "@babel/helper-globals": "^7.29.17",
-      "@babel/parser": "^7.29.17",
+      "@babel/parser": "^7.29.18",
       "@babel/template": "^7.29.17",
-      "@babel/types": "^7.29.17",
+      "@babel/types": "^7.29.18",
       "debug": "^4.3.1"
     },
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@babel/traverse/-/traverse-7.29.17.tgz#150855ed3f60ce71909364af91cc743ccc325eb7",
-    "integrity": "sha512-q+CnfQcmNfDdOUARkt9FWtdR0HPOCcyQBj1Z7l2SOpFIfUB/XI3dXS0B5UOlZWwQCun80xVhgcv4ip6w128u9g==",
+    "resolved": "https://registry.yarnpkg.com/@babel/traverse/-/traverse-7.29.18.tgz#b9d69864e44d51e635b85052689273b89d159821",
+    "integrity": "sha512-4d9bEGBJqWmJAih7+fkSQQIzcnmzhXhk4Y7s3iBNj+EMBN/IkmX//3wa0HG0hH4vzf0oJfbqg0FWCmVn7rTFAQ==",
     "paths": "node_modules/@babel/traverse",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -926,9 +926,9 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/babel/babel.git (directory: packages/babel-types)",
-    "remoteVersion": "8.1.5",
-    "installedVersion": "7.29.17",
-    "definedVersion": "^7.29.17, ^7.29.17, ^7.29.17, ^7.29.17, ^7.29.17, ^7.29.17, ^7.29.17, ^7.21.3, ^7.29.7",
+    "remoteVersion": "8.1.6",
+    "installedVersion": "7.29.18",
+    "definedVersion": "^7.29.17, ^7.29.17, ^7.29.17, ^7.29.17, ^7.29.18, ^7.29.17, ^7.29.18, ^7.21.3, ^7.29.7",
     "author": "The Babel Team (https://babel.dev/team)",
     "dependencyType": "dependencies",
     "direct": false,
@@ -938,9 +938,9 @@
       "@babel/generator@7.29.17": "^7.29.17",
       "@babel/helper-module-imports@7.29.17": "^7.29.17",
       "@babel/helpers@7.29.17": "^7.29.17",
-      "@babel/parser@7.29.17": "^7.29.17",
+      "@babel/parser@7.29.18": "^7.29.18",
       "@babel/template@7.29.17": "^7.29.17",
-      "@babel/traverse@7.29.17": "^7.29.17",
+      "@babel/traverse@7.29.18": "^7.29.18",
       "@svgr/hast-util-to-babel-ast@8.0.0": "^7.21.3",
       "magicast@0.5.5": "^7.29.7"
     },
@@ -962,8 +962,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@babel/types/-/types-7.29.17.tgz#b3b9489d437876ae8147ddaec07a3866c9cd1d35",
-    "integrity": "sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q==",
+    "resolved": "https://registry.yarnpkg.com/@babel/types/-/types-7.29.18.tgz#a00bedd2847e7daa2ad3195b43bd7bbccc3313e2",
+    "integrity": "sha512-mE7CnaDw8d6YZeACu9N6OVAI/XJ0G4QmWGBfQ0jC+1UOvZheAwPeygLhDZ1sCce9lR4q/NuCfa4r6Jqs86Mgcg==",
     "paths": "node_modules/@babel/types",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -986,7 +986,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "sass-embedded@1.108.2": "^2.5.0"
+      "sass-embedded@1.109.0": "^2.5.0"
     },
     "description": "Protocol Buffers for ECMAScript. Fully compliant with the Protobuf conformance tests.",
     "homepage": "https://protobufes.com/",
@@ -2005,7 +2005,7 @@
     "deprecated": "",
     "resolved": "https://registry.yarnpkg.com/@eslint/core/-/core-0.17.0.tgz#77225820413d9617509da9342190a2019e78761c",
     "integrity": "sha512-yL/sLrpmtDaFEiUj1osRP4TI2MDz1AddJL+jZ7KSqvBuliN4xqYY54IfdN8qD8Toa6g1iloph1fxQNkjOxrrpQ==",
-    "paths": "node_modules/@eslint/core",
+    "paths": "node_modules/@eslint/core, node_modules/addons-linter/node_modules/@eslint/core",
     "licenseFilesSource": "package",
     "licenseFiles": {
       "LICENSE": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[\u005d\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy\u005d [name of copyright owner\u005d\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
@@ -2164,7 +2164,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^10.0.1"
+      "2fas-pass-browser-extension@1.8.16": "^10.0.1"
     },
     "description": "ESLint JavaScript language implementation",
     "homepage": "https://eslint.org",
@@ -2378,8 +2378,8 @@
     "depth": 2,
     "requiredBy": {
       "html-encoding-sniffer@7.0.0": "^1.15.1",
-      "jsdom@31.0.1": "^1.16.0",
-      "whatwg-url@17.3.0": "^1.16.0"
+      "jsdom@31.1.0": "^1.16.0",
+      "whatwg-url@17.3.1": "^1.16.0"
     },
     "description": "Various operations on Uint8Array data",
     "homepage": "https://github.com/ExodusOSS/bytes",
@@ -2844,7 +2844,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "minimatch@11.0.10": "^1.1.0"
+      "minimatch@11.0.12": "^1.1.0"
     },
     "description": "a single-path-portion glob matcher not subject to recursive backtracking ReDoS",
     "homepage": "",
@@ -3256,15 +3256,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/oxc-project/oxc.git (directory: npm/oxc-types)",
-    "remoteVersion": "0.161.0",
-    "installedVersion": "0.160.0",
-    "definedVersion": "=0.160.0",
+    "remoteVersion": "0.162.0",
+    "installedVersion": "0.161.0",
+    "definedVersion": "=0.161.0",
     "author": "Boshen and oxc contributors",
     "dependencyType": "dependencies",
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "rolldown@1.3.4": "=0.160.0"
+      "rolldown@1.4.0": "=0.161.0"
     },
     "description": "Types for Oxc AST nodes",
     "homepage": "https://oxc.rs",
@@ -3279,8 +3279,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.160.0.tgz#2cfb6c348a9c6b34b426da155d037260affb9710",
-    "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
+    "resolved": "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.161.0.tgz#e6a414e12156980c212f1c5cd206a249ee166f48",
+    "integrity": "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==",
     "paths": "node_modules/@oxc-project/types",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -3471,7 +3471,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "react-router@8.5.3": "^0.22.1"
+      "react-router@8.5.4": "^0.22.1"
     },
     "description": "Match and generate URLs with strong typing",
     "homepage": "https://github.com/remix-run/remix/tree/main/packages/route-pattern#readme",
@@ -3502,15 +3502,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/rolldown/rolldown.git (directory: packages/rolldown)",
-    "remoteVersion": "1.4.0",
-    "installedVersion": "1.3.4",
-    "definedVersion": "1.3.4",
+    "remoteVersion": "1.5.0",
+    "installedVersion": "1.4.0",
+    "definedVersion": "1.4.0",
     "author": "",
     "dependencyType": "dependencies",
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "rolldown@1.3.4": "1.3.4"
+      "rolldown@1.4.0": "1.4.0"
     },
     "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
     "homepage": "https://rolldown.rs/",
@@ -3527,10 +3527,10 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.3.4.tgz#9759113d9e7d7c1067cd6d98acda6f271360c3ea",
-    "integrity": "sha512-RCgxTI4AJQxhVF//BI3ImQOsXTHrF4Eg+f99jBy8WoETA2kSEGFxpnrVmW0leQq/2aBR4R5AC6csmy3rc66e3Q==",
+    "resolved": "https://registry.yarnpkg.com/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz#7443ee20ec0f6214a3fff09b9e42098fff5b42dd",
+    "integrity": "sha512-vROGxLbehwpEJznzoVmAt6unArrRCBVTXAaBnldxHCASDhenMULoPjqZzkWwnQ3/20C/pERj/adTTr9PQynl6w==",
     "paths": "node_modules/@rolldown/binding-darwin-arm64",
-    "licenseFilesSource": "https://github.com/rolldown/rolldown/blob/v1.3.4/LICENSE",
+    "licenseFilesSource": "https://github.com/rolldown/rolldown/blob/v1.4.0/LICENSE",
     "licenseFiles": {
       "LICENSE": "MIT License\n\nCopyright (c) 2024-present VoidZero Inc. & Contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nend of terms and conditions\n\nThe licenses of externally maintained libraries from which parts of the Software is derived are listed [here\u005d(https://github.com/rolldown/rolldown/blob/main/THIRD-PARTY-LICENSE).\n"
     }
@@ -3543,8 +3543,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/rolldown/plugins.git (directory: packages/pluginutils)",
-    "remoteVersion": "1.1.1",
-    "installedVersion": "1.1.1",
+    "remoteVersion": "1.1.2",
+    "installedVersion": "1.1.2",
     "definedVersion": "^1.1.1, ^1.0.0, ^1.0.1",
     "author": "",
     "dependencyType": "dependencies",
@@ -3552,7 +3552,7 @@
     "depth": 3,
     "requiredBy": {
       "@vitejs/plugin-react@6.3.1": "^1.1.1",
-      "rolldown@1.3.4": "^1.0.0",
+      "rolldown@1.4.0": "^1.0.0",
       "unplugin@3.7.0": "^1.0.1"
     },
     "description": "Plugin utilities for Rolldown",
@@ -3568,8 +3568,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz#bdb13954851dc43ef5b03992618e0ed5e03c0598",
-    "integrity": "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==",
+    "resolved": "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz#938f93995261db0ba95104e81a6e3524b6eb5697",
+    "integrity": "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==",
     "paths": "node_modules/@rolldown/pluginutils",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -3639,7 +3639,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^0.7.12"
+      "2fas-pass-browser-extension@1.8.16": "^0.7.12"
     },
     "description": "The React component for Splide.",
     "homepage": "",
@@ -4248,15 +4248,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/TanStack/virtual.git (directory: packages/react-virtual)",
-    "remoteVersion": "3.14.32",
-    "installedVersion": "3.14.32",
-    "definedVersion": "^3.14.32",
+    "remoteVersion": "3.14.34",
+    "installedVersion": "3.14.34",
+    "definedVersion": "^3.14.34",
     "author": "Tanner Linsley",
     "dependencyType": "dependencies",
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^3.14.32"
+      "2fas-pass-browser-extension@1.8.16": "^3.14.34"
     },
     "description": "Headless UI for virtualizing scrollable elements in React",
     "homepage": "https://tanstack.com/virtual",
@@ -4268,7 +4268,7 @@
     "keywords": "react, vue, solid, virtual, virtual-core, datagrid",
     "engines": {},
     "dependencies": {
-      "@tanstack/virtual-core": "3.19.17"
+      "@tanstack/virtual-core": "3.20.0"
     },
     "optionalDependencies": {},
     "peerDependencies": {
@@ -4276,8 +4276,8 @@
       "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
     },
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@tanstack/react-virtual/-/react-virtual-3.14.32.tgz#91978e53753e1c901b61bc3dc3c4ff33868fa32e",
-    "integrity": "sha512-ptjGbGvyEm8zhdO8gdqLIz7QsS6cbWy5TRd6mhmir+U64Ka8NHa1qb6s6DSe97y/2eaU7WOxTA64DiooomXDbw==",
+    "resolved": "https://registry.yarnpkg.com/@tanstack/react-virtual/-/react-virtual-3.14.34.tgz#dd580cde16aa45db936aa0ccec3aa6e52d727a63",
+    "integrity": "sha512-RxK8QJ84ZEiJvsH0Mcxkd2QvTDKkUpVxzlYj3cLm9pzjnkdKx79467YytZcNzA7hns6mjMuSHKsoMweQ0SNusA==",
     "paths": "node_modules/@tanstack/react-virtual",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -4292,15 +4292,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/TanStack/virtual.git (directory: packages/virtual-core)",
-    "remoteVersion": "3.19.17",
-    "installedVersion": "3.19.17",
-    "definedVersion": "3.19.17",
+    "remoteVersion": "3.20.0",
+    "installedVersion": "3.20.0",
+    "definedVersion": "3.20.0",
     "author": "Tanner Linsley",
     "dependencyType": "dependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "@tanstack/react-virtual@3.14.32": "3.19.17"
+      "@tanstack/react-virtual@3.14.34": "3.20.0"
     },
     "description": "Headless UI for virtualizing scrollable elements in TS/JS + Frameworks",
     "homepage": "https://tanstack.com/virtual",
@@ -4315,8 +4315,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@tanstack/virtual-core/-/virtual-core-3.19.17.tgz#d5b413d177839b637200afdf033239fb41e0f6e6",
-    "integrity": "sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==",
+    "resolved": "https://registry.yarnpkg.com/@tanstack/virtual-core/-/virtual-core-3.20.0.tgz#c370d9e324e57c968d1b7eaa1cdaf4f31335eaec",
+    "integrity": "sha512-rCoZM0eKlBOwhpZu9Ai/RRyGV4E8z4IrPRYB4wikodOAm70Ty322FEILocX/ZFC8x4AwUBbD7nC4DSDO0gZ93A==",
     "paths": "node_modules/@tanstack/virtual-core",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -4340,7 +4340,7 @@
     "depth": 1,
     "requiredBy": {
       "@testing-library/react@16.3.3": "^10.0.0",
-      "2fas-pass-browser-extension@1.8.15": "^10.4.2"
+      "2fas-pass-browser-extension@1.8.16": "^10.4.2"
     },
     "description": "Simple and complete DOM testing utilities that encourage good testing practices.",
     "homepage": "https://github.com/testing-library/dom-testing-library#readme",
@@ -4390,7 +4390,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^16.3.3"
+      "2fas-pass-browser-extension@1.8.16": "^16.3.3"
     },
     "description": "Simple and complete React DOM testing utilities that encourage good testing practices.",
     "homepage": "https://github.com/testing-library/react-testing-library#readme",
@@ -4683,7 +4683,7 @@
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "@wxt-dev/browser@0.3.9": "*"
+      "@wxt-dev/browser@0.3.10": "*"
     },
     "description": "TypeScript definitions for har-format",
     "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/har-format",
@@ -4754,8 +4754,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/DefinitelyTyped/DefinitelyTyped.git (directory: types/node)",
-    "remoteVersion": "26.6.11",
-    "installedVersion": "26.6.11",
+    "remoteVersion": "26.6.12",
+    "installedVersion": "26.6.12",
     "definedVersion": "*, *, ^20.19.0 || >=22.12.0, ^22.0.0 || >=24.0.0",
     "author": "",
     "dependencyType": "dependencies",
@@ -4764,7 +4764,7 @@
     "requiredBy": {
       "@types/node-forge@1.3.14": "*",
       "chrome-launcher@1.2.3": "*",
-      "vite@8.4.1": "^20.19.0 || >=22.12.0",
+      "vite@8.4.2": "^20.19.0 || >=22.12.0",
       "vitest@5.1.2": "^22.0.0 || >=24.0.0"
     },
     "description": "TypeScript definitions for node",
@@ -4782,8 +4782,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@types/node/-/node-26.6.11.tgz#17799a1ddc1edfc99222a906a0952b3c9be8794a",
-    "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
+    "resolved": "https://registry.yarnpkg.com/@types/node/-/node-26.6.12.tgz#955dca42dec0bea2a6898e0fdc52f40171ccabac",
+    "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
     "paths": "node_modules/@types/node",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -5222,8 +5222,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/wxt-dev/wxt.git (directory: packages/browser)",
-    "remoteVersion": "0.3.9",
-    "installedVersion": "0.3.9",
+    "remoteVersion": "0.3.10",
+    "installedVersion": "0.3.10",
     "definedVersion": "*, >=0.1, >=0.1",
     "author": "Aaron Klinker <aaronklinker1+wxt@gmail.com>",
     "dependencyType": "devDependencies",
@@ -5249,8 +5249,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/@wxt-dev/browser/-/browser-0.3.9.tgz#0d3d2d3a42fc39b170503cbed1e960a40aa09985",
-    "integrity": "sha512-eo/1fT1ZjO555uULpMJRQn+y56eWd+vv5SHaMaBhHx7Jo/51lZP8cRDn1Bnpf4WR3svz/2GOMceJ9WTG1XwNPQ==",
+    "resolved": "https://registry.yarnpkg.com/@wxt-dev/browser/-/browser-0.3.10.tgz#5877992eb2687684de79b8eb067dbe6f37120f60",
+    "integrity": "sha512-/FAqC1IlelJ7O4hLp0rMh+Kvv68y+7Zya3VckWdAGV2f2N4p+uPWlQW4Gmi4T6JYV5Ue/Yz6tE00zWqXuf7MSQ==",
     "paths": "node_modules/@wxt-dev/browser",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -5273,7 +5273,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^1.2.2"
+      "2fas-pass-browser-extension@1.8.16": "^1.2.2"
     },
     "description": "WXT module to enable React support",
     "homepage": "https://github.com/wxt-dev/wxt/blob/main/packages/module-react/README.md",
@@ -6025,7 +6025,7 @@
     "direct": false,
     "depth": 5,
     "requiredBy": {
-      "js-yaml@4.3.2": "^2.0.1"
+      "js-yaml@4.3.3": "^2.0.1"
     },
     "description": "CLI arguments parser. Native port of python's argparse.",
     "homepage": "",
@@ -6436,7 +6436,7 @@
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "brace-expansion@5.1.2": "^4.0.2"
+      "brace-expansion@5.1.4": "^4.0.2"
     },
     "description": "Match balanced character pairs, like \"{\" and \"}\"",
     "homepage": "",
@@ -6469,8 +6469,8 @@
     "material": "material",
     "licenseType": "Apache-2.0",
     "link": "git+https://github.com/web-platform-dx/baseline-browser-mapping.git",
-    "remoteVersion": "2.11.42",
-    "installedVersion": "2.11.42",
+    "remoteVersion": "2.11.43",
+    "installedVersion": "2.11.43",
     "definedVersion": "^2.11.37",
     "author": "",
     "dependencyType": "dependencies",
@@ -6494,8 +6494,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.42.tgz#ddd58ec14b92216df248938d64c944594841ae47",
-    "integrity": "sha512-zZavzWoNo65+3gcv5AQetEgQ86Rbsge3QPe3wjQFjl1D4/mYzqreOR6DkE0SMMBqYr95w0mLi+69+V0SSeOStQ==",
+    "resolved": "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.43.tgz#3bcda72f2e83152f0b59707043055ef0406f5331",
+    "integrity": "sha512-eIcauK+vxL4+QPckplIkzxBlJtVec3UlcoOQJIDr43rq+SmUTdfw/qzGx7MqjBYoE5VbwyZU4QYP7qlm9wI+9w==",
     "paths": "node_modules/baseline-browser-mapping",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -6510,15 +6510,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "wooorm/bcp-47",
-    "remoteVersion": "3.0.0",
-    "installedVersion": "2.1.2",
-    "definedVersion": "^2.1.2",
+    "remoteVersion": "3.0.1",
+    "installedVersion": "3.0.1",
+    "definedVersion": "^3.0.1",
     "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^2.1.2"
+      "jsdom@31.1.0": "^3.0.1"
     },
     "description": "Parse and stringify BCP 47 language tags",
     "homepage": "",
@@ -6537,8 +6537,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/bcp-47/-/bcp-47-2.1.2.tgz#daf552d46cf73300da467eee035a90141de97b9c",
-    "integrity": "sha512-wsv86UuNFuPnVieKLyECTT+CP1WSAHeoIg5P3xu2kA9Z+7fVPoKt7dxzSeEhtJel0AI+NW3fIW3KtTKQKUCngg==",
+    "resolved": "https://registry.yarnpkg.com/bcp-47/-/bcp-47-3.0.1.tgz#b4310655c2dee979651a426344db3a171d520044",
+    "integrity": "sha512-yQfnwU37ZGoP8z+g4rKCp9JtsrFWlWxI3xJXo/M47HX5YBibBzFjlYUUho7gtaOdZ+mtEqEpbJbw68nI6WoKqA==",
     "paths": "node_modules/bcp-47",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -6553,15 +6553,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "wooorm/bcp-47-match",
-    "remoteVersion": "2.0.3",
-    "installedVersion": "2.0.3",
-    "definedVersion": "^2.0.3",
+    "remoteVersion": "3.0.0",
+    "installedVersion": "3.0.0",
+    "definedVersion": "^3.0.0",
     "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^2.0.3"
+      "jsdom@31.1.0": "^3.0.0"
     },
     "description": "Match BCP 47 language tags with language ranges per RFC 4647",
     "homepage": "",
@@ -6570,18 +6570,18 @@
     "funding": "https://github.com/sponsors/wooorm",
     "contributors": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
     "maintainers": "",
-    "keywords": "bcp, 47, bcp47, bcp-47, language, tag, match, matching, check, rfc, 4647",
+    "keywords": "4647, 47, bcp-47, bcp47, bcp, check, language, matching, match, rfc, tag",
     "engines": {},
     "dependencies": {},
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/bcp-47-match/-/bcp-47-match-2.0.3.tgz#603226f6e5d3914a581408be33b28a53144b09d0",
-    "integrity": "sha512-JtTezzbAibu8G0R9op9zb3vcWZd9JF6M0xOYGPn0fNCd7wOpRB1mU2mH9T8gaBGbAAyIIVgB2G7xG0GP98zMAQ==",
+    "resolved": "https://registry.yarnpkg.com/bcp-47-match/-/bcp-47-match-3.0.0.tgz#2c4a32d7c019de009c9fc047f4e499a7c703df2f",
+    "integrity": "sha512-uwPxc1+D4ARZZXFRL5PDUv4QwUXVTXM58FarV9lL0I1iOmSBqWEaRyjxYHtDAb5ine+cOmX2WxqJAz1JRQ8yyQ==",
     "paths": "node_modules/bcp-47-match",
     "licenseFilesSource": "package",
     "licenseFiles": {
-      "license": "(The MIT License)\n\nCopyright (c) 2018 Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
+      "license": "(The MIT License)\n\nCopyright (c) Titus Wormer <tituswormer@gmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n'Software'), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\nTORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\nSOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
     }
   },
   {
@@ -6768,14 +6768,14 @@
     "licenseType": "MIT",
     "link": "git+https://github.com/juliangruber/brace-expansion.git",
     "remoteVersion": "5.1.2",
-    "installedVersion": "5.1.2",
+    "installedVersion": "5.1.4",
     "definedVersion": "^5.0.12",
     "author": "",
     "dependencyType": "dependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "minimatch@11.0.10": "^5.0.12"
+      "minimatch@11.0.12": "^5.0.12"
     },
     "description": "Brace expansion as known from sh/bash",
     "homepage": "",
@@ -6794,8 +6794,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-5.1.2.tgz#00a21136b1c780e3c7050614fd1cc78f0df2c093",
-    "integrity": "sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==",
+    "resolved": "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-5.1.4.tgz#cc914f4877f487e9bcb5c758fc5c6ac53e2bb322",
+    "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
     "paths": "node_modules/brace-expansion",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -7325,8 +7325,8 @@
     "material": "material",
     "licenseType": "CC-BY-4.0",
     "link": "browserslist/caniuse-lite",
-    "remoteVersion": "1.0.30001830",
-    "installedVersion": "1.0.30001830",
+    "remoteVersion": "1.0.30001832",
+    "installedVersion": "1.0.30001832",
     "definedVersion": "^1.0.30001826",
     "author": "Ben Briggs <beneb.info@gmail.com> (http://beneb.info)",
     "dependencyType": "dependencies",
@@ -7348,8 +7348,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001830.tgz#292c5c39cc0e1a58331612390b71814a2a1c8a45",
-    "integrity": "sha512-0TFl6VuW52V0JxUPXnqjNNxZ9I8bAH9to34KYZZBUWe/5yD+YBWda/mBXxlwnLLHm5LSoGyyo2KeuNheSJXywA==",
+    "resolved": "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001832.tgz#ef0b302c7724459d5090275426b31353e8a43ed0",
+    "integrity": "sha512-0KbDOsXFf/+Ix/qEevRwpAiXFlsOzDcLU0dJsM9uc8G4q+6lzuJ60mz0qZoRPmdXD4lrd6Vl5iC1fn1zw8Qgvw==",
     "paths": "node_modules/caniuse-lite",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -8063,7 +8063,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "sass-embedded@1.108.2": "^0.7.0"
+      "sass-embedded@1.109.0": "^0.7.0"
     },
     "description": "Let’s get serious about color",
     "homepage": "https://colorjs.io",
@@ -8714,7 +8714,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "react-router@8.5.3": "^3.1.1"
+      "react-router@8.5.4": "^3.1.1"
     },
     "description": "",
     "homepage": "",
@@ -9272,7 +9272,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^8.0.0"
+      "jsdom@31.1.0": "^8.0.0"
     },
     "description": "Parses data: URLs",
     "homepage": "",
@@ -9358,7 +9358,7 @@
     "depth": 2,
     "requiredBy": {
       "@babel/core@7.29.17": "^4.1.0",
-      "@babel/traverse@7.29.17": "^4.3.1",
+      "@babel/traverse@7.29.18": "^4.3.1",
       "@devicefarmer/adbkit@4.2.0": "~4.4.3",
       "@eslint/config-array@0.21.2": "^4.3.1",
       "@eslint/config-array@0.23.7": "^4.3.1",
@@ -9492,7 +9492,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^10.6.0"
+      "jsdom@31.1.0": "^10.6.0"
     },
     "description": "An arbitrary-precision Decimal type for JavaScript.",
     "homepage": "",
@@ -10181,13 +10181,13 @@
     "link": "https://github.com/cheeriojs/dom-serializer.git",
     "remoteVersion": "3.1.1",
     "installedVersion": "3.2.0",
-    "definedVersion": "^3.0.0",
+    "definedVersion": "^3.2.0",
     "author": "Felix Boehm <me@feedic.com>",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 5,
     "requiredBy": {
-      "domutils@4.1.1": "^3.0.0"
+      "domutils@4.1.2": "^3.2.0"
     },
     "description": "render domhandler DOM nodes to a string",
     "homepage": "",
@@ -10277,7 +10277,7 @@
     "requiredBy": {
       "dom-serializer@3.2.0": "^3.0.0",
       "domhandler@6.0.1": "^3.0.0",
-      "domutils@4.1.1": "^3.0.0"
+      "domutils@4.1.2": "^3.0.0"
     },
     "description": "all the types of nodes in htmlparser2's dom",
     "homepage": "",
@@ -10369,7 +10369,7 @@
     "requiredBy": {
       "css-select@7.0.0": "^6.0.1",
       "dom-serializer@3.2.0": "^6.0.0",
-      "domutils@4.1.1": "^6.0.0"
+      "domutils@4.1.2": "^6.0.0"
     },
     "description": "Handler for htmlparser2 that turns pages into a dom",
     "homepage": "",
@@ -10451,7 +10451,7 @@
     "licenseType": "BSD-2-Clause",
     "link": "git://github.com/fb55/domutils.git",
     "remoteVersion": "4.0.2",
-    "installedVersion": "4.1.1",
+    "installedVersion": "4.1.2",
     "definedVersion": "^4.0.2",
     "author": "Felix Boehm <me@feedic.com>",
     "dependencyType": "devDependencies",
@@ -10472,15 +10472,15 @@
       "node": ">=20.19.0"
     },
     "dependencies": {
-      "dom-serializer": "^3.0.0",
+      "dom-serializer": "^3.2.0",
       "domelementtype": "^3.0.0",
       "domhandler": "^6.0.0"
     },
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/domutils/-/domutils-4.1.1.tgz#942207a93e6a5359791ee38776e9101d8216cdb1",
-    "integrity": "sha512-+2wnY7KtKRbd/sHzKsrNHK7OZrmykkVrZMbXpBFEA+KDDxcAzVBAh9vEDkcQJFo6NRXONFM9OCqgd1vu8KHnYg==",
+    "resolved": "https://registry.yarnpkg.com/domutils/-/domutils-4.1.2.tgz#c94960cf772574b1013b6f73054be59046722fe2",
+    "integrity": "sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==",
     "paths": "node_modules/css-select/node_modules/domutils",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -10629,7 +10629,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^18.0.10"
+      "2fas-pass-browser-extension@1.8.16": "^18.0.10"
     },
     "description": "Loads environment variables from .env file",
     "homepage": "https://github.com/motdotla/dotenv#readme",
@@ -10703,8 +10703,8 @@
     "material": "material",
     "licenseType": "ISC",
     "link": "git+https://github.com/Kilian/electron-to-chromium.git",
-    "remoteVersion": "1.5.501",
-    "installedVersion": "1.5.501",
+    "remoteVersion": "1.5.505",
+    "installedVersion": "1.5.505",
     "definedVersion": "^1.5.486",
     "author": "Kilian Valkhof",
     "dependencyType": "dependencies",
@@ -10726,8 +10726,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.501.tgz#2560702fa9b4df469e33393821dfe72d703f0571",
-    "integrity": "sha512-UVcdnFm1UW3UZBBL/Nsi7mLqdxGqUbzW0rO0WsdEqwJr4vnFWrs93MBig2neS0TnQ5MUCwg3y91FhM/+oZE4hg==",
+    "resolved": "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.505.tgz#9c8d9e8a5cfd22584eb5ce74d10ac9afc0d3fa82",
+    "integrity": "sha512-kxiBs+FZMQyYMRjM1JMxwC374KRfarCiFnNSlCkFPEUqFOn2oDc8l3Nq2fEEkCuZ/L67GLJiPlVJkcGQcmnCEQ==",
     "paths": "node_modules/electron-to-chromium",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -11238,7 +11238,7 @@
     "direct": false,
     "depth": 4,
     "requiredBy": {
-      "pupa@3.3.0": "^4.0.0"
+      "pupa@3.3.1": "^4.0.0"
     },
     "description": "Escape a string for use in HTML or the inverse",
     "homepage": "",
@@ -11445,7 +11445,7 @@
     "requiredBy": {
       "@eslint-community/eslint-utils@4.10.1": "^6.0.0 || ^7.0.0 || >=8.0.0",
       "@eslint/js@10.0.1": "^10.0.0",
-      "2fas-pass-browser-extension@1.8.15": "^10.16.0",
+      "2fas-pass-browser-extension@1.8.16": "^10.16.0",
       "wxt@0.21.5": "^8.57.0 || ^9.0.0 || ^10.0.0"
     },
     "description": "An AST-based pattern checker for JavaScript.",
@@ -12239,15 +12239,15 @@
     "material": "material",
     "licenseType": "Apache-2.0",
     "link": "git://github.com/dumbmatter/fakeIndexedDB.git",
-    "remoteVersion": "6.2.8",
-    "installedVersion": "6.2.8",
-    "definedVersion": "^6.2.8",
+    "remoteVersion": "6.2.9",
+    "installedVersion": "6.2.9",
+    "definedVersion": "^6.2.9",
     "author": "Jeremy Scheff <jdscheff@gmail.com> (https://dumbmatter.com/)",
     "dependencyType": "devDependencies",
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^6.2.8"
+      "2fas-pass-browser-extension@1.8.16": "^6.2.9"
     },
     "description": "Fake IndexedDB: a pure JS in-memory implementation of the IndexedDB API",
     "homepage": "https://github.com/dumbmatter/fakeIndexedDB",
@@ -12264,8 +12264,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/fake-indexeddb/-/fake-indexeddb-6.2.8.tgz#79593572cf4dc670128d439a937956716bfd546d",
-    "integrity": "sha512-mpVW/HLUqwKXJ6F/s0hMgdK1eQfM4ncTHDioNGHWL0WKV3VcZCoZq1NKgboBbAge07aRCO7L48yziKssL59XEQ==",
+    "resolved": "https://registry.yarnpkg.com/fake-indexeddb/-/fake-indexeddb-6.2.9.tgz#137b8c54d76f61ecbc45d8703cbf0ffa753ab056",
+    "integrity": "sha512-riYRHgdGy2MzV5yqahreP5RmPUFNSQqQvJo1NfJri+p3OjBE9x1wF4xx1Ibvr47AZEjHOsBUVSLl5ihaGkmEWg==",
     "paths": "node_modules/fake-indexeddb",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -12606,8 +12606,8 @@
     "material": "material",
     "licenseType": "BSD-3-Clause",
     "link": "git://github.com/avoidwork/filesize.js.git",
-    "remoteVersion": "11.0.35",
-    "installedVersion": "11.0.35",
+    "remoteVersion": "11.0.36",
+    "installedVersion": "11.0.36",
     "definedVersion": "^11.0.17",
     "author": "Jason Mulligan <jason.mulligan@avoidwork.com>",
     "dependencyType": "devDependencies",
@@ -12631,8 +12631,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/filesize/-/filesize-11.0.35.tgz#68fb9e1a6e143d1eec20fa116118b14a6ee2333a",
-    "integrity": "sha512-nYIrQN/m4a0VYYoUeENvFf8mCDaB9PNbKETinw4DRdBcX5yB2nY3YtFz9iMfg/YDQWyYPOn/THVtsqLN/IH0Ag==",
+    "resolved": "https://registry.yarnpkg.com/filesize/-/filesize-11.0.36.tgz#10cc9606cb42fc174229f8166caa5bd9615166d2",
+    "integrity": "sha512-Vz9v7EIcWoGpx2DSSeioLAuoh55BcjJ1LuP/LcfcskVyTUpMew3jRxtqWk55zdCoqvReh3hKWHH6FLjtlzoO0g==",
     "paths": "node_modules/filesize",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -12655,7 +12655,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^5.0.1",
+      "2fas-pass-browser-extension@1.8.16": "^5.0.1",
       "react-final-form@7.0.1": "^5.0.0"
     },
     "description": "🏁 Framework agnostic, high performance, subscription-based form state management",
@@ -12995,8 +12995,8 @@
     "material": "material",
     "licenseType": "ISC",
     "link": "git+https://github.com/WebReflection/flatted.git",
-    "remoteVersion": "3.5.1",
-    "installedVersion": "3.5.1",
+    "remoteVersion": "3.6.1",
+    "installedVersion": "3.6.1",
     "definedVersion": "^3.2.9, ^3.4.2",
     "author": "Andrea Giammarchi",
     "dependencyType": "devDependencies",
@@ -13019,8 +13019,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/flatted/-/flatted-3.5.1.tgz#803415b62ddfb76661216ace690e0861f73996ca",
-    "integrity": "sha512-qzp88St5qssOkS6hnWEvsFqE6SGoQtamMc6ghNo2s2idGn3rvHl/mdmLKQr5egZeVcqHfVCXtPoY+DP0flzPTg==",
+    "resolved": "https://registry.yarnpkg.com/flatted/-/flatted-3.6.1.tgz#ee935c1865840ea810fc388bae8d16240d847c7d",
+    "integrity": "sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==",
     "paths": "node_modules/flatted",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -13035,15 +13035,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/motiondivision/motion/",
-    "remoteVersion": "14.14.0",
-    "installedVersion": "14.14.0",
-    "definedVersion": "14.14.0",
+    "remoteVersion": "15.0.2",
+    "installedVersion": "15.0.2",
+    "definedVersion": "15.0.2",
     "author": "Matt Perry",
     "dependencyType": "dependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "motion@14.14.0": "14.14.0"
+      "motion@15.0.2": "15.0.2"
     },
     "description": "A simple and powerful JavaScript animation library",
     "homepage": "",
@@ -13055,9 +13055,8 @@
     "keywords": "react animation, react, pose, react pose, animation, gestures, drag, spring, popmotion, framer, waapi",
     "engines": {},
     "dependencies": {
-      "motion-dom": "14.14.0",
-      "motion-utils": "14.7.0",
-      "tslib": "^2.4.0"
+      "motion-dom": "15.0.2",
+      "motion-utils": "15.0.0"
     },
     "optionalDependencies": {},
     "peerDependencies": {
@@ -13066,8 +13065,8 @@
       "remix": "^3.1.0"
     },
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/framer-motion/-/framer-motion-14.14.0.tgz#55381f98586801ecb427f913fc8942d8086e66cb",
-    "integrity": "sha512-fidRX0VzkZdA9OovFiBSzJtt9/jLcJpna78Z+KCqQQZIWoIpN3tOhEXAhhAw/FObUUh+o3Y18yx1F4BP0mVJ8Q==",
+    "resolved": "https://registry.yarnpkg.com/framer-motion/-/framer-motion-15.0.2.tgz#e5461d0a953af32a9c994e8bdeac11e1820eaacf",
+    "integrity": "sha512-/yY8W6Fkgno4UreORp3I/DzVa2IBCjMWEZ4/c0QdYApKpsBaVY1eRRVbLMh1DviJsZvl/hCDCkrjMGXec2dgsw==",
     "paths": "node_modules/framer-motion",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -13135,7 +13134,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "vite@8.4.1": "~2.3.3"
+      "vite@8.4.2": "~2.3.3"
     },
     "description": "Native Access to MacOS FSEvents",
     "homepage": "https://github.com/fsevents/fsevents",
@@ -13592,7 +13591,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^17.15.0"
+      "2fas-pass-browser-extension@1.8.16": "^17.15.0"
     },
     "description": "Global identifiers from different JavaScript environments",
     "homepage": "",
@@ -14005,7 +14004,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^7.0.0"
+      "jsdom@31.1.0": "^7.0.0"
     },
     "description": "Sniff the encoding of an HTML or XML byte stream",
     "homepage": "",
@@ -14344,7 +14343,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "sass-embedded@1.108.2": "^5.1.5"
+      "sass-embedded@1.109.0": "^5.1.5"
     },
     "description": "Immutable Data Collections",
     "homepage": "https://immutable-js.com",
@@ -14714,7 +14713,7 @@
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "bcp-47@2.1.2": "^2.0.0",
+      "bcp-47@3.0.1": "^2.0.0",
       "is-alphanumerical@2.0.1": "^2.0.0"
     },
     "description": "Check if a character is alphabetical",
@@ -14754,7 +14753,7 @@
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "bcp-47@2.1.2": "^2.0.0"
+      "bcp-47@3.0.1": "^2.0.0"
     },
     "description": "Check if a character is alphanumerical",
     "homepage": "",
@@ -14878,7 +14877,7 @@
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "bcp-47@2.1.2": "^2.0.0",
+      "bcp-47@3.0.1": "^2.0.0",
       "is-alphanumerical@2.0.1": "^2.0.0"
     },
     "description": "Check if a character is decimal",
@@ -15424,7 +15423,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^1.0.1"
+      "jsdom@31.1.0": "^1.0.1"
     },
     "description": "Check whether a given string matches the `PotentialCustomElementName` production as defined in the HTML Standard.",
     "homepage": "https://github.com/mathiasbynens/is-potential-custom-element-name",
@@ -15753,7 +15752,7 @@
       "c12@3.3.4": "^2.6.1",
       "eslint@10.16.0": "*",
       "eslint@9.39.4": "*",
-      "vite@8.4.1": ">=1.21.0"
+      "vite@8.4.2": ">=1.21.0"
     },
     "description": "Runtime typescript and ESM support for Node.js",
     "homepage": "",
@@ -15902,8 +15901,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "nodeca/js-yaml",
-    "remoteVersion": "5.5.0",
-    "installedVersion": "4.3.2",
+    "remoteVersion": "5.6.0",
+    "installedVersion": "4.3.3",
     "definedVersion": "^4.3.2, ^4.1.0",
     "author": "Vladimir Zapparov <dervus.grim@gmail.com>",
     "dependencyType": "dependencies",
@@ -15928,8 +15927,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/js-yaml/-/js-yaml-4.3.2.tgz#8e44fb14a2643c59726bb15787b5f1512cb3d3fb",
-    "integrity": "sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==",
+    "resolved": "https://registry.yarnpkg.com/js-yaml/-/js-yaml-4.3.3.tgz#05026444ba28c5fcb391f1cc6a318784b9f26687",
+    "integrity": "sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==",
     "paths": "node_modules/js-yaml",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -15944,15 +15943,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/jsdom/jsdom.git",
-    "remoteVersion": "31.0.1",
-    "installedVersion": "31.0.1",
-    "definedVersion": "^31.0.1",
+    "remoteVersion": "31.1.0",
+    "installedVersion": "31.1.0",
+    "definedVersion": "^31.1.0",
     "author": "",
     "dependencyType": "devDependencies",
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^31.0.1",
+      "2fas-pass-browser-extension@1.8.16": "^31.1.0",
       "vitest@5.1.2": "*"
     },
     "description": "A JavaScript implementation of many web standards",
@@ -15968,22 +15967,22 @@
     },
     "dependencies": {
       "@exodus/bytes": "^1.16.0",
-      "bcp-47": "^2.1.2",
-      "bcp-47-match": "^2.0.3",
+      "bcp-47": "^3.0.1",
+      "bcp-47-match": "^3.0.0",
       "data-urls": "^8.0.0",
       "decimal.js": "^10.6.0",
       "html-encoding-sniffer": "^7.0.0",
       "is-potential-custom-element-name": "^1.0.1",
-      "lru-cache": "^11.5.3",
-      "parse5": "^8.1.0",
-      "parse5-parser-stream": "^8.1.0",
+      "lru-cache": "^11.6.0",
+      "parse5": "^8.1.1",
+      "parse5-parser-stream": "^8.1.1",
       "saxes": "^6.0.0",
-      "tough-cookie": "^6.0.2",
-      "undici": "^8.12.3",
+      "tough-cookie": "^6.1.0",
+      "undici": "^8.14.1",
       "w3c-xmlserializer": "^6.0.0",
       "webidl-conversions": "^8.0.1",
       "whatwg-mimetype": "^5.0.0",
-      "whatwg-url": "^17.3.0",
+      "whatwg-url": "^17.3.1",
       "xml-name-validator": "^5.0.0"
     },
     "optionalDependencies": {},
@@ -15991,12 +15990,12 @@
       "@napi-rs/canvas": "^1.0.13"
     },
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/jsdom/-/jsdom-31.0.1.tgz#2f543cea1a4fb30bc5e00ed2a3e37153f82eff33",
-    "integrity": "sha512-CbhJL8ZQg3eKswxSZth4QO9tW0jPIhmR0vtSXQSbKSfWbwIT6hoRc17wdHIVTQ43KI0mdV5iTJr3281IDgVZ5g==",
+    "resolved": "https://registry.yarnpkg.com/jsdom/-/jsdom-31.1.0.tgz#362eb927dad46352f4a6abc978f2f25b9f866023",
+    "integrity": "sha512-as/5l6LvvkNodvftPSSdEC3S5kcM5SUi6YV9fl7DnXaAEninZ/qtTfqRu8t7y/KAafQSzdqoCf0YjucP7UHEvA==",
     "paths": "node_modules/jsdom",
     "licenseFilesSource": "package",
     "licenseFiles": {
-      "LICENSE.txt": "MIT License\n\njsdom:\nCopyright (c) 2010 Elijah Insua\n\nCSS implementation derived from cdoublev/css:\nhttps://github.com/cdoublev/css/tree/27fc904439ddb97d84cb701a7429f2f384114103\nCopyright (c) Guillaume Lebas\n\nGenerated CSS grammar data derived from CSSTree:\nhttps://github.com/csstree/csstree\nCopyright (C) 2016-2026 by Roman Dvornov\n\nGenerated CSS grammar and property data derived from webref:\nhttps://github.com/w3c/webref\nCopyright (c) 2020 World Wide Web Consortium\n\nGenerated bidirectional character data derived from node-unicode:\nhttps://github.com/node-unicode/unicode-17.0.0\nCopyright Mathias Bynens <https://mathiasbynens.be/>\n\nThe following MIT license applies to the above material. Additional notices\nfor the CSS Color 4 algorithms and Unicode data follow it.\n\nPermission is hereby granted, free of charge, to any person\nobtaining a copy of this software and associated documentation\nfiles (the \"Software\"), to deal in the Software without\nrestriction, including without limitation the rights to use,\ncopy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES\nOF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT\nHOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nWHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\nOTHER DEALINGS IN THE SOFTWARE.\n\n------------------------------------------------------------------------\n\nW3C Software and Document License (2023)\nhttps://www.w3.org/copyright/software-license-2023/\n\nThis software includes material copied from or derived from CSS Color\nModule Level 4, https://drafts.csswg.org/css-color-4/conversions.js.\nCopyright © 2026 World Wide Web Consortium. Modified for jsdom in\nlib/jsdom/living/css/utils/color-spaces.js.\n\nThis work is being provided by the copyright holders under the following\nlicense.\n\nLicense\n\nBy obtaining and/or copying this work, you (the licensee) agree that you\nhave read, understood, and will comply with the following terms and\nconditions.\n\nPermission to copy, modify, and distribute this work, with or without\nmodification, for any purpose and without fee or royalty is hereby\ngranted, provided that you include the following on ALL copies of the\nwork or portions thereof, including modifications:\n\n- The full text of this NOTICE in a location viewable to users of the\n  redistributed or derivative work.\n- Any pre-existing intellectual property disclaimers, notices, or terms\n  and conditions. If none exist, the W3C software and document short\n  notice should be included.\n- Notice of any changes or modifications, through a copyright statement\n  on the new code or document such as \"This software or document includes\n  material copied from or derived from [title and URI of the W3C\n  document\u005d. Copyright © [$year-of-document\u005d World Wide Web Consortium .\n  https://www.w3.org/copyright/software-license-2023/ \"\n\nDisclaimers\n\nTHIS WORK IS PROVIDED \"AS IS,\" AND COPYRIGHT HOLDERS MAKE NO\nREPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT\nLIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR\nPURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY\nTHIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.\n\nCOPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR\nCONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.\n\nThe name and trademarks of copyright holders may NOT be used in\nadvertising or publicity pertaining to the work without specific, written\nprior permission. Title to copyright in this work will at all times\nremain with copyright holders.\n\n------------------------------------------------------------------------\n\nUnicode Character Database 17.0.0, used for bidirectional character data:\nhttps://www.unicode.org/Public/17.0.0/ucd/\n© 2025 Unicode®, Inc.\nUnicode and the Unicode Logo are registered trademarks of Unicode, Inc.\nin the U.S. and other countries.\n\nUNICODE LICENSE V3\nhttps://www.unicode.org/license.txt\n\nCOPYRIGHT AND PERMISSION NOTICE\n\nCopyright © 1991-2026 Unicode, Inc.\n\nNOTICE TO USER: Carefully read the following legal agreement. BY\nDOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR\nSOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE\nTERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT\nDOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of data files and any associated documentation (the \"Data Files\") or\nsoftware and any associated documentation (the \"Software\") to deal in the\nData Files or Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, and/or sell\ncopies of the Data Files or Software, and to permit persons to whom the\nData Files or Software are furnished to do so, provided that either (a)\nthis copyright and permission notice appear with all copies of the Data\nFiles or Software, or (b) this copyright and permission notice appear in\nassociated Documentation.\nTHE DATA FILES AND SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY\nKIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF\nTHIRD PARTY RIGHTS.\nIN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE\nBE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,\nOR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,\nWHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,\nARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA\nFILES OR SOFTWARE.\nExcept as contained in this notice, the name of a copyright holder shall\nnot be used in advertising or otherwise to promote the sale, use or other\ndealings in these Data Files or Software without prior written\nauthorization of the copyright holder.\n"
+      "LICENSE.txt": "MIT License\n\njsdom:\nCopyright (c) 2010 Elijah Insua\n\nCSS implementation derived from cdoublev/css:\nhttps://github.com/cdoublev/css/tree/27fc904439ddb97d84cb701a7429f2f384114103\nCopyright (c) Guillaume Lebas\n\nGenerated CSS grammar data derived from CSSTree:\nhttps://github.com/csstree/csstree\nCopyright (C) 2016-2026 by Roman Dvornov\n\nGenerated CSS grammar and property data derived from webref:\nhttps://github.com/w3c/webref\nCopyright (c) 2020 World Wide Web Consortium\n\nGenerated bidirectional character data derived from node-unicode:\nhttps://github.com/node-unicode/unicode-18.0.0\nCopyright Mathias Bynens <https://mathiasbynens.be/>\n\nThe following MIT license applies to the above material. Additional notices\nfor the CSS Color 4 algorithms and Unicode data follow it.\n\nPermission is hereby granted, free of charge, to any person\nobtaining a copy of this software and associated documentation\nfiles (the \"Software\"), to deal in the Software without\nrestriction, including without limitation the rights to use,\ncopy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES\nOF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT\nHOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nWHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\nOTHER DEALINGS IN THE SOFTWARE.\n\n------------------------------------------------------------------------\n\nW3C Software and Document License (2023)\nhttps://www.w3.org/copyright/software-license-2023/\n\nThis software includes material copied from or derived from CSS Color\nModule Level 4, https://drafts.csswg.org/css-color-4/conversions.js.\nCopyright © 2026 World Wide Web Consortium. Modified for jsdom in\nlib/jsdom/living/css/utils/color-spaces.js.\n\nThis work is being provided by the copyright holders under the following\nlicense.\n\nLicense\n\nBy obtaining and/or copying this work, you (the licensee) agree that you\nhave read, understood, and will comply with the following terms and\nconditions.\n\nPermission to copy, modify, and distribute this work, with or without\nmodification, for any purpose and without fee or royalty is hereby\ngranted, provided that you include the following on ALL copies of the\nwork or portions thereof, including modifications:\n\n- The full text of this NOTICE in a location viewable to users of the\n  redistributed or derivative work.\n- Any pre-existing intellectual property disclaimers, notices, or terms\n  and conditions. If none exist, the W3C software and document short\n  notice should be included.\n- Notice of any changes or modifications, through a copyright statement\n  on the new code or document such as \"This software or document includes\n  material copied from or derived from [title and URI of the W3C\n  document\u005d. Copyright © [$year-of-document\u005d World Wide Web Consortium .\n  https://www.w3.org/copyright/software-license-2023/ \"\n\nDisclaimers\n\nTHIS WORK IS PROVIDED \"AS IS,\" AND COPYRIGHT HOLDERS MAKE NO\nREPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT\nLIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR\nPURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY\nTHIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.\n\nCOPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR\nCONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.\n\nThe name and trademarks of copyright holders may NOT be used in\nadvertising or publicity pertaining to the work without specific, written\nprior permission. Title to copyright in this work will at all times\nremain with copyright holders.\n\n------------------------------------------------------------------------\n\nUnicode Character Database 18.0.0, used for bidirectional character data:\nhttps://www.unicode.org/Public/18.0.0/ucd/\n© 2026 Unicode®, Inc.\nUnicode and the Unicode Logo are registered trademarks of Unicode, Inc.\nin the U.S. and other countries.\n\nUNICODE LICENSE V3\nhttps://www.unicode.org/license.txt\n\nCOPYRIGHT AND PERMISSION NOTICE\n\nCopyright © 1991-2026 Unicode, Inc.\n\nNOTICE TO USER: Carefully read the following legal agreement. BY\nDOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR\nSOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE\nTERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT\nDOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of data files and any associated documentation (the \"Data Files\") or\nsoftware and any associated documentation (the \"Software\") to deal in the\nData Files or Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, and/or sell\ncopies of the Data Files or Software, and to permit persons to whom the\nData Files or Software are furnished to do so, provided that either (a)\nthis copyright and permission notice appear with all copies of the Data\nFiles or Software, or (b) this copyright and permission notice appear in\nassociated Documentation.\nTHE DATA FILES AND SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY\nKIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF\nTHIRD PARTY RIGHTS.\nIN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE\nBE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,\nOR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,\nWHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,\nARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA\nFILES OR SOFTWARE.\nExcept as contained in this notice, the name of a copyright holder shall\nnot be used in advertising or otherwise to promote the sale, use or other\ndealings in these Data Files or Software without prior written\nauthorization of the copyright holder.\n"
     }
   },
   {
@@ -16860,7 +16859,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "vite@8.4.1": "^1.33.0"
+      "vite@8.4.2": "^1.33.0"
     },
     "description": "A CSS parser, transformer, and minifier written in Rust",
     "homepage": "",
@@ -17530,7 +17529,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^3.1.2"
+      "2fas-pass-browser-extension@1.8.16": "^3.1.2"
     },
     "description": "Lottie animations in React: one component for the easy path, the whole engine when you need control.",
     "homepage": "https://lottiereact.com",
@@ -17688,14 +17687,14 @@
     "licenseType": "BlueOak-1.0.0",
     "link": "git+ssh://git@github.com/isaacs/node-lru-cache.git",
     "remoteVersion": "11.5.3",
-    "installedVersion": "11.5.4",
-    "definedVersion": "^11.5.3",
+    "installedVersion": "11.6.0",
+    "definedVersion": "^11.6.0",
     "author": "Isaac Z. Schlueter <i@izs.me>",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^11.5.3"
+      "jsdom@31.1.0": "^11.6.0"
     },
     "description": "A cache object that deletes the least-recently-used items.",
     "homepage": "",
@@ -17712,8 +17711,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/lru-cache/-/lru-cache-11.5.4.tgz#6073dda1feb2a438e568f791fd13fffa223be76f",
-    "integrity": "sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==",
+    "resolved": "https://registry.yarnpkg.com/lru-cache/-/lru-cache-11.6.0.tgz#605d91f94adddbaf19a17d61d2c73bb542e84b71",
+    "integrity": "sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==",
     "paths": "node_modules/lru-cache",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -18097,15 +18096,15 @@
     "licenseType": "BlueOak-1.0.0",
     "link": "git+ssh://git@github.com/isaacs/minimatch.git",
     "remoteVersion": "11.0.3",
-    "installedVersion": "11.0.10",
-    "definedVersion": "^11.0.10",
+    "installedVersion": "11.0.12",
+    "definedVersion": "^11.0.12",
     "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)",
     "dependencyType": "dependencies",
     "direct": true,
     "depth": 1,
     "requiredBy": {
       "@eslint/config-array@0.23.7": "^11.0.5",
-      "2fas-pass-browser-extension@1.8.15": "^11.0.10",
+      "2fas-pass-browser-extension@1.8.16": "^11.0.12",
       "eslint@10.16.0": "^11.0.5",
       "multimatch@8.0.0": "^10.2.2"
     },
@@ -18127,8 +18126,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.10.tgz#082ab490cc2f93849ecd04eed8175060fdd7c5c8",
-    "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+    "resolved": "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.12.tgz#39457022d518aa122861b4506288d7b26ea63eaa",
+    "integrity": "sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==",
     "paths": "node_modules/minimatch",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -18229,15 +18228,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/motiondivision/motion",
-    "remoteVersion": "14.14.0",
-    "installedVersion": "14.14.0",
-    "definedVersion": "^14.14.0",
+    "remoteVersion": "15.0.2",
+    "installedVersion": "15.0.2",
+    "definedVersion": "^15.0.2",
     "author": "Matt Perry",
     "dependencyType": "dependencies",
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^14.14.0"
+      "2fas-pass-browser-extension@1.8.16": "^15.0.2"
     },
     "description": "An animation library for JavaScript and React.",
     "homepage": "",
@@ -18249,8 +18248,7 @@
     "keywords": "javascript animation, react animation, react, three, 3d, animation, gestures, drag, spring, popmotion, framer, waapi",
     "engines": {},
     "dependencies": {
-      "framer-motion": "14.14.0",
-      "tslib": "^2.4.0"
+      "framer-motion": "15.0.2"
     },
     "optionalDependencies": {},
     "peerDependencies": {
@@ -18259,8 +18257,8 @@
       "remix": "^3.1.0"
     },
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/motion/-/motion-14.14.0.tgz#956e0f88ec0a1e62eb6e21b5564dfa837c168196",
-    "integrity": "sha512-a306U6sV5VKq1abtzKiinB+UQjiY88jrsvQzWORP3WPv/DFANyoYVlPbdnmJPMEbusyPXB4GyQJVANaq/pSIYQ==",
+    "resolved": "https://registry.yarnpkg.com/motion/-/motion-15.0.2.tgz#c64f352b5e59e2a010310fea72e3029a59aeadf3",
+    "integrity": "sha512-rMvRwalAK0f36b/6QJKeGQIPTJrkqt54+Nf2bXsxouavWMt7T+bRvWe7k43do1S+GXYWINNHkOuAUGRNXF5fhg==",
     "paths": "node_modules/motion",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -18275,15 +18273,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/motiondivision/motion",
-    "remoteVersion": "14.14.0",
-    "installedVersion": "14.14.0",
-    "definedVersion": "14.14.0",
+    "remoteVersion": "15.0.2",
+    "installedVersion": "15.0.2",
+    "definedVersion": "15.0.2",
     "author": "Matt Perry",
     "dependencyType": "dependencies",
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "framer-motion@14.14.0": "14.14.0"
+      "framer-motion@15.0.2": "15.0.2"
     },
     "description": "",
     "homepage": "",
@@ -18295,13 +18293,13 @@
     "keywords": "",
     "engines": {},
     "dependencies": {
-      "motion-utils": "14.7.0"
+      "motion-utils": "15.0.0"
     },
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/motion-dom/-/motion-dom-14.14.0.tgz#2532a2dc577a7801175c0bee8eeb1888b60b9153",
-    "integrity": "sha512-IAxcKhYkuQA2W0Tlx1AvVgImfqEoF3/t3IovbPQJlYkefmGsmrXjn967lMII5VmFmLpQEab4+ZkHo/ijJ4Esig==",
+    "resolved": "https://registry.yarnpkg.com/motion-dom/-/motion-dom-15.0.2.tgz#c6ddd71e82c36ceeea9a3581343676f28bc84865",
+    "integrity": "sha512-fFpgpfgrANJ7Xp+MY7USe//PCHPXMsWOq7udKFP0qhNLsv8+r/vTm3qTMQZL5NWKNtxBltDUNvIA2UZMFCql9g==",
     "paths": "node_modules/motion-dom",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -18316,16 +18314,16 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/motiondivision/motion",
-    "remoteVersion": "14.7.0",
-    "installedVersion": "14.7.0",
-    "definedVersion": "14.7.0, 14.7.0",
+    "remoteVersion": "15.0.0",
+    "installedVersion": "15.0.0",
+    "definedVersion": "15.0.0, 15.0.0",
     "author": "Matt Perry",
     "dependencyType": "dependencies",
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "framer-motion@14.14.0": "14.7.0",
-      "motion-dom@14.14.0": "14.7.0"
+      "framer-motion@15.0.2": "15.0.0",
+      "motion-dom@15.0.2": "15.0.0"
     },
     "description": "",
     "homepage": "",
@@ -18340,8 +18338,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/motion-utils/-/motion-utils-14.7.0.tgz#8577b2fb176dcb2496812a8b314ba80b7d834c84",
-    "integrity": "sha512-woO0/Nb7ys75f94fjvQi/6leiHGvZUYkeHUPEZ3vxsV+9OpEVhkxp01x8MlRwX0zt31EqgXsKDAoBoJLC148Tw==",
+    "resolved": "https://registry.yarnpkg.com/motion-utils/-/motion-utils-15.0.0.tgz#6268964f69f3764e30f0a3323874c8279b77a2ef",
+    "integrity": "sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==",
     "paths": "node_modules/motion-utils",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -18605,8 +18603,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/chicoxyzzy/node-releases.git",
-    "remoteVersion": "2.0.67",
-    "installedVersion": "2.0.67",
+    "remoteVersion": "2.0.68",
+    "installedVersion": "2.0.68",
     "definedVersion": "^2.0.64",
     "author": "Sergey Rubanov <chi187@gmail.com>",
     "dependencyType": "dependencies",
@@ -18630,8 +18628,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/node-releases/-/node-releases-2.0.67.tgz#4bbbc6e43763cc180da7c4ad76437dc8222f639c",
-    "integrity": "sha512-qgSZT38oj+YV4qyFmdPQEGRFQRP1l8a0wccOECrcrdGl9KldZlCXrEz7uOviThiOWR1KyqiQYeLrf7M9xRi1bg==",
+    "resolved": "https://registry.yarnpkg.com/node-releases/-/node-releases-2.0.68.tgz#ca1c9b1ed312c877108696da250ae3c74441c711",
+    "integrity": "sha512-lZJDB8ekFEoJtlzAyNZnUXcMYT+bXeLvC4IwVJf4J1rCUfDlMPphEVPzj9b7ysEJqIglwP5qS92CXFqDCg5VxA==",
     "paths": "node_modules/node-releases",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -19428,7 +19426,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^8.4.2"
+      "2fas-pass-browser-extension@1.8.16": "^8.4.2"
     },
     "description": "Splits a hostname into subdomains, domain and (effective) top-level domains",
     "homepage": "https://github.com/peerigon/parse-domain#readme",
@@ -19598,13 +19596,13 @@
     "link": "git://github.com/inikulin/parse5.git",
     "remoteVersion": "8.0.1",
     "installedVersion": "8.1.1",
-    "definedVersion": "^8.1.0, ^8.1.1",
+    "definedVersion": "^8.1.1, ^8.1.1",
     "author": "Ivan Nikulin <ifaaan@gmail.com> (https://github.com/inikulin)",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^8.1.0",
+      "jsdom@31.1.0": "^8.1.1",
       "parse5-parser-stream@8.1.1": "^8.1.1"
     },
     "description": "HTML parser and serializer.",
@@ -19723,13 +19721,13 @@
     "link": "git://github.com/inikulin/parse5.git",
     "remoteVersion": "8.0.0",
     "installedVersion": "8.1.1",
-    "definedVersion": "^8.1.0",
+    "definedVersion": "^8.1.1",
     "author": "Ivan Nikulin <ifaaan@gmail.com> (https://github.com/inikulin)",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^8.1.0"
+      "jsdom@31.1.0": "^8.1.1"
     },
     "description": "Streaming HTML parser with scripting support.",
     "homepage": "https://parse5.js.org",
@@ -20146,7 +20144,7 @@
       "unimport@6.5.0": "^4.0.7",
       "unplugin-utils@0.3.2": "^4.0.4",
       "unplugin@3.7.0": "^4.0.7",
-      "vite@8.4.1": "^4.0.7",
+      "vite@8.4.2": "^4.0.7",
       "vitest@5.1.2": "^4.0.7",
       "wxt@0.21.5": "^4.0.3"
     },
@@ -20409,7 +20407,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^1.65.2"
+      "2fas-pass-browser-extension@1.8.16": "^1.65.2"
     },
     "description": "A high-level API to automate web browsers",
     "homepage": "https://playwright.dev",
@@ -20538,7 +20536,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "vite@8.4.1": "^8.5.34"
+      "vite@8.4.2": "^8.5.34"
     },
     "description": "Tool for transforming styles with JS plugins",
     "homepage": "https://postcss.org/",
@@ -20713,7 +20711,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^10.9.9"
+      "2fas-pass-browser-extension@1.8.16": "^10.9.9"
     },
     "description": "PrimeReact is an open source UI library for React featuring a rich set of 90+ components, a theme designer, various theme alternatives such as Material, Bootstrap, Tailwind, premium templates and professional support. In addition, it integrates with PrimeBlock, which has 370+ ready to use UI blocks to build spectacular applications in no time.",
     "homepage": "https://www.primereact.org",
@@ -21085,8 +21083,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "sindresorhus/pupa",
-    "remoteVersion": "3.3.0",
-    "installedVersion": "3.3.0",
+    "remoteVersion": "3.3.1",
+    "installedVersion": "3.3.1",
     "definedVersion": "^3.1.0",
     "author": "Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)",
     "dependencyType": "devDependencies",
@@ -21112,8 +21110,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/pupa/-/pupa-3.3.0.tgz#bc4036f9e8920c08ad472bc18fb600067cb83810",
-    "integrity": "sha512-LjgDO2zPtoXP2wJpDjZrGdojii1uqO0cnwKoIoUzkfS98HDmbeiGmYiXo3lXeFlq2xvne1QFQhwYXSUCLKtEuA==",
+    "resolved": "https://registry.yarnpkg.com/pupa/-/pupa-3.3.1.tgz#bf8fad62d471b2d160163475b5bdc42f920ded17",
+    "integrity": "sha512-Ipw0WvAx3c9+Tdm263nQLdyT5hfA/XrCK0C7k6l1TrtXp7duQUKtv4hJmAIxUdU5nBs9rqxiowC8Jh/DW17gqA==",
     "paths": "node_modules/pupa",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -21179,7 +21177,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^1.5.4"
+      "2fas-pass-browser-extension@1.8.16": "^1.5.4"
     },
     "description": "QRCode / 2d Barcode api with both server side and client side support using canvas",
     "homepage": "http://github.com/soldair/node-qrcode",
@@ -21392,17 +21390,17 @@
     "requiredBy": {
       "@emotion/react@11.14.0": ">=16.8.0",
       "@emotion/use-insertion-effect-with-fallbacks@1.2.0": ">=16.8.0",
-      "@tanstack/react-virtual@3.14.32": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+      "@tanstack/react-virtual@3.14.34": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
       "@testing-library/react@16.3.3": "^18.0.0 || ^19.0.0",
-      "2fas-pass-browser-extension@1.8.15": "^19.3.1",
-      "framer-motion@14.14.0": "^18.0.0 || ^19.0.0",
+      "2fas-pass-browser-extension@1.8.16": "^19.3.1",
+      "framer-motion@15.0.2": "^18.0.0 || ^19.0.0",
       "lottie-react@3.1.2": "^18.2.0 || ^19.0.0",
-      "motion@14.14.0": "^18.0.0 || ^19.0.0",
+      "motion@15.0.2": "^18.0.0 || ^19.0.0",
       "primereact@10.9.9": "^17.0.0 || ^18.0.0 || ^19.0.0",
       "react-dom@19.3.1": "^19.3.1",
-      "react-error-boundary@6.1.6": "^18.0.0 || ^19.0.0",
+      "react-error-boundary@6.1.7": "^18.0.0 || ^19.0.0",
       "react-final-form@7.0.1": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
-      "react-router@8.5.3": ">=19.2.7",
+      "react-router@8.5.4": ">=19.2.7",
       "react-select@5.10.2": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
       "react-toastify@11.2.0": "^18 || ^19",
       "react-transition-group@4.4.5": ">=16.6.0",
@@ -21448,14 +21446,14 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "@tanstack/react-virtual@3.14.32": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+      "@tanstack/react-virtual@3.14.34": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
       "@testing-library/react@16.3.3": "^18.0.0 || ^19.0.0",
-      "2fas-pass-browser-extension@1.8.15": "^19.3.1",
-      "framer-motion@14.14.0": "^18.0.0 || ^19.0.0",
+      "2fas-pass-browser-extension@1.8.16": "^19.3.1",
+      "framer-motion@15.0.2": "^18.0.0 || ^19.0.0",
       "lottie-react@3.1.2": "^18.2.0 || ^19.0.0",
-      "motion@14.14.0": "^18.0.0 || ^19.0.0",
+      "motion@15.0.2": "^18.0.0 || ^19.0.0",
       "primereact@10.9.9": "^17.0.0 || ^18.0.0 || ^19.0.0",
-      "react-router@8.5.3": ">=19.2.7",
+      "react-router@8.5.4": ">=19.2.7",
       "react-select@5.10.2": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
       "react-toastify@11.2.0": "^18 || ^19",
       "react-transition-group@4.4.5": ">=16.6.0"
@@ -21493,15 +21491,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/bvaughn/react-error-boundary",
-    "remoteVersion": "6.1.6",
-    "installedVersion": "6.1.6",
-    "definedVersion": "^6.1.6",
+    "remoteVersion": "6.1.7",
+    "installedVersion": "6.1.7",
+    "definedVersion": "^6.1.7",
     "author": "Brian Vaughn <brian.david.vaughn@gmail.com>",
     "dependencyType": "dependencies",
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^6.1.6"
+      "2fas-pass-browser-extension@1.8.16": "^6.1.7"
     },
     "description": "Simple reusable React error boundary component",
     "homepage": "https://react-error-boundary-lib.vercel.app/",
@@ -21519,8 +21517,8 @@
       "react": "^18.0.0 || ^19.0.0"
     },
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/react-error-boundary/-/react-error-boundary-6.1.6.tgz#1bdecd011681682db9112c204f8f5c5aad813318",
-    "integrity": "sha512-CDXPnXDGyFIbkwaaJ6u+xgsRmJhSi6YdgUDW1vnyKHfXp1a9pfAlM+ZET2CDu80/A+8iRcmXN0NSY9BCCoWP5A==",
+    "resolved": "https://registry.yarnpkg.com/react-error-boundary/-/react-error-boundary-6.1.7.tgz#e335a33f21bc4fac65feec58779e3364de15b3f8",
+    "integrity": "sha512-S/Z7kh0Sf728dN4+ZM7lUineLs8eaifIeYCqJBpRPqLfazWPLP97b+/Gi+hDiEuvvAiuxW9Blshh1BZQkLOKfA==",
     "paths": "node_modules/react-error-boundary",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -21543,7 +21541,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^7.0.1"
+      "2fas-pass-browser-extension@1.8.16": "^7.0.1"
     },
     "description": "🏁 High performance subscription-based form state management for React",
     "homepage": "https://github.com/final-form/react-final-form#readme",
@@ -21658,15 +21656,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "https://github.com/remix-run/react-router (directory: packages/react-router)",
-    "remoteVersion": "8.5.3",
-    "installedVersion": "8.5.3",
-    "definedVersion": "^8.5.3",
+    "remoteVersion": "8.5.4",
+    "installedVersion": "8.5.4",
+    "definedVersion": "^8.5.4",
     "author": "Remix Software <hello@remix.run>",
     "dependencyType": "dependencies",
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^8.5.3"
+      "2fas-pass-browser-extension@1.8.16": "^8.5.4"
     },
     "description": "Declarative routing for React",
     "homepage": "",
@@ -21691,8 +21689,8 @@
       "react-dom": ">=19.2.7"
     },
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/react-router/-/react-router-8.5.3.tgz#3c5fda407e206a68750a2975759ff1d7aa5e4f16",
-    "integrity": "sha512-oPYDMFH4CFeJ8n2dKvKHPAByYQhEikuvUf6OruNMuxgrq2hvZn7jz0cO/IdFW//EH1a/Vcwi84v405B2Q/gxTw==",
+    "resolved": "https://registry.yarnpkg.com/react-router/-/react-router-8.5.4.tgz#c06f0817f62462891bbc011e66d75e18e2815556",
+    "integrity": "sha512-3ZBpdF373JnGSbLLCleX0lLtBlazee2wglvSiyA1R0WARYs/hXHgWpkvkPBaysDYXnAYtRoaOsZtrwAV5SrQlQ==",
     "paths": "node_modules/react-router",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -21715,7 +21713,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^5.10.2"
+      "2fas-pass-browser-extension@1.8.16": "^5.10.2"
     },
     "description": "A Select control built with and for ReactJS",
     "homepage": "",
@@ -21767,7 +21765,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^11.2.0"
+      "2fas-pass-browser-extension@1.8.16": "^11.2.0"
     },
     "description": "React notification made easy",
     "homepage": "https://github.com/fkhadra/react-toastify#readme",
@@ -22274,9 +22272,9 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/rolldown/rolldown.git (directory: packages/rolldown)",
-    "remoteVersion": "1.4.0",
-    "installedVersion": "1.3.4",
-    "definedVersion": "^1.0.0, *, ~1.3.4",
+    "remoteVersion": "1.5.0",
+    "installedVersion": "1.4.0",
+    "definedVersion": "^1.0.0, *, ~1.4.0",
     "author": "",
     "dependencyType": "dependencies",
     "direct": false,
@@ -22284,7 +22282,7 @@
     "requiredBy": {
       "unimport@6.5.0": "^1.0.0",
       "unplugin@3.7.0": "*",
-      "vite@8.4.1": "~1.3.4"
+      "vite@8.4.2": "~1.4.0"
     },
     "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
     "homepage": "https://rolldown.rs/",
@@ -22298,31 +22296,31 @@
       "node": "^20.19.0 || >=22.12.0"
     },
     "dependencies": {
-      "@oxc-project/types": "=0.160.0",
+      "@oxc-project/types": "=0.161.0",
       "@rolldown/pluginutils": "^1.0.0"
     },
     "optionalDependencies": {
-      "@rolldown/binding-darwin-arm64": "1.3.4",
-      "@rolldown/binding-android-arm64": "1.3.4",
-      "@rolldown/binding-win32-arm64-msvc": "1.3.4",
-      "@rolldown/binding-linux-arm64-gnu": "1.3.4",
-      "@rolldown/binding-linux-arm64-musl": "1.3.4",
-      "@rolldown/binding-openharmony-arm64": "1.3.4",
-      "@rolldown/binding-android-arm-eabi": "1.3.4",
-      "@rolldown/binding-linux-arm-gnueabihf": "1.3.4",
-      "@rolldown/binding-linux-ppc64-gnu": "1.3.4",
-      "@rolldown/binding-linux-s390x-gnu": "1.3.4",
-      "@rolldown/binding-wasm32-wasi": "1.3.4",
-      "@rolldown/binding-darwin-x64": "1.3.4",
-      "@rolldown/binding-win32-x64-msvc": "1.3.4",
-      "@rolldown/binding-freebsd-x64": "1.3.4",
-      "@rolldown/binding-linux-x64-gnu": "1.3.4",
-      "@rolldown/binding-linux-x64-musl": "1.3.4"
+      "@rolldown/binding-darwin-arm64": "1.4.0",
+      "@rolldown/binding-android-arm64": "1.4.0",
+      "@rolldown/binding-win32-arm64-msvc": "1.4.0",
+      "@rolldown/binding-linux-arm64-gnu": "1.4.0",
+      "@rolldown/binding-linux-arm64-musl": "1.4.0",
+      "@rolldown/binding-openharmony-arm64": "1.4.0",
+      "@rolldown/binding-android-arm-eabi": "1.4.0",
+      "@rolldown/binding-linux-arm-gnueabihf": "1.4.0",
+      "@rolldown/binding-linux-ppc64-gnu": "1.4.0",
+      "@rolldown/binding-linux-s390x-gnu": "1.4.0",
+      "@rolldown/binding-wasm32-wasi": "1.4.0",
+      "@rolldown/binding-darwin-x64": "1.4.0",
+      "@rolldown/binding-win32-x64-msvc": "1.4.0",
+      "@rolldown/binding-freebsd-x64": "1.4.0",
+      "@rolldown/binding-linux-x64-gnu": "1.4.0",
+      "@rolldown/binding-linux-x64-musl": "1.4.0"
     },
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/rolldown/-/rolldown-1.3.4.tgz#56e84ee6af56e29d01f005f6f6154d104defb3b1",
-    "integrity": "sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q==",
+    "resolved": "https://registry.yarnpkg.com/rolldown/-/rolldown-1.4.0.tgz#ced7530093b2e457714d8cf1f7e3f6e525fc2c35",
+    "integrity": "sha512-Ta8smLdthVphb6Zmlyv4YisqDiIYDEbBq1YredOKKeZ2BiA20iQNdXH2Ox6k8y0g+sqH3JOu46rvnaU2MmO8nQ==",
     "paths": "node_modules/rolldown",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -22386,7 +22384,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "sass-embedded@1.108.2": "^7.4.0"
+      "sass-embedded@1.109.0": "^7.4.0"
     },
     "description": "Reactive Extensions for modern JavaScript",
     "homepage": "https://rxjs.dev",
@@ -22580,16 +22578,16 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "sass/embedded-host-node",
-    "remoteVersion": "1.108.2",
-    "installedVersion": "1.108.2",
-    "definedVersion": "^1.108.2",
+    "remoteVersion": "1.109.0",
+    "installedVersion": "1.109.0",
+    "definedVersion": "^1.109.0",
     "author": "Google Inc.",
     "dependencyType": "dependencies",
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^1.108.2",
-      "vite@8.4.1": "^1.70.0"
+      "2fas-pass-browser-extension@1.8.16": "^1.109.0",
+      "vite@8.4.2": "^1.70.0"
     },
     "description": "Node.js library that communicates with Embedded Dart Sass using the Embedded Sass protocol",
     "homepage": "",
@@ -22612,29 +22610,29 @@
       "varint": "^6.0.0"
     },
     "optionalDependencies": {
-      "sass-embedded-all-unknown": "1.108.2",
-      "sass-embedded-android-arm": "1.108.2",
-      "sass-embedded-android-arm64": "1.108.2",
-      "sass-embedded-android-riscv64": "1.108.2",
-      "sass-embedded-android-x64": "1.108.2",
-      "sass-embedded-darwin-arm64": "1.108.2",
-      "sass-embedded-darwin-x64": "1.108.2",
-      "sass-embedded-linux-arm": "1.108.2",
-      "sass-embedded-linux-arm64": "1.108.2",
-      "sass-embedded-linux-musl-arm": "1.108.2",
-      "sass-embedded-linux-musl-arm64": "1.108.2",
-      "sass-embedded-linux-musl-riscv64": "1.108.2",
-      "sass-embedded-linux-musl-x64": "1.108.2",
-      "sass-embedded-linux-riscv64": "1.108.2",
-      "sass-embedded-linux-x64": "1.108.2",
-      "sass-embedded-unknown-all": "1.108.2",
-      "sass-embedded-win32-arm64": "1.108.2",
-      "sass-embedded-win32-x64": "1.108.2"
+      "sass-embedded-all-unknown": "1.109.0",
+      "sass-embedded-android-arm": "1.109.0",
+      "sass-embedded-android-arm64": "1.109.0",
+      "sass-embedded-android-riscv64": "1.109.0",
+      "sass-embedded-android-x64": "1.109.0",
+      "sass-embedded-darwin-arm64": "1.109.0",
+      "sass-embedded-darwin-x64": "1.109.0",
+      "sass-embedded-linux-arm": "1.109.0",
+      "sass-embedded-linux-arm64": "1.109.0",
+      "sass-embedded-linux-musl-arm": "1.109.0",
+      "sass-embedded-linux-musl-arm64": "1.109.0",
+      "sass-embedded-linux-musl-riscv64": "1.109.0",
+      "sass-embedded-linux-musl-x64": "1.109.0",
+      "sass-embedded-linux-riscv64": "1.109.0",
+      "sass-embedded-linux-x64": "1.109.0",
+      "sass-embedded-unknown-all": "1.109.0",
+      "sass-embedded-win32-arm64": "1.109.0",
+      "sass-embedded-win32-x64": "1.109.0"
     },
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/sass-embedded/-/sass-embedded-1.108.2.tgz#fa4a864dc7a3455934498da00c67fb532c4975e5",
-    "integrity": "sha512-+T+jag2BFS2RKipKF80uCAuNztA8VC7T9PU716xMe9Ob1Su4uDZf9vj0JBeSxcQo1vy6EMdiwZFXTRmvuAhl0g==",
+    "resolved": "https://registry.yarnpkg.com/sass-embedded/-/sass-embedded-1.109.0.tgz#f9cdd9616081d6e4e44be5a6143e77b05056f48b",
+    "integrity": "sha512-BLjwxYEGU+NHztChPdJbIicO1Mf8eqmX0wCiB4U6zYqPf1qnEsU0PdLYRLvm1/1aYKOh/dlFTat+NU3wIHTs4Q==",
     "paths": "node_modules/sass-embedded",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -22649,15 +22647,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "sass/embedded-host-node",
-    "remoteVersion": "1.108.2",
-    "installedVersion": "1.108.2",
-    "definedVersion": "1.108.2",
+    "remoteVersion": "1.109.0",
+    "installedVersion": "1.109.0",
+    "definedVersion": "1.109.0",
     "author": "Google Inc.",
     "dependencyType": "dependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "sass-embedded@1.108.2": "1.108.2"
+      "sass-embedded@1.109.0": "1.109.0"
     },
     "description": "The darwin-arm64 binary for sass-embedded",
     "homepage": "",
@@ -22674,8 +22672,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/sass-embedded-darwin-arm64/-/sass-embedded-darwin-arm64-1.108.2.tgz#89c1aca201c65009b1728d0a4a02e8bd6a4052c1",
-    "integrity": "sha512-wca4RdevELodsjjk+4K1lqhzVfnBf0nCvvtw7YEpbXxGgkMJhHDbh/mf8Gyy3zCKISls9MKm7dPU23G8GGnmeQ==",
+    "resolved": "https://registry.yarnpkg.com/sass-embedded-darwin-arm64/-/sass-embedded-darwin-arm64-1.109.0.tgz#3a8a4fac1af853b9a09105cb23132d7d2ea363ff",
+    "integrity": "sha512-te+VQs0TeAWDyI6kPqVL5RJK39Aglvt6FgjTvKdp3lTYCJCvkDy28dxMFf8u6NXAomeXtFb40Nc4959H9wh0Zw==",
     "paths": "node_modules/sass-embedded-darwin-arm64",
     "licenseFilesSource": "https://github.com/sass/embedded-host-node/blob/HEAD/LICENSE",
     "licenseFiles": {
@@ -22739,7 +22737,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^6.0.0"
+      "jsdom@31.1.0": "^6.0.0"
     },
     "description": "An evented streaming XML parser in JavaScript",
     "homepage": "",
@@ -24336,7 +24334,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "sass-embedded@1.108.2": "^8.1.1"
+      "sass-embedded@1.109.0": "^8.1.1"
     },
     "description": "Detect whether a terminal supports color",
     "homepage": "",
@@ -24462,7 +24460,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "sass-embedded@1.108.2": "^1.0.2"
+      "sass-embedded@1.109.0": "^1.0.2"
     },
     "description": "Run a subprocess synchronously and interactively in Node.js",
     "homepage": "",
@@ -24585,8 +24583,8 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^5.51.4",
-      "vite@8.4.1": "^5.16.0"
+      "2fas-pass-browser-extension@1.8.16": "^5.51.4",
+      "vite@8.4.2": "^5.16.0"
     },
     "description": "JavaScript parser, mangler/compressor and beautifier toolkit for ES6+",
     "homepage": "https://terser.org",
@@ -24830,8 +24828,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/tinylibs/tinyexec.git",
-    "remoteVersion": "1.4.0",
-    "installedVersion": "1.4.0",
+    "remoteVersion": "1.5.1",
+    "installedVersion": "1.5.1",
     "definedVersion": "^1.3.1, ^1.3.1, ^1.2.4",
     "author": "James Garbutt (https://github.com/43081j)",
     "dependencyType": "devDependencies",
@@ -24857,8 +24855,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/tinyexec/-/tinyexec-1.4.0.tgz#00ebfefb08f1d608ccbf433743830dffe56c7dee",
-    "integrity": "sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==",
+    "resolved": "https://registry.yarnpkg.com/tinyexec/-/tinyexec-1.5.1.tgz#e82b1a23469fd53ea259c55b0c3fca77c539f234",
+    "integrity": "sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==",
     "paths": "node_modules/tinyexec",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -24882,7 +24880,7 @@
     "depth": 2,
     "requiredBy": {
       "unimport@6.5.0": "^0.2.17",
-      "vite@8.4.1": "^0.2.17",
+      "vite@8.4.2": "^0.2.17",
       "vitest@5.1.2": "^0.2.17",
       "wxt@0.21.5": "^0.2.16"
     },
@@ -24920,8 +24918,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+ssh://git@github.com/remusao/tldts.git",
-    "remoteVersion": "7.6.4",
-    "installedVersion": "7.6.4",
+    "remoteVersion": "7.6.6",
+    "installedVersion": "7.6.6",
     "definedVersion": "^7.0.5",
     "author": "Rémi Berson",
     "dependencyType": "devDependencies",
@@ -24940,13 +24938,13 @@
     "keywords": "tld, sld, domain, subdomain, subdomain, hostname, browser, uri, url, domain name, public suffix, url parsing, typescript",
     "engines": {},
     "dependencies": {
-      "tldts-core": "^7.6.4"
+      "tldts-core": "^7.6.6"
     },
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/tldts/-/tldts-7.6.4.tgz#4cf4a818a4309916a634b6de46fa6130375f96e3",
-    "integrity": "sha512-wp+ZdvQyov404xynNcjbXoJyeGM28W/aCwMmry/rJ+Y0SsObukJYkWwuxWGbNpIjeqMaEbNUtXPNtPPfI5cTFA==",
+    "resolved": "https://registry.yarnpkg.com/tldts/-/tldts-7.6.6.tgz#3c5b891de6950380f7fb0a89f70300436c4cee7d",
+    "integrity": "sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==",
     "paths": "node_modules/tldts",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -24961,15 +24959,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+ssh://git@github.com/remusao/tldts.git",
-    "remoteVersion": "7.6.4",
-    "installedVersion": "7.6.4",
-    "definedVersion": "^7.6.4",
+    "remoteVersion": "7.6.6",
+    "installedVersion": "7.6.6",
+    "definedVersion": "^7.6.6",
     "author": "Rémi Berson",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 4,
     "requiredBy": {
-      "tldts@7.6.4": "^7.6.4"
+      "tldts@7.6.6": "^7.6.6"
     },
     "description": "tldts core primitives (internal module)",
     "homepage": "https://github.com/remusao/tldts#readme",
@@ -24984,8 +24982,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.4.tgz#ea3d475cf0f09564d54fb5dcd73289d1a74828c5",
-    "integrity": "sha512-QywQ9lgQyZMuc3NVlqmuxHOhlwirSdvgD/vDLvX8dZYcYgy1cdri5rY/TXDHcF4J3VBSdJLcJNIJI6zGJ7jE+w==",
+    "resolved": "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.6.tgz#90bcf0168fe33db45403c580a19ea779b61f5a71",
+    "integrity": "sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==",
     "paths": "node_modules/tldts-core",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -25043,13 +25041,13 @@
     "link": "git://github.com/salesforce/tough-cookie.git",
     "remoteVersion": "6.1.0",
     "installedVersion": "6.1.0",
-    "definedVersion": "^6.0.2",
+    "definedVersion": "^6.1.0",
     "author": "Jeremy Stashewsky <jstash@gmail.com>",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^6.0.2"
+      "jsdom@31.1.0": "^6.1.0"
     },
     "description": "RFC6265 Cookies and Cookie Jar for node.js",
     "homepage": "https://github.com/salesforce/tough-cookie",
@@ -25092,7 +25090,7 @@
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "whatwg-url@17.3.0": "^7.0.0"
+      "whatwg-url@17.3.1": "^7.0.0"
     },
     "description": "An implementation of the Unicode UTS #46: Unicode IDNA Compatibility Processing",
     "homepage": "",
@@ -25129,16 +25127,14 @@
     "link": "https://github.com/Microsoft/tslib.git",
     "remoteVersion": "2.9.1",
     "installedVersion": "2.9.1",
-    "definedVersion": "^2.0.3, ^2.4.0, ^2.0.3, ^2.4.0, ^2.0.3, ^2.1.0, ^2.0.3",
+    "definedVersion": "^2.0.3, ^2.0.3, ^2.0.3, ^2.1.0, ^2.0.3",
     "author": "Microsoft Corp.",
     "dependencyType": "dependencies",
     "direct": false,
-    "depth": 2,
+    "depth": 3,
     "requiredBy": {
       "dot-case@3.0.4": "^2.0.3",
-      "framer-motion@14.14.0": "^2.4.0",
       "lower-case@2.0.2": "^2.0.3",
-      "motion@14.14.0": "^2.4.0",
       "no-case@3.0.4": "^2.0.3",
       "rxjs@7.8.2": "^2.1.0",
       "snake-case@3.0.4": "^2.0.3"
@@ -25268,7 +25264,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^7.0.2",
+      "2fas-pass-browser-extension@1.8.16": "^7.0.2",
       "cosmiconfig@8.3.6": ">=4.9.5",
       "wxt@0.21.5": ">=5.4"
     },
@@ -25403,8 +25399,8 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/nodejs/undici.git",
-    "remoteVersion": "8.14.0",
-    "installedVersion": "7.30.3",
+    "remoteVersion": "8.14.1",
+    "installedVersion": "7.30.5",
     "definedVersion": "^7.19.0",
     "author": "",
     "dependencyType": "devDependencies",
@@ -25428,8 +25424,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/undici/-/undici-7.30.3.tgz#5871f5c7332cc3c42f577c0420f4378ffa2c4588",
-    "integrity": "sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==",
+    "resolved": "https://registry.yarnpkg.com/undici/-/undici-7.30.5.tgz#5630498632aa706a0705e650f5cd704020a4b217",
+    "integrity": "sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==",
     "paths": "node_modules/cheerio/node_modules/undici",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -25444,15 +25440,15 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/nodejs/undici.git",
-    "remoteVersion": "8.14.0",
-    "installedVersion": "8.14.0",
-    "definedVersion": "^8.12.3",
+    "remoteVersion": "8.14.1",
+    "installedVersion": "8.14.1",
+    "definedVersion": "^8.14.1",
     "author": "",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^8.12.3"
+      "jsdom@31.1.0": "^8.14.1"
     },
     "description": "An HTTP/1.1 client, written from scratch for Node.js",
     "homepage": "https://undici.nodejs.org",
@@ -25469,8 +25465,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/undici/-/undici-8.14.0.tgz#25f8b8172b69c5f67f1b671522052030451748e6",
-    "integrity": "sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==",
+    "resolved": "https://registry.yarnpkg.com/undici/-/undici-8.14.1.tgz#3f89641da088c09a0dc64d1b92b27b6fc9b55fd9",
+    "integrity": "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
     "paths": "node_modules/undici",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -25493,7 +25489,7 @@
     "direct": false,
     "depth": 3,
     "requiredBy": {
-      "@types/node@26.6.11": "~8.9.0"
+      "@types/node@26.6.12": "~8.9.0"
     },
     "description": "A stand-alone types package for Undici",
     "homepage": "https://undici.nodejs.org",
@@ -25630,7 +25626,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^1.1.0"
+      "2fas-pass-browser-extension@1.8.16": "^1.1.0"
     },
     "description": "Small universal base64url functions for node.js and browsers",
     "homepage": "https://github.com/blakeembrey/universal-base64url",
@@ -26073,7 +26069,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^14.0.3"
+      "2fas-pass-browser-extension@1.8.16": "^14.0.3"
     },
     "description": "RFC9562 UUIDs",
     "homepage": "",
@@ -26112,7 +26108,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "sass-embedded@1.108.2": "^6.0.0"
+      "sass-embedded@1.109.0": "^6.0.0"
     },
     "description": "protobuf-style varint bytes - use msb to create integer values of varying sizes",
     "homepage": "",
@@ -26143,9 +26139,9 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/vitejs/vite.git (directory: packages/vite)",
-    "remoteVersion": "8.4.1",
-    "installedVersion": "8.4.1",
-    "definedVersion": "^8.4.1",
+    "remoteVersion": "8.4.2",
+    "installedVersion": "8.4.2",
+    "definedVersion": "^8.4.2",
     "author": "Evan You",
     "dependencyType": "dependencies",
     "direct": true,
@@ -26154,7 +26150,7 @@
       "@vitejs/plugin-react@6.3.1": "^8.0.0",
       "@vitest/mocker@5.1.2": "^6.0.0 || ^7.0.0 || ^8.0.0",
       "@wxt-dev/module-react@1.2.2": "^5.4.19 || ^6.3.4 || ^7.0.0 || ^8.0.0-0",
-      "2fas-pass-browser-extension@1.8.15": "^8.4.1",
+      "2fas-pass-browser-extension@1.8.16": "^8.4.2",
       "unplugin@3.7.0": "*",
       "vite-plugin-svgr@5.2.0": ">=3.0.0",
       "vitest@5.1.2": "^6.4.0 || ^7.0.0 || ^8.0.0",
@@ -26175,7 +26171,7 @@
       "lightningcss": "^1.33.0",
       "picomatch": "^4.0.7",
       "postcss": "^8.5.34",
-      "rolldown": "~1.3.4",
+      "rolldown": "~1.4.0",
       "tinyglobby": "^0.2.17"
     },
     "optionalDependencies": {
@@ -26184,7 +26180,7 @@
     },
     "peerDependencies": {
       "@types/node": "^20.19.0 || >=22.12.0",
-      "@vitejs/devtools": "^0.7.1 || ^0.8.0",
+      "@vitejs/devtools": "^0.7.1 || ^0.8.0 || ^0.9.0",
       "esbuild": "^0.27.0 || ^0.28.0",
       "jiti": ">=1.21.0",
       "less": "^4.0.0",
@@ -26197,8 +26193,8 @@
       "yaml": "^2.4.2"
     },
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/vite/-/vite-8.4.1.tgz#f0a2420d6965e21b7876d3076132ca93ac7d9e82",
-    "integrity": "sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==",
+    "resolved": "https://registry.yarnpkg.com/vite/-/vite-8.4.2.tgz#8ef4081dba81f807dd3cba387f65cb9b802b4fb3",
+    "integrity": "sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw==",
     "paths": "node_modules/vite",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -26221,7 +26217,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^5.2.0"
+      "2fas-pass-browser-extension@1.8.16": "^5.2.0"
     },
     "description": "Vite plugin to transform SVGs into React components",
     "homepage": "",
@@ -26266,7 +26262,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^5.1.2"
+      "2fas-pass-browser-extension@1.8.16": "^5.1.2"
     },
     "description": "Next generation testing framework powered by Vite",
     "homepage": "https://vitest.dev",
@@ -26334,7 +26330,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^6.0.0"
+      "jsdom@31.1.0": "^6.0.0"
     },
     "description": "A per-spec XML serializer implementation",
     "homepage": "",
@@ -26461,7 +26457,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^10.9.0",
+      "2fas-pass-browser-extension@1.8.16": "^10.9.0",
       "wxt@0.21.5": ">=9.2.0"
     },
     "description": "A command line tool to help build, run, and test web extensions",
@@ -26531,8 +26527,8 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^8.0.1",
-      "whatwg-url@17.3.0": "^8.0.1"
+      "jsdom@31.1.0": "^8.0.1",
+      "whatwg-url@17.3.1": "^8.0.1"
     },
     "description": "Implements the WebIDL algorithms for converting to and from JavaScript values",
     "homepage": "",
@@ -26697,7 +26693,7 @@
     "depth": 2,
     "requiredBy": {
       "data-urls@8.0.0": "^5.0.0",
-      "jsdom@31.0.1": "^5.0.0"
+      "jsdom@31.1.0": "^5.0.0"
     },
     "description": "Parses, serializes, and manipulates MIME types, according to the WHATWG MIME Sniffing Standard",
     "homepage": "",
@@ -26730,16 +26726,16 @@
     "material": "material",
     "licenseType": "MIT",
     "link": "git+https://github.com/jsdom/whatwg-url.git",
-    "remoteVersion": "17.3.0",
-    "installedVersion": "17.3.0",
-    "definedVersion": "^17.1.2, ^17.3.0",
+    "remoteVersion": "17.3.1",
+    "installedVersion": "17.3.1",
+    "definedVersion": "^17.1.2, ^17.3.1",
     "author": "Sebastian Mayr <github@smayr.name>",
     "dependencyType": "devDependencies",
     "direct": false,
     "depth": 2,
     "requiredBy": {
       "data-urls@8.0.0": "^17.1.2",
-      "jsdom@31.0.1": "^17.3.0"
+      "jsdom@31.1.0": "^17.3.1"
     },
     "description": "An implementation of the WHATWG URL Standard's URL API and parsing machinery",
     "homepage": "",
@@ -26760,8 +26756,8 @@
     "optionalDependencies": {},
     "peerDependencies": {},
     "deprecated": "",
-    "resolved": "https://registry.yarnpkg.com/whatwg-url/-/whatwg-url-17.3.0.tgz#261af70e10e3a6788a842751c5c81ad63f04e87f",
-    "integrity": "sha512-KwOAJrpf+GTgBvcBQJcP38sMF0DsQKdwtG+TxM2pW44P6E5k0hDbWrDmyuJDIF0Uef0aQq0ZoJs+5oI+k8ddhg==",
+    "resolved": "https://registry.yarnpkg.com/whatwg-url/-/whatwg-url-17.3.1.tgz#f246d1f394fe4b5980629c0ec4f1b2994a2d7ab3",
+    "integrity": "sha512-PjZzw+QY5MEyuQkR+i/QYIEUk7/27xBTibgmox/azhKrvn/UzcZrIIE3JvLl7KHCD3LmIvUmkbvdLlSbyLRbLw==",
     "paths": "node_modules/whatwg-url",
     "licenseFilesSource": "package",
     "licenseFiles": {
@@ -27290,7 +27286,7 @@
     "depth": 1,
     "requiredBy": {
       "@wxt-dev/module-react@1.2.2": ">=0.19.16",
-      "2fas-pass-browser-extension@1.8.15": "^0.21.5"
+      "2fas-pass-browser-extension@1.8.16": "^0.21.5"
     },
     "description": "⚡ Next-gen Web Extension Framework",
     "homepage": "https://wxt.dev",
@@ -27408,7 +27404,7 @@
     "direct": false,
     "depth": 2,
     "requiredBy": {
-      "jsdom@31.0.1": "^5.0.0",
+      "jsdom@31.1.0": "^5.0.0",
       "w3c-xmlserializer@6.0.0": "^5.0.0"
     },
     "description": "Validates whether a string matches the production for an XML name or qualified name",
@@ -27574,7 +27570,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^1.0.17"
+      "2fas-pass-browser-extension@1.8.16": "^1.0.17"
     },
     "description": "Sanitize untrusted HTML (to prevent XSS) with a configuration specified by a Whitelist",
     "homepage": "https://github.com/leizongmin/js-xss",
@@ -27738,7 +27734,7 @@
     "depth": 2,
     "requiredBy": {
       "cosmiconfig@7.1.0": "^1.10.0",
-      "vite@8.4.1": "^2.4.2"
+      "vite@8.4.2": "^2.4.2"
     },
     "description": "JavaScript parser and stringifier for YAML",
     "homepage": "https://eemeli.org/yaml/v1/",
@@ -28095,7 +28091,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "^5.1.0"
+      "2fas-pass-browser-extension@1.8.16": "^5.1.0"
     },
     "description": "🐻 Bear necessities for state management in React",
     "homepage": "https://github.com/pmndrs/zustand",
@@ -28141,7 +28137,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "Browser extension (popup, install page)"
+      "2fas-pass-browser-extension@1.8.16": "Browser extension (popup, install page)"
     },
     "description": "",
     "homepage": "https://rsms.me/",
@@ -28182,7 +28178,7 @@
     "direct": true,
     "depth": 1,
     "requiredBy": {
-      "2fas-pass-browser-extension@1.8.15": "Safari container app (macOS)"
+      "2fas-pass-browser-extension@1.8.16": "Safari container app (macOS)"
     },
     "description": "",
     "homepage": "http://www.zkysky.com.ar/",
