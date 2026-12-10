@@ -271,6 +271,12 @@ const startFetch = async (fetchAction, fetchData, from) => {
   wsState.fetchAction = fetchAction;
   wsState.fetchLocationState = { action: fetchAction, data: fetchData, from };
 
+  // A cancel, a lock or a closed socket resets the state while this function waits for the
+  // device, the socket or the push request. Once that happens this run no longer owns the
+  // state: it must stop without reporting an error and without touching a newer action.
+  const locationState = wsState.fetchLocationState;
+  const isSuperseded = () => wsState.fetchLocationState !== locationState;
+
   if (from === 'savePrompt') {
     noteSavePromptRequestStart();
   }
@@ -288,6 +294,10 @@ const startFetch = async (fetchAction, fetchData, from) => {
   try {
     device = await getCurrentDevice(fetchData?.deviceId || null);
 
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     if (!device?.sessionId || !device?.id || !device?.uuid) {
       wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
       wsState.fetchErrorText = getMessage('error_general');
@@ -302,11 +312,19 @@ const startFetch = async (fetchAction, fetchData, from) => {
     timestamp = timestampValue.toString();
     sigPush = await calculateFetchSignature(sessionId, device?.id, device?.uuid, timestamp);
   } catch (e) {
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
     wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));
     await CatchError(e);
     wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchErrorText: wsState.fetchErrorText });
     return { status: 'ok', state: getPublicState() };
+  }
+
+  if (isSuperseded()) {
+    return { status: 'cancelled' };
   }
 
   wsState._socketData = {
@@ -316,6 +334,10 @@ const startFetch = async (fetchAction, fetchData, from) => {
   };
 
   const socket = await createSocket(sessionId, bgFetchOnMessage, bgFetchOnClose, wsState._socketData);
+
+  if (isSuperseded()) {
+    return { status: 'cancelled' };
+  }
 
   if (!socket) {
     wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
@@ -338,6 +360,10 @@ const startFetch = async (fetchAction, fetchData, from) => {
   try {
     await socket.waitForOpen();
   } catch (e) {
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
     wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));
     await CatchError(e);
@@ -346,7 +372,22 @@ const startFetch = async (fetchAction, fetchData, from) => {
   }
 
   try {
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     const json = await sendPush(device, { timestamp, sigPush, messageType: 'be_request' });
+
+    if (isSuperseded()) {
+      if (json?.notificationId) {
+        try {
+          await deletePush(device.id, json.notificationId);
+        } catch { }
+      }
+
+      return { status: 'cancelled' };
+    }
+
     wsState.fetchLocationState.data = wsState.fetchLocationState.data || {};
     wsState.fetchLocationState.data.notificationId = json?.notificationId;
     wsState.fetchLocationState.notificationId = json?.notificationId;
@@ -376,6 +417,10 @@ const startFetch = async (fetchAction, fetchData, from) => {
       wsNotify('stateChange', { openAppRequired: true });
     }
   } catch (e) {
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     cancelCurrentAction();
     wsState.fetchState = 1;
     wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));

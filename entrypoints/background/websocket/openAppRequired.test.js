@@ -62,7 +62,7 @@ vi.mock('@/partials/functions', () => ({
   deletePush: (...a) => deletePush(...a)
 }));
 
-import { startConnectPush, startFetch, resumeWsSession } from './wsManager.js';
+import { startConnectPush, startFetch, resumeWsSession, cancelCurrentAction } from './wsManager.js';
 import { wsState, getPublicState, resetState } from './wsState.js';
 
 const DEVICE = { id: 'DEV-1', uuid: 'U-1', name: 'Pixel 8', sessionId: 'AAECAw==' };
@@ -149,5 +149,88 @@ describe('push message not delivered (fcmStatus failed or skipped)', () => {
     expect(result.status).toBe('ok');
     expect(getPublicState().openAppRequired).toBe(true);
     expect(wsNotify).toHaveBeenCalledWith('stateChange', expect.objectContaining({ openAppRequired: true }));
+  });
+});
+
+describe('fetch cancelled while the push request is in flight', () => {
+  /**
+  * Starts a fetch whose push request stays pending until `resolvePush` or `rejectPush` is called.
+  * @return {Promise<{ pending: Promise<Object>, resolvePush: Function, rejectPush: Function }>} The pending fetch and the push controls.
+  */
+  const startFetchWithPendingPush = async () => {
+    let resolvePush, rejectPush;
+
+    sendPush.mockImplementationOnce(() => new Promise((resolve, reject) => {
+      resolvePush = resolve;
+      rejectPush = reject;
+    }));
+
+    const pending = startFetch('passwordRequest', { deviceId: DEVICE.id }, 'popup');
+
+    await vi.waitFor(() => expect(sendPush).toHaveBeenCalledTimes(1));
+
+    return { pending, resolvePush, rejectPush };
+  };
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    resetState();
+    saveWsSession.mockResolvedValue(true);
+    getCurrentDevice.mockResolvedValue({ ...DEVICE });
+    await storage.setItem('local:devices', [DEVICE]);
+  });
+
+  it('ends quietly when the push answer arrives after the cancel', async () => {
+    const { pending, resolvePush } = await startFetchWithPendingPush();
+
+    await cancelCurrentAction();
+    wsNotify.mockClear();
+    resolvePush({ notificationId: 'N-1', fcmStatus: 'success' });
+
+    const result = await pending;
+
+    expect(result).toEqual({ status: 'cancelled' });
+    expect(CatchError).not.toHaveBeenCalled();
+    expect(wsState.active).toBe(false);
+    expect(wsState.fetchState).toBeNull();
+    expect(wsState.fetchErrorText).toBeNull();
+    expect(wsNotify).not.toHaveBeenCalled();
+  });
+
+  it('removes the push notification that was sent for the cancelled request', async () => {
+    const { pending, resolvePush } = await startFetchWithPendingPush();
+
+    await cancelCurrentAction();
+    resolvePush({ notificationId: 'N-1', fcmStatus: 'success' });
+    await pending;
+
+    expect(deletePush).toHaveBeenCalledWith(DEVICE.id, 'N-1');
+  });
+
+  it('ends quietly when the push request fails after the cancel', async () => {
+    const { pending, rejectPush } = await startFetchWithPendingPush();
+
+    await cancelCurrentAction();
+    wsNotify.mockClear();
+    rejectPush(new TwoFasError(TwoFasError.errors.sendPush));
+
+    expect(await pending).toEqual({ status: 'cancelled' });
+    expect(CatchError).not.toHaveBeenCalled();
+    expect(wsState.fetchState).toBeNull();
+    expect(wsNotify).not.toHaveBeenCalled();
+  });
+
+  it('leaves a newer request untouched when the old push answer arrives', async () => {
+    const { pending, resolvePush } = await startFetchWithPendingPush();
+
+    await cancelCurrentAction();
+    sendPush.mockResolvedValueOnce({ notificationId: 'N-2', fcmStatus: 'success' });
+    await startFetch('passwordRequest', { deviceId: DEVICE.id }, 'popup');
+    resolvePush({ notificationId: 'N-1', fcmStatus: 'success' });
+
+    expect(await pending).toEqual({ status: 'cancelled' });
+    expect(wsState.active).toBe(true);
+    expect(wsState.fetchLocationState.notificationId).toBe('N-2');
+    expect(wsState.fetchState).toBe(0);
   });
 });
