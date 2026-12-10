@@ -4,6 +4,41 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
+/**
+* Describes the original event of a TwoFasError with fields that are readable and safe to log.
+* An exception keeps its name, message and code; a DOM event its type and socket state (never the socket URL,
+* which carries the session ID); a server message only its action.
+* @param {*} event - The value passed to TwoFasError as `event`.
+* @return {Object|string|null} The description, or null when there is no event.
+*/
+const describeEvent = event => {
+  if (event === null || event === undefined) {
+    return null;
+  }
+
+  if (event instanceof Error) {
+    return { name: event.name || 'Error', message: event.message || '', code: event.code ?? '' };
+  }
+
+  if (typeof Event !== 'undefined' && event instanceof Event) {
+    const description = { type: event.type || '', readyState: event.target?.readyState ?? null };
+
+    if (typeof event.wasClean === 'boolean') {
+      description.code = event.code;
+      description.reason = event.reason;
+      description.wasClean = event.wasClean;
+    }
+
+    return description;
+  }
+
+  if (typeof event === 'object') {
+    return { action: typeof event.action === 'string' ? event.action.slice(0, 64) : null };
+  }
+
+  return String(event);
+};
+
 /** 
 * This function is used to catch errors and log them to the API and/or console. It also allows for a callback function to be executed after the error is caught.
 * @async
@@ -48,6 +83,21 @@ const CatchError = async (errObj, callback = () => {}) => {
       break;
     }
 
+    case errObj instanceof TwoFasError: {
+      valueObj.name = errObj?.name || 'TwoFasError';
+      valueObj.message = errObj?.message || '';
+      valueObj.stack = JSON.stringify(errObj?.stack) || errObj?.stack || '';
+      valueObj.timestamp = errObj?.timestamp || '';
+      valueObj.code = errObj?.code || '';
+      valueObj.apiLog = errObj?.apiLog ?? true;
+      valueObj.consoleLog = errObj?.consoleLog ?? true;
+      valueObj.event = describeEvent(errObj?.event);
+      valueObj.additional = errObj?.additional || {};
+      valueObj.stringify = JSON.stringify({ ...errObj, event: valueObj.event });
+
+      break;
+    }
+
     case errObj instanceof Error:
     case errObj instanceof SyntaxError:
     case errObj instanceof ReferenceError:
@@ -58,21 +108,6 @@ const CatchError = async (errObj, callback = () => {}) => {
       valueObj.toString = errObj?.toString() || '';
       valueObj.cause = errObj?.cause || '';
       valueObj.code = errObj?.code || '';
-      valueObj.stringify = JSON.stringify(errObj);
-
-      break;
-    }
-
-    case errObj instanceof TwoFasError: {
-      valueObj.name = errObj?.name || 'TwoFasError';
-      valueObj.message = errObj?.message || '';
-      valueObj.stack = JSON.stringify(errObj?.stack) || errObj?.stack || '';
-      valueObj.timestamp = errObj?.timestamp || '';
-      valueObj.code = errObj?.code || '';
-      valueObj.apiLog = errObj?.apiLog || true;
-      valueObj.consoleLog = errObj?.consoleLog || true;
-      valueObj.event = errObj?.event?.toString() || null;
-      valueObj.additional = errObj?.additional || {};
       valueObj.stringify = JSON.stringify(errObj);
 
       break;
@@ -105,14 +140,16 @@ const CatchError = async (errObj, callback = () => {}) => {
     logger.error(LOGGER_CONSTANTS.CATEGORIES.ERROR, `CatchError - ${valueObj.name || 'UnknownError'}`, {
       message: valueObj.message,
       code: valueObj.code,
-      cause: valueObj.cause,
+      cause: errObj?.cause || valueObj.event || '',
       type: valueObj.type
     });
   } catch {}
 
   logObj.streams[0].values.push([(Date.now() * 1000000).toString(), JSON.stringify(valueObj)]);
 
-  if ((errObj instanceof TwoFasError && errObj.apiLog && storageLogging) || storageLogging || import.meta.env.DEV) {
+  const apiLogDisabled = errObj instanceof TwoFasError && errObj.apiLog === false;
+
+  if (!apiLogDisabled && (storageLogging || import.meta.env.DEV)) {
     try {
       await fetch(import.meta.env.VITE_API_LOG_URL, {
         method: 'POST',

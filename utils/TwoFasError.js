@@ -12,7 +12,7 @@
 */
 class TwoFasError extends Error {
   constructor (errorObject = { message: TwoFasError.errors.unknownError.message, code: TwoFasError.errors.unknownError.code }, params) {
-    super(params);
+    super(errorObject?.message || TwoFasError.errors.unknownError.message);
 
     if (Error.captureStackTrace) {
       Error.captureStackTrace(this, TwoFasError);
@@ -22,8 +22,8 @@ class TwoFasError extends Error {
     this.message = errorObject.message || TwoFasError.errors.unknownError.message;
     this.timestamp = Date.now().toString();
     this.code = errorObject.code || TwoFasError.errors.unknownError.code;
-    this.apiLog = params?.apiLog || true;
-    this.consoleLog = params?.consoleLog || true;
+    this.apiLog = params?.apiLog ?? true;
+    this.consoleLog = params?.consoleLog ?? true;
     this.event = params?.event || null;
     this.visibleErrorMessage = params?.visibleErrorMessage || null;
     this.additional = params?.additional || {};
