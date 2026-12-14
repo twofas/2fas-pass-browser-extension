@@ -78,5 +78,9 @@
   "error_error_message_copy_failed": {
     "message": "Nie udało się skopiować treści błędu do schowka.",
     "description": "Error message displayed when copying the error message to the clipboard fails"
+  },
+  "error_storage_unavailable": {
+    "message": "Przeglądarka nie mogła odczytać lub zapisać danych rozszerzenia. Wyłącz i włącz rozszerzenie w ustawieniach przeglądarki, a następnie spróbuj ponownie.",
+    "description": "Error message displayed when the browser cannot read or save the extension data (storage failure)"
   }
 }

@@ -10,6 +10,7 @@ const CONNECT_VIEWS = /* @__PURE__ */ Object.freeze({
   DeviceSelect: 'deviceSelect',
   DeviceNew: 'deviceNew',
   PushSent: 'pushSent',
+  StorageUnavailable: 'storageUnavailable',
 });
 
 export default CONNECT_VIEWS;

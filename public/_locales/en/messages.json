@@ -79,6 +79,10 @@
     "message": "Failed to copy error message to clipboard.",
     "description": "Error message displayed when copying the error message to the clipboard fails"
   },
+  "error_storage_unavailable": {
+    "message": "The browser could not read or save the extension's data. Turn the extension off and on in the browser settings, then try again.",
+    "description": "Error message displayed when the browser cannot read or save the extension data (storage failure)"
+  },
   "appDesc": {
     "message": "Keep all your data safe, private and secure with 2FAS Pass.",
     "description": "Description of the 2FAS Pass Browser Extension highlighting its features"
@@ -1234,6 +1238,14 @@
   "connect_device_new_connect_button": {
     "message": "Connect your device",
     "description": "Button text to initiate device connection via QR code"
+  },
+  "connect_storage_unavailable_header": {
+    "message": "Extension data is unavailable",
+    "description": "Header of the notice shown in the Connect view when the saved device list cannot be read from the browser storage"
+  },
+  "connect_storage_unavailable_description": {
+    "message": "The browser could not read the extension's data. Turn the extension off and on in the browser settings. If that does not help, restart the browser and check the free disk space.",
+    "description": "Description of the notice shown in the Connect view when the saved device list cannot be read, with steps the user can take"
   },
   "details_header_login": {
     "message": "Login details",

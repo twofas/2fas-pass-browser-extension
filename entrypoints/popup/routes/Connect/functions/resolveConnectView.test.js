@@ -38,3 +38,23 @@ describe('resolveConnectView — no QR/new-device flash before saved devices loa
     expect(resolveConnectView({ rawConnectView: CONNECT_VIEWS.DeviceSelect, devicesLoaded: true, readyDevicesCount: 0 })).toBe(CONNECT_VIEWS.DeviceNew);
   });
 });
+
+describe('resolveConnectView — the saved device list cannot be read', () => {
+  it('shows the storage notice instead of the new-device screen', () => {
+    expect(resolveConnectView({ rawConnectView: null, devicesLoaded: true, readyDevicesCount: 0, storageUnavailable: true })).toBe(CONNECT_VIEWS.StorageUnavailable);
+    expect(resolveConnectView({ rawConnectView: CONNECT_VIEWS.DeviceSelect, devicesLoaded: true, readyDevicesCount: 0, storageUnavailable: true })).toBe(CONNECT_VIEWS.StorageUnavailable);
+  });
+
+  it('still waits for the first load', () => {
+    expect(resolveConnectView({ rawConnectView: null, devicesLoaded: false, readyDevicesCount: 0, storageUnavailable: true })).toBeNull();
+  });
+
+  it('still honors an active background view', () => {
+    expect(resolveConnectView({ rawConnectView: CONNECT_VIEWS.QrView, devicesLoaded: true, readyDevicesCount: 0, storageUnavailable: true })).toBe(CONNECT_VIEWS.QrView);
+  });
+
+  it('shows the usual views when the list was read', () => {
+    expect(resolveConnectView({ rawConnectView: null, devicesLoaded: true, readyDevicesCount: 0, storageUnavailable: false })).toBe(CONNECT_VIEWS.DeviceNew);
+    expect(resolveConnectView({ rawConnectView: null, devicesLoaded: true, readyDevicesCount: 2, storageUnavailable: false })).toBe(CONNECT_VIEWS.DeviceSelect);
+  });
+});

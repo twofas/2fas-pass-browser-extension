@@ -15,6 +15,8 @@ import updateDeviceUpdatedAt from './updateDeviceUpdatedAt';
 * @param {Object} [data={}] - The data to include in the notification.
 * The server queues the notification even when the push message fails (`queueOnPushError`);
 * the response then has `fcmStatus: 'failed'` and the mobile app fetches the request when opened.
+* A stored push token that cannot be decoded is reported and the notification is sent without it, as for a device
+* with no token (`fcmStatus: 'skipped'`).
 * @return {Promise<Object>} The response from the push notification service (`notificationId`, `fcmStatus`, `fcmError`).
 */
 const sendPush = async (device, data = {}) => {
@@ -58,9 +60,19 @@ const sendPush = async (device, data = {}) => {
   };
 
   if (device?.fcmToken && device?.fcmToken?.length > 0 && device?.platform && device?.platform?.length > 0) {
-    body.fcmToken = Base64ToString(device.fcmToken);
-    body.fcmTargetType = device.platform;
-    body.queueOnPushError = true;
+    let fcmToken = null;
+
+    try {
+      fcmToken = Base64ToString(device.fcmToken);
+    } catch (e) {
+      await CatchError(new TwoFasError(TwoFasError.internalErrors.fetchSendPush, { event: e, additional: { func: 'sendPush - fcmToken decode' } }));
+    }
+
+    if (fcmToken) {
+      body.fcmToken = fcmToken;
+      body.fcmTargetType = device.platform;
+      body.queueOnPushError = true;
+    }
   }
 
   let response;

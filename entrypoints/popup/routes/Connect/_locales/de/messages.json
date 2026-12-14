@@ -66,5 +66,13 @@
   "connect_device_new_connect_button": {
     "message": "Verbinde dein Gerät",
     "description": "Button text to initiate device connection via QR code"
+  },
+  "connect_storage_unavailable_header": {
+    "message": "Erweiterungsdaten sind nicht verfügbar",
+    "description": "Header of the notice shown in the Connect view when the saved device list cannot be read from the browser storage"
+  },
+  "connect_storage_unavailable_description": {
+    "message": "Der Browser konnte die Daten der Erweiterung nicht lesen. Deaktiviere und aktiviere die Erweiterung in den Browser-Einstellungen. Wenn das nicht hilft, starte den Browser neu und prüfe den freien Speicherplatz.",
+    "description": "Description of the notice shown in the Connect view when the saved device list cannot be read, with steps the user can take"
   }
 }
