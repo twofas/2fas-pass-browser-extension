@@ -14,6 +14,7 @@ import InfoIcon from '@/assets/popup-window/info.svg?react';
 import DeviceQrIcon from '@/assets/popup-window/device-qr.svg?react';
 import QR from './components/QR';
 import DeviceNew from './components/DeviceNew';
+import StorageUnavailable from './components/StorageUnavailable';
 import DeviceIcon from './components/DeviceIcon';
 import DevicesPagination from './components/DevicesPagination';
 import { getReadyDevices, renderQrFromData, resolveConnectView } from './functions';
@@ -45,6 +46,7 @@ function Connect (props) {
   const [qrCode, setQrCode] = useState(null);
   const [readyDevices, setReadyDevices] = useState([]);
   const [devicesLoaded, setDevicesLoaded] = useState(false);
+  const [storageUnavailable, setStorageUnavailable] = useState(false);
   const [sliderMounted, setSliderMounted] = useState(false);
   const [livenessLost, setLivenessLost] = useState(false);
   const sliderRef = useRef(null);
@@ -59,7 +61,7 @@ function Connect (props) {
   // null so no section shows yet (avoids flashing the empty DeviceNew/QR screen before the
   // user's saved devices appear). An active background view is honored immediately, and once
   // the list has loaded the view never collapses to blank — see resolveConnectView.
-  const connectView = resolveConnectView({ rawConnectView, devicesLoaded, readyDevicesCount: readyDevices.length });
+  const connectView = resolveConnectView({ rawConnectView, devicesLoaded, readyDevicesCount: readyDevices.length, storageUnavailable });
   const connectingLoader = bgState?.progress ?? 264;
   const deviceName = bgState?.deviceName || null;
   const socketError = (bgState?.socketError || false) || livenessLost;
@@ -69,14 +71,18 @@ function Connect (props) {
     try {
       const devices = await getReadyDevices();
       setReadyDevices(devices);
+      setStorageUnavailable(false);
       return devices;
-    } catch {
+    } catch (e) {
+      // The saved devices are unknown, not absent: show the storage notice instead of
+      // the "connect a new device" screen.
       setReadyDevices([]);
+      setStorageUnavailable(true);
+      CatchError(e);
       return [];
     } finally {
       // Always mark the list as loaded — even on a storage read failure — so the view
-      // resolution never stays stuck on null (a permanently blank Connect screen). On
-      // error it falls back to an empty list, i.e. the DeviceNew screen.
+      // resolution never stays stuck on null (a permanently blank Connect screen).
       setDevicesLoaded(true);
     }
   }, []);
@@ -501,9 +507,9 @@ function Connect (props) {
           variants={viewVariants}
           initial="hidden"
           transition={{ duration: 0.2, type: 'tween', ease: 'easeOut' }}
-          animate={connectView === CONNECT_VIEWS.DeviceNew ? 'visible' : 'hidden'}
+          animate={connectView === CONNECT_VIEWS.DeviceNew || connectView === CONNECT_VIEWS.StorageUnavailable ? 'visible' : 'hidden'}
         >
-          <DeviceNew onConnect={switchToQrView} />
+          {connectView === CONNECT_VIEWS.StorageUnavailable ? <StorageUnavailable onRetry={loadReadyDevices} /> : <DeviceNew onConnect={switchToQrView} />}
         </m.section>
 
         {/* Progress */}

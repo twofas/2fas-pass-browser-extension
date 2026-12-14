@@ -64,7 +64,8 @@ vi.mock('@/partials/functions', async () => {
   };
 });
 
-import { startConnectPush } from './wsManager.js';
+import generateEphemeralKeys from './connect/generateEphemeralKeys.js';
+import { startConnectPush, startConnectQR } from './wsManager.js';
 import { resetState } from './wsState.js';
 
 const DEVICE = { id: 'DEV-1', name: 'Pixel 8', sessionId: 'AAECAw==', scheme: 2 };
@@ -98,5 +99,42 @@ describe('startConnectPush — the socket cannot be opened', () => {
     const result = await startConnectPush(DEVICE.id);
 
     expect(result).toEqual({ status: 'error', message: 'error_general' });
+  });
+});
+
+describe('connecting while the browser storage fails', () => {
+  const storageError = () => new TwoFasError(TwoFasError.errors.generateEphemeralKeys, {
+    event: new Error('Invalid call to browser.storage.local.set(). Disk I/O error.')
+  });
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    resetState();
+    waitForOpenError = null;
+    await storage.setItem('local:devices', [DEVICE]);
+    vi.stubGlobal('navigator', { onLine: true });
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true })));
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('returns the storage message for a push connect', async () => {
+    generateEphemeralKeys.mockRejectedValueOnce(storageError());
+
+    expect(await startConnectPush(DEVICE.id)).toEqual({ status: 'error', message: 'error_storage_unavailable' });
+  });
+
+  it('returns the storage message for a QR connect', async () => {
+    generateEphemeralKeys.mockRejectedValueOnce(storageError());
+
+    expect(await startConnectQR()).toEqual({ status: 'error', message: 'error_storage_unavailable' });
+  });
+
+  it('keeps the general message when the keys fail for another reason', async () => {
+    generateEphemeralKeys.mockRejectedValueOnce(new TwoFasError(TwoFasError.errors.generateEphemeralKeys, { event: new TypeError('boom') }));
+
+    expect(await startConnectQR()).toEqual({ status: 'error', message: 'error_general' });
   });
 });

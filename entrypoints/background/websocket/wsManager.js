@@ -10,6 +10,7 @@ import generateEphemeralKeys from './connect/generateEphemeralKeys.js';
 import generateSessionID from './connect/generateSessionID.js';
 import calculateConnectSignature from './connect/calculateConnectSignature.js';
 import generateQRData from './connect/generateQRData.js';
+import getGeneralErrorKey from '@/partials/functions/getGeneralErrorKey.js';
 import calculateFetchSignature from './fetch/calculateFetchSignature.js';
 import { getCurrentDevice, sendPush, getNTPTime, networkTest, deletePush } from '@/partials/functions';
 import { PULL_REQUEST_TYPES, SOCKET_PATHS, CONNECT_VIEWS } from '@/constants';
@@ -110,7 +111,7 @@ const startConnectQR = async () => {
   } catch (e) {
     resetState();
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   let sessionID, signature, qrData;
@@ -122,7 +123,7 @@ const startConnectQR = async () => {
   } catch (e) {
     resetState();
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   wsState.qrData = qrData;
@@ -183,7 +184,7 @@ const startConnectPush = async deviceId => {
     resetState();
     wsNotify('stateChange', { active: false });
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   device.uuid = wsState._ephemeralData.uuid;
@@ -199,7 +200,7 @@ const startConnectPush = async deviceId => {
     resetState();
     wsNotify('stateChange', { active: false });
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   wsState._socketData = {
@@ -270,6 +271,12 @@ const startFetch = async (fetchAction, fetchData, from) => {
   wsState.fetchAction = fetchAction;
   wsState.fetchLocationState = { action: fetchAction, data: fetchData, from };
 
+  // A cancel, a lock or a closed socket resets the state while this function waits for the
+  // device, the socket or the push request. Once that happens this run no longer owns the
+  // state: it must stop without reporting an error and without touching a newer action.
+  const locationState = wsState.fetchLocationState;
+  const isSuperseded = () => wsState.fetchLocationState !== locationState;
+
   if (from === 'savePrompt') {
     noteSavePromptRequestStart();
   }
@@ -287,6 +294,10 @@ const startFetch = async (fetchAction, fetchData, from) => {
   try {
     device = await getCurrentDevice(fetchData?.deviceId || null);
 
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     if (!device?.sessionId || !device?.id || !device?.uuid) {
       wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
       wsState.fetchErrorText = getMessage('error_general');
@@ -301,11 +312,19 @@ const startFetch = async (fetchAction, fetchData, from) => {
     timestamp = timestampValue.toString();
     sigPush = await calculateFetchSignature(sessionId, device?.id, device?.uuid, timestamp);
   } catch (e) {
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
-    wsState.fetchErrorText = getMessage('error_general');
+    wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));
     await CatchError(e);
     wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchErrorText: wsState.fetchErrorText });
     return { status: 'ok', state: getPublicState() };
+  }
+
+  if (isSuperseded()) {
+    return { status: 'cancelled' };
   }
 
   wsState._socketData = {
@@ -315,6 +334,10 @@ const startFetch = async (fetchAction, fetchData, from) => {
   };
 
   const socket = await createSocket(sessionId, bgFetchOnMessage, bgFetchOnClose, wsState._socketData);
+
+  if (isSuperseded()) {
+    return { status: 'cancelled' };
+  }
 
   if (!socket) {
     wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
@@ -337,15 +360,34 @@ const startFetch = async (fetchAction, fetchData, from) => {
   try {
     await socket.waitForOpen();
   } catch (e) {
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     wsState.fetchState = 1; // FETCH_STATE.CONNECTION_ERROR
-    wsState.fetchErrorText = getMessage('error_general');
+    wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));
     await CatchError(e);
     wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchErrorText: wsState.fetchErrorText });
     return { status: 'ok', state: getPublicState() };
   }
 
   try {
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     const json = await sendPush(device, { timestamp, sigPush, messageType: 'be_request' });
+
+    if (isSuperseded()) {
+      if (json?.notificationId) {
+        try {
+          await deletePush(device.id, json.notificationId);
+        } catch { }
+      }
+
+      return { status: 'cancelled' };
+    }
+
     wsState.fetchLocationState.data = wsState.fetchLocationState.data || {};
     wsState.fetchLocationState.data.notificationId = json?.notificationId;
     wsState.fetchLocationState.notificationId = json?.notificationId;
@@ -375,9 +417,13 @@ const startFetch = async (fetchAction, fetchData, from) => {
       wsNotify('stateChange', { openAppRequired: true });
     }
   } catch (e) {
+    if (isSuperseded()) {
+      return { status: 'cancelled' };
+    }
+
     cancelCurrentAction();
     wsState.fetchState = 1;
-    wsState.fetchErrorText = getMessage('error_general');
+    wsState.fetchErrorText = getMessage(getGeneralErrorKey(e));
     await CatchError(e);
     wsNotify('stateChange', { active: true, fetchState: wsState.fetchState, fetchErrorText: wsState.fetchErrorText });
     return { status: 'ok', state: getPublicState() };
@@ -434,7 +480,7 @@ const reloadConnectQR = async () => {
   } catch (e) {
     resetState();
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   let sessionID, signature, qrData;
@@ -446,7 +492,7 @@ const reloadConnectQR = async () => {
   } catch (e) {
     resetState();
     await CatchError(e);
-    return { status: 'error', message: getMessage('error_general') };
+    return { status: 'error', message: getMessage(getGeneralErrorKey(e)) };
   }
 
   wsState.qrData = qrData;

@@ -78,5 +78,9 @@
   "error_error_message_copy_failed": {
     "message": "Fehler beim Kopieren der Fehlermeldung in die Zwischenablage.",
     "description": "Error message displayed when copying the error message to the clipboard fails"
+  },
+  "error_storage_unavailable": {
+    "message": "Der Browser konnte die Daten der Erweiterung nicht lesen oder speichern. Deaktiviere und aktiviere die Erweiterung in den Browser-Einstellungen und versuche es dann erneut.",
+    "description": "Error message displayed when the browser cannot read or save the extension data (storage failure)"
   }
 }
