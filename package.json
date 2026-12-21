@@ -71,7 +71,6 @@
     "universal-base64url": "^1.1.0",
     "uuid": "^14.0.3",
     "vite-plugin-svgr": "^5.2.0",
-    "xss": "^1.0.17",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

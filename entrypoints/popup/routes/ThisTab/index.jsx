@@ -13,8 +13,6 @@ import getDomainFromTab from './functions/getDomainFromTab';
 import onMessage from './events/onMessage';
 import URIMatcher from '@/partials/URIMatcher';
 import getItems from '@/partials/sessionStorage/getItems';
-import { filterXSS } from 'xss';
-import sanitizeObject from '@/partials/functions/sanitizeObject';
 import getDomainFromMessage from './functions/getDomainFromMessage';
 import isItemsCorrect from './functions/isItemsCorrect';
 import usePopupState from '../../store/popupState/usePopupState';
@@ -507,14 +505,11 @@ function ThisTab (props) {
       fetchTags()
     ]);
 
-    const sanitizedDomain = filterXSS(domainData.domain);
-    const sanitizedUrl = filterXSS(domainData.url);
-
-    setDomain(sanitizedDomain);
-    setUrl(sanitizedUrl);
+    setDomain(domainData.domain);
+    setUrl(domainData.url);
     setItems(fetchedItems);
 
-    return { url: sanitizedUrl, items: fetchedItems, tags: fetchedTags };
+    return { url: domainData.url, items: fetchedItems, tags: fetchedTags };
   }, [fetchTags]);
 
   const getMatchingLogins = useCallback(async (logins, domain) => {
@@ -524,7 +519,7 @@ function ThisTab (props) {
       matchingLogins = URIMatcher.getMatchedAccounts(logins, domain);
     } catch {}
 
-    setMatchingLogins(sanitizeObject(matchingLogins));
+    setMatchingLogins(matchingLogins);
     setLoading(false);
   }, []);
 

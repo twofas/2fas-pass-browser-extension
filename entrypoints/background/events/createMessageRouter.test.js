@@ -151,3 +151,31 @@ describe('createMessageRouter — extension reset', () => {
     expect(openInstallPage).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('createMessageRouter — WebSocket requests are for extension pages only', () => {
+  const request = { action: REQUEST_ACTIONS.WS_FETCH, target: REQUEST_TARGETS.BACKGROUND_WS, fetchAction: 'deleteData', fetchData: {}, from: 'details' };
+
+  it('ignores a WebSocket request sent by a content script', async () => {
+    const migrations = { state: false };
+    await initializeStorage(migrations);
+    const sendResponse = vi.fn();
+
+    const keepsChannelOpen = createRouter(migrations)(request, { id: browser.runtime.id, url: 'https://example.com/login', tab: { id: 7 }, frameId: 0 }, sendResponse);
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    expect(keepsChannelOpen).toBe(false);
+    expect(onWsMessage).not.toHaveBeenCalled();
+    expect(sendResponse).not.toHaveBeenCalled();
+  });
+
+  it('handles a WebSocket request sent by the popup', async () => {
+    const migrations = { state: false };
+    await initializeStorage(migrations);
+
+    const keepsChannelOpen = createRouter(migrations)(request, { id: browser.runtime.id, url: browser.runtime.getURL('/popup.html') }, vi.fn());
+
+    expect(keepsChannelOpen).toBe(true);
+    await vi.waitFor(() => expect(onWsMessage).toHaveBeenCalledTimes(1));
+  });
+});
+

@@ -83,6 +83,15 @@ const deferred = () => {
 */
 const renderView = () => render(createElement(MemoryRouter, { initialEntries: ['/add-new/Login'] }, createElement(LoginAddNewView)));
 
+/**
+* Renders the Login AddNew view as reached with a navigation state.
+* @param {Object} state - The navigation state.
+* @return {Object} The render result.
+*/
+const renderViewWithState = state => render(createElement(MemoryRouter, { initialEntries: [{ pathname: '/add-new/Login', state }] }, createElement(LoginAddNewView)));
+
+const HTML_LOOKING_VALUES = ['aB3>x', 'aB3<x', 'x<y>z&"\'', 'a<!--b', '<script>1</script>', '&lt;&gt;&amp;'];
+
 const urlInput = () => document.getElementById('add-new-url');
 
 describe('LoginAddNewView — page data does not block the form', () => {
@@ -200,3 +209,101 @@ describe('LoginAddNewView — page data does not block the form', () => {
     expect(getDomainInfo).not.toHaveBeenCalled();
   });
 });
+
+describe('LoginAddNewView — values are kept exactly, never HTML-escaped', () => {
+  beforeEach(() => {
+    storeData = {};
+    setData.mockClear();
+    getLastActiveTab.mockReset();
+    getDomainInfo.mockReset();
+    getLastActiveTab.mockReturnValue(new Promise(() => {}));
+    getDomainInfo.mockReturnValue(new Promise(() => {}));
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it.each(HTML_LOOKING_VALUES)('keeps the generated password %s', async generatedPassword => {
+    storeData = { onMobile: false };
+
+    renderViewWithState({ from: 'passwordGenerator', generatedPassword });
+
+    await screen.findByText('add_new_header_login');
+    expect(storeData.s_password).toBe(generatedPassword);
+    expect(document.getElementById('s_password').value).toBe(generatedPassword);
+  });
+
+  it.each(HTML_LOOKING_VALUES)('keeps the typed password, username and URL %s after returning from the fetch view', async value => {
+    renderViewWithState({ from: 'fetch', data: { onMobile: false, s_password: value, username: value, url: `https://example.com/#${value}` } });
+
+    await screen.findByText('add_new_header_login');
+    expect(storeData.s_password).toBe(value);
+    expect(storeData.username).toBe(value);
+    expect(storeData.url).toBe(`https://example.com/#${value}`);
+    expect(document.getElementById('s_password').value).toBe(value);
+    expect(document.getElementById('username').value).toBe(value);
+  });
+
+  it.each(HTML_LOOKING_VALUES)('keeps the password, username and URL %s restored from the store', async value => {
+    storeData = { onMobile: false, s_password: value, username: value, url: `https://example.com/#${value}` };
+
+    renderView();
+
+    await screen.findByText('add_new_header_login');
+    expect(storeData.s_password).toBe(value);
+    expect(storeData.username).toBe(value);
+    expect(storeData.url).toBe(`https://example.com/#${value}`);
+  });
+
+  it('keeps the URL of the active tab exactly', async () => {
+    getLastActiveTab.mockResolvedValue({ id: 42, url: 'https://example.com/#a<b>c' });
+
+    renderView();
+
+    await waitFor(() => expect(urlInput()?.value).toBe('https://example.com/#a<b>c'));
+  });
+});
+
+describe('LoginAddNewView — password rules read from the page', () => {
+  beforeEach(() => {
+    storeData = {};
+    setData.mockClear();
+    getLastActiveTab.mockReset();
+    getDomainInfo.mockReset();
+    getLastActiveTab.mockResolvedValue(TAB);
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('keeps the pattern exactly', async () => {
+    getDomainInfo.mockResolvedValue({ minLength: '8', maxLength: '64', pattern: '(?<a>[<>&])+' });
+
+    renderView();
+
+    await waitFor(() => expect(storeData.pattern).toBe('(?<a>[<>&])+'));
+  });
+
+  it.each(['abc', '<b>8</b>', '8px', '-1', '1.5', '', ' ', '999999999999'])('ignores the length %s, which is not a whole number', async length => {
+    getDomainInfo.mockResolvedValue({ minLength: length, maxLength: length, pattern: 'marker' });
+
+    renderView();
+
+    await waitFor(() => expect(storeData.pattern).toBe('marker'));
+    expect(storeData.minLength).toBeUndefined();
+    expect(storeData.maxLength).toBeUndefined();
+  });
+
+  it('takes a length given as a number or with spaces around it', async () => {
+    getDomainInfo.mockResolvedValue({ minLength: 8, maxLength: ' 64 ', pattern: 'marker' });
+
+    renderView();
+
+    await waitFor(() => expect(storeData.pattern).toBe('marker'));
+    expect(storeData.minLength).toBe('8');
+    expect(storeData.maxLength).toBe('64');
+  });
+});
+
