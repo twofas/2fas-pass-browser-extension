@@ -19,7 +19,7 @@ vi.mock('../utils', () => ({
 }));
 
 vi.mock('./isTabIsPopupWindow', () => ({ default: vi.fn(async () => false) }));
-vi.mock('../contextMenu/updateNoAccountItem', () => ({ default: vi.fn(async () => {}) }));
+vi.mock('../contextMenu/updateNoAccountItem', () => ({ default: vi.fn(async () => {}), hideNoAccountItem: vi.fn(async () => {}) }));
 vi.mock('@/partials/contentScript/checkPromptCS', () => ({ default: vi.fn(async () => {}) }));
 vi.mock('@/partials/sessionStorage/getItems', () => ({ default: vi.fn(async () => []) }));
 vi.mock('@/partials/sessionStorage/configured/getConfiguredBoolean', () => ({ default: vi.fn(async () => true) }));
@@ -28,6 +28,7 @@ import onTabActivated from './onTabActivated.js';
 import checkPromptCS from '@/partials/contentScript/checkPromptCS';
 import isTabIsPopupWindow from './isTabIsPopupWindow';
 import getConfiguredBoolean from '@/partials/sessionStorage/configured/getConfiguredBoolean';
+import updateNoAccountItem, { hideNoAccountItem } from '../contextMenu/updateNoAccountItem';
 
 const mockTab = tab => {
   vi.spyOn(browser.tabs, 'get').mockResolvedValue({ id: 42, active: true, status: 'complete', url: 'https://example.com/login', ...tab });
@@ -97,5 +98,33 @@ describe('onTabActivated — prompt.js for tabs loaded in the background', () =>
     checkPromptCS.mockRejectedValueOnce(new Error('injection failed'));
 
     await expect(onTabActivated({ tabId: 42 })).resolves.toBe(true);
+  });
+});
+
+describe('onTabActivated — the "no accounts" context menu item', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('hides the item when the activated tab does not reveal its url', async () => {
+    mockTab({ url: undefined });
+
+    await onTabActivated({ tabId: 42 });
+
+    expect(hideNoAccountItem).toHaveBeenCalledTimes(1);
+    expect(updateNoAccountItem).not.toHaveBeenCalled();
+  });
+
+  it('computes the item for a tab with a known url', async () => {
+    mockTab();
+
+    await onTabActivated({ tabId: 42 });
+
+    expect(updateNoAccountItem).toHaveBeenCalledWith(42, []);
+    expect(hideNoAccountItem).not.toHaveBeenCalled();
   });
 });

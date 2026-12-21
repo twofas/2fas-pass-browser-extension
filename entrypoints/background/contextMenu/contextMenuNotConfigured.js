@@ -5,23 +5,12 @@
 // See LICENSE file for full terms
 
 /**
-* Function to handle the context menu when browser extension is not configured.
+* Function to build the context menu of a browser extension that is not configured. Call it only through
+* initContextMenu, which runs the builds one at a time.
 * @async
-* @return {Boolean} Returns true if the context menu is created successfully, otherwise returns false.
+* @return {Promise<boolean>} True if the context menu item is created successfully, otherwise false.
 */
 const contextMenuNotConfigured = async () => {
-  let contextMenuSetting;
-
-  try {
-    contextMenuSetting = await storage.getItem('local:contextMenu');
-  } catch (e) {
-    await CatchError(e);
-  }
-
-  if (contextMenuSetting === false) {
-    return false;
-  }
-
   await browser.contextMenus.removeAll();
 
   try {

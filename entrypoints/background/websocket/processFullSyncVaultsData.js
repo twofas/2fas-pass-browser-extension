@@ -4,6 +4,7 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
+import { clearContextMenu } from '../contextMenu/contextMenuQueue';
 import generateEncryptionAESKey from './utils/generateEncryptionAESKey';
 import saveVaults from './utils/saveVaults';
 import decompress from '@/partials/gzip/decompress';
@@ -83,7 +84,7 @@ const processFullSyncVaultsData = async (checksum, chunksData, encryptionDataKey
     await browser.alarms.clearAll();
 
     // Remove any existing context menu items
-    await browser.contextMenus.removeAll();
+    await clearContextMenu();
 
     // Clear popup state — stale item data must not survive sync
     const popupStateKey = await getKey('popup_state');

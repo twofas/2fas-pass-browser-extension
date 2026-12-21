@@ -4,57 +4,36 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
-import getLastActiveTab from '@/partials/functions/getLastActiveTab';
 import setBadgeIcon from './setBadgeIcon';
 import setBadgeText from './setBadgeText';
-import getAllTabsIds from '../../tabs/getAllTabsIds';
 
-/** 
-* Function to update the browser badge based on the last active tab's URL.
+/**
+* Function to update the browser badge: the icon on every tab and the number of matching logins on the active tab
+* of every window. A tab in the background gets its number when it is activated (onTabActivated).
 * @async
-* @param {Array} services - Optional array of services to use for badge updates.
+* @param {boolean} configured - Indicates whether the extension is configured (unlocked).
+* @param {Array|null} services - The items to count; an empty vault clears the numbers.
 * @return {Promise<void>} A promise that resolves when the badge is updated.
 */
-const updateBadge = async (configured, services = null, tabId = null) => {
+const updateBadge = async (configured, services = null) => {
   if (typeof configured !== 'boolean') {
     throw new Error('Configured must be a boolean value');
   }
 
-  const tabsIds = await getAllTabsIds().catch(() => []);
-
-  if (!tabId) {
-    let tab;
-
-    try {
-      tab = await getLastActiveTab();
-      tabId = tab?.id;
-    } catch {}
-  }
+  const tabs = await browser.tabs.query({}).catch(() => []);
 
   await setBadgeIcon(configured).catch(() => {});
+  await Promise.all(tabs.map(tab => setBadgeIcon(configured, tab.id).catch(() => {})));
 
-  if (tabsIds.length > 0) {
-    await Promise.all(tabsIds.map(id => setBadgeIcon(configured, id).catch(() => {})));
+  if (!configured) {
+    await Promise.all(tabs.map(tab => setBadgeText(false, [], null, tab.id).catch(() => {})));
+    return;
   }
 
-  if (configured) {
-    if (!services || services.length === 0) {
-      throw new Error('Services must be provided when configured is true');
-    }
+  const items = Array.isArray(services) ? services : [];
+  const activeTabs = tabs.filter(tab => tab.active && typeof tab.id === 'number');
 
-    let tabUrl = '';
-
-    try {
-      const tab = await browser.tabs.get(tabId);
-      tabUrl = tab?.url || '';
-    } catch {}
-
-    if (tabId) {
-      await setBadgeText(true, services, tabUrl, tabId).catch(() => {});
-    }
-  } else {
-    await Promise.all(tabsIds.map(id => setBadgeText(false, [], null, id).catch(() => {})));
-  }
+  await Promise.all(activeTabs.map(tab => setBadgeText(true, items, tab.url || '', tab.id).catch(() => {})));
 };
 
 export default updateBadge;
