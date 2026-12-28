@@ -54,13 +54,7 @@ const onStorageChange = async (change, areaName, migrations) => {
     case 'local': {
       try {
         if (change.contextMenu) {
-          const contextMenu = change.contextMenu.newValue;
-
-          if (contextMenu === false) {
-            await browser.contextMenus.removeAll();
-          } else {
-            await initContextMenu();
-          }
+          await initContextMenu();
         }
 
         if (change.lang) {

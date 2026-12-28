@@ -11,6 +11,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Form, Field } from 'react-final-form';
 import copyValue from '@/partials/functions/copyValue';
+import generatePassword, { PASSWORD_LENGTH } from './functions/generatePassword';
 import NavigationButton from '@/entrypoints/popup/components/NavigationButton';
 import PasswordInput from '@/entrypoints/popup/components/PasswordInput';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
@@ -20,7 +21,7 @@ import useScrollPosition from '../../hooks/useScrollPosition';
 import { useI18n } from '@/partials/context/I18nContext';
 
 const PASSWORD_GENERATOR_DEFAULTS = {
-  characters: 16,
+  characters: PASSWORD_LENGTH.default,
   includeUppercase: true,
   includeNumbers: true,
   includeSpecialChars: true
@@ -46,59 +47,6 @@ function PasswordGenerator (props) {
 
   useScrollPosition(scrollableRef);
 
-  const generatePassword = (length, useUppercase, useNumbers, useSpecialChars) => {
-    const lowercase = 'abcdefghijklmnopqrstuvwxyz';
-    const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const numbers = '0123456789';
-    const specialChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
-
-    const shouldUseUppercase = useUppercase !== undefined ? useUppercase : true;
-    const shouldUseNumbers = useNumbers !== undefined ? useNumbers : true;
-    const shouldUseSpecialChars = useSpecialChars !== undefined ? useSpecialChars : true;
-
-    let charset = lowercase;
-    let password = '';
-    const requiredChars = [];
-
-    const randomIndexLowecase = Math.floor(Math.random() * lowercase.length);
-    requiredChars.push(lowercase.charAt(randomIndexLowecase));
-
-    if (shouldUseUppercase) {
-      charset += uppercase;
-      const randomIndex = Math.floor(Math.random() * uppercase.length);
-      requiredChars.push(uppercase.charAt(randomIndex));
-    }
-
-    if (shouldUseNumbers) {
-      charset += numbers;
-      const randomIndex = Math.floor(Math.random() * numbers.length);
-      requiredChars.push(numbers.charAt(randomIndex));
-    }
-
-    if (shouldUseSpecialChars) {
-      charset += specialChars;
-      const randomIndex = Math.floor(Math.random() * specialChars.length);
-      requiredChars.push(specialChars.charAt(randomIndex));
-    }
-
-    length = length !== undefined ? length : 16;
-    const remainingLength = length - requiredChars.length;
-
-    for (let i = 0; i < remainingLength; i++) {
-      const randomIndex = Math.floor(Math.random() * charset.length);
-      password += charset.charAt(randomIndex);
-    }
-
-    const allChars = password.split('').concat(requiredChars);
-
-    for (let i = allChars.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [allChars[i], allChars[j]] = [allChars[j], allChars[i]];
-    }
-
-    return allChars.join('');
-  };
-
   const regeneratePassword = (form, chars, uppercase, numbers, special) => {
     const length = chars !== undefined ? chars : data.characters;
     const useUppercase = uppercase !== undefined ? uppercase : data.includeUppercase;
@@ -112,7 +60,12 @@ function PasswordGenerator (props) {
       useSpecial
     });
 
-    let newPassword = generatePassword(length, useUppercase, useNumbers, useSpecial);
+    let newPassword = generatePassword({
+      length,
+      includeUppercase: useUppercase,
+      includeNumbers: useNumbers,
+      includeSpecialChars: useSpecial
+    });
 
     initialPasswordRef.current = newPassword;
     setData('password', newPassword);
@@ -122,12 +75,12 @@ function PasswordGenerator (props) {
   };
 
   if (!initialPasswordRef.current && !data.password) {
-    initialPasswordRef.current = generatePassword(
-      data.characters,
-      data.includeUppercase,
-      data.includeNumbers,
-      data.includeSpecialChars
-    );
+    initialPasswordRef.current = generatePassword({
+      length: data.characters,
+      includeUppercase: data.includeUppercase,
+      includeNumbers: data.includeNumbers,
+      includeSpecialChars: data.includeSpecialChars
+    });
   }
 
   useEffect(function hydrateGeneratorFromNavigationState() {

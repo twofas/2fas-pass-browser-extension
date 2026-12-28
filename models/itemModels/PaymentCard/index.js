@@ -4,6 +4,7 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
+import contextMenuTitle from '@/partials/functions/contextMenuTitle';
 import Item from '@/models/itemModels/Item';
 import { PAYMENT_CARD_CLIPBOARD_FIELD_TYPES } from '@/constants/clipboardFieldTypes';
 
@@ -193,7 +194,7 @@ export default class PaymentCard extends Item {
       return {
         id: `2fas-pass-autofill-${this.deviceId}|${this.vaultId}|${this.id}`,
         enabled: true,
-        title: `${getMessage('autofill')} ${this.content.name}`,
+        title: contextMenuTitle(`${getMessage('autofill')} ${this.content.name}`),
         type: 'normal',
         visible: true,
         parentId: '2fas-pass-payment-cards',
@@ -208,7 +209,7 @@ export default class PaymentCard extends Item {
       return {
         id: `2fas-pass-fetch-${this.deviceId}|${this.vaultId}|${this.id}|${this.contentType}`,
         enabled: true,
-        title: `${getMessage('fetch')} ${this.content.name}...`,
+        title: contextMenuTitle(`${getMessage('fetch')} ${this.content.name}...`),
         type: 'normal',
         visible: true,
         parentId: '2fas-pass-payment-cards',

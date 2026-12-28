@@ -4,8 +4,10 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
+import isWebUrl from './isWebUrl';
+
 /** 
-* Function handling clicks on links with target="_blank" in Safari.
+* Function handling clicks on links with target="_blank" in Safari. Only web addresses (http, https) are opened.
 * @param {MouseEvent} e - The mouse event object.
 * @return {Promise<void>} A promise that resolves when the link is opened.
 */
@@ -40,6 +42,10 @@ const safariBlankLinks = e => {
 
   e.preventDefault();
   e.stopPropagation();
+
+  if (!isWebUrl(href)) {
+    return;
+  }
 
   return browser.tabs.create({ url: href });
 };

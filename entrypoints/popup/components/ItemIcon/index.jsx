@@ -6,6 +6,7 @@
 
 import S from './styles/ItemIcon.module.scss';
 import { getDomain } from '@/partials/functions';
+import getCustomIconUrl from '@/partials/functions/getCustomIconUrl';
 import { HEX_REGEX } from '@/constants';
 import { parseDomain, ParseResultType } from 'parse-domain';
 import visaLight from '@/assets/popup-window/payment-cards/visa_light.svg';
@@ -71,7 +72,9 @@ function LoginIcon ({ item }) {
       return { type: 'favicon', url: `${import.meta.env.VITE_ICON_API_URL}/${iconDomain}/favicon.png` };
     }
 
-    return { type: 'custom', url: item?.content?.customImageUrl };
+    const customIconUrl = getCustomIconUrl(item?.content?.customImageUrl);
+
+    return customIconUrl ? { type: 'custom', url: customIconUrl } : { type: 'label' };
   }, [item?.content?.iconType, item?.content?.iconUriIndex, item?.content?.uris, item?.content?.customImageUrl]);
 
   if (faviconError || iconData.type === 'label') {

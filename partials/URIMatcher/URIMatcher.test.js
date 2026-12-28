@@ -734,15 +734,15 @@ describe('URIMatcher', () => {
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://login.shop.domain.co.uk/path', matcher: URIMatcher.M_DOMAIN_TYPE }), ['*://domain.co.uk/', '*://domain.co.uk/*', '*://*.domain.co.uk/', '*://*.domain.co.uk/*']);
 
       // HOST
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://www.domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'www.domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'sd.domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://sd.domain.com/', '*://sd.domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com:8123', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com:8123/', '*://domain.com:8123/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com:8123/path', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com:8123/', '*://domain.com:8123/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com:443', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://domain.com:80', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://www.domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*', '*://www.domain.com/', '*://www.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*', '*://www.domain.com/', '*://www.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'www.domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*', '*://www.domain.com/', '*://www.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'sd.domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://sd.domain.com/', '*://sd.domain.com/*', '*://www.sd.domain.com/', '*://www.sd.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'domain.com', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*', '*://www.domain.com/', '*://www.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com:8123', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com:8123/', '*://domain.com:8123/*', '*://www.domain.com:8123/', '*://www.domain.com:8123/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com:8123/path', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com:8123/', '*://domain.com:8123/*', '*://www.domain.com:8123/', '*://www.domain.com:8123/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com:443', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*', '*://www.domain.com/', '*://www.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://domain.com:80', matcher: URIMatcher.M_HOST_TYPE }), ['*://domain.com/', '*://domain.com/*', '*://www.domain.com/', '*://www.domain.com/*']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '10.10.10.10', matcher: URIMatcher.M_HOST_TYPE }), ['http://10.10.10.10/', 'http://10.10.10.10/*']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '127.0.0.1', matcher: URIMatcher.M_HOST_TYPE }), ['http://127.0.0.1/', 'http://127.0.0.1/*']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '10.10.10.10:80', matcher: URIMatcher.M_HOST_TYPE }), ['http://10.10.10.10:80/', 'http://10.10.10.10:80/*']);
@@ -751,23 +751,23 @@ describe('URIMatcher', () => {
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://localhost', matcher: URIMatcher.M_HOST_TYPE }), ['http://localhost/', 'http://localhost/*']);
 
       // START_WITH
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://www.domain.com', matcher: URIMatcher.M_START_WITH_TYPE }), ['https://domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com', matcher: URIMatcher.M_START_WITH_TYPE }), ['https://domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'www.domain.com', matcher: URIMatcher.M_START_WITH_TYPE }), ['https://domain.com/*']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'domain.com', matcher: URIMatcher.M_START_WITH_TYPE }), ['https://domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://www.domain.com', matcher: URIMatcher.M_START_WITH_TYPE }), ['https://domain.com/*', 'https://www.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com', matcher: URIMatcher.M_START_WITH_TYPE }), ['https://domain.com/*', 'https://www.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'www.domain.com', matcher: URIMatcher.M_START_WITH_TYPE }), ['https://domain.com/*', 'https://www.domain.com/*']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'domain.com', matcher: URIMatcher.M_START_WITH_TYPE }), ['https://domain.com/*', 'https://www.domain.com/*']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '10.10.10.10', matcher: URIMatcher.M_START_WITH_TYPE }), ['http://10.10.10.10/*']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '10.10.10.10:80', matcher: URIMatcher.M_START_WITH_TYPE }), ['http://10.10.10.10:80/*']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://localhost', matcher: URIMatcher.M_START_WITH_TYPE }), ['http://localhost/*']);
 
       // EXACT
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://www.domain.com', matcher: URIMatcher.M_EXACT_TYPE }), ['https://domain.com/']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://www.domain.com', matcher: URIMatcher.M_EXACT_TYPE }), ['https://www.domain.com/']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'https://domain.com', matcher: URIMatcher.M_EXACT_TYPE }), ['https://domain.com/']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'www.domain.com', matcher: URIMatcher.M_EXACT_TYPE }), ['https://domain.com/']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'www.domain.com', matcher: URIMatcher.M_EXACT_TYPE }), ['https://www.domain.com/']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'domain.com', matcher: URIMatcher.M_EXACT_TYPE }), ['https://domain.com/']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '10.10.10.10', matcher: URIMatcher.M_EXACT_TYPE }), ['http://10.10.10.10/']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '10.10.10.10/test', matcher: URIMatcher.M_EXACT_TYPE }), ['http://10.10.10.10/test/']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '10.10.10.10/test', matcher: URIMatcher.M_EXACT_TYPE }), ['http://10.10.10.10/test', 'http://10.10.10.10/test/']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://localhost', matcher: URIMatcher.M_EXACT_TYPE }), ['http://localhost/']);
-      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://localhost/test', matcher: URIMatcher.M_EXACT_TYPE }), ['http://localhost/test/']);
+      assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://localhost/test', matcher: URIMatcher.M_EXACT_TYPE }), ['http://localhost/test', 'http://localhost/test/']);
     });
   });
 });

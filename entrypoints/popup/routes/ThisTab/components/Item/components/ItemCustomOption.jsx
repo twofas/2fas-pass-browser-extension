@@ -8,6 +8,7 @@ import { useI18n } from '@/partials/context/I18nContext';
 import { useQrDialog } from '@/entrypoints/popup/context/QrDialogContext';
 import handleUriCopyClick from '../functions/handleUriCopyClick';
 import handleUriClick from '../functions/handleUriClick';
+import isWebUrl from '@/partials/functions/isWebUrl';
 import handleForgetPassword from '../functions/handleForgetPassword';
 import ClearLink from '@/entrypoints/popup/components/ClearLink';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
@@ -103,17 +104,27 @@ const ItemCustomOption = option => {
     default: {
       return (
         <div className='react-select-dropdown__option uri'>
-          <a
-            href={option.data.value}
-            target='_blank'
-            rel='noreferrer noopener'
-            className='react-select-dropdown__option--uri'
-            title={option.data.value}
-            onClick={e => handleUriClick(e, option)}
-          >
-            <MoreUrlIcon />
-            <span>{option.data.label}</span>
-          </a>
+          {isWebUrl(option.data.value) ? (
+            <a
+              href={option.data.value}
+              target='_blank'
+              rel='noreferrer noopener'
+              className='react-select-dropdown__option--uri'
+              title={option.data.value}
+              onClick={e => handleUriClick(e, option)}
+            >
+              <MoreUrlIcon />
+              <span>{option.data.label}</span>
+            </a>
+          ) : (
+            <span
+              className='react-select-dropdown__option--uri'
+              title={option.data.value}
+            >
+              <MoreUrlIcon />
+              <span>{option.data.label}</span>
+            </span>
+          )}
           <button
             className={`react-select-dropdown__option--copy ${option.data.value === 'details' || option.data.value === 'uris:' ? 'hidden' : ''}`}
             onClick={() => handleUriCopyClick(option)}

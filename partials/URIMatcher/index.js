@@ -505,7 +505,37 @@ class URIMatcher {
     return response;
   }
 
+  /**
+  * Removes the port from a match pattern.
+  * @param {string} pattern - The match pattern.
+  * @return {string} The match pattern without a port.
+  */
+  static removePatternPort (pattern) {
+    return pattern.replace(/^([a-z*]+:\/\/(?:\[[^\]]*\]|[^/:]+)):\d+/i, '$1');
+  }
+
+  /**
+  * Generates the document URL patterns of a URI for the context menu of the current browser.
+  * @param {Object} uri - The URI object ({ text, matcher }).
+  * @return {string[]} The match patterns.
+  */
   static generateDocumentUrlPatterns (uri) {
+    const patterns = this.generateDocumentUrlPatternsWithPort(uri);
+
+    // Safari rejects a pattern with a port (the whole menu item is then refused) and matches hosts without it.
+    if (import.meta.env.BROWSER !== 'safari') {
+      return patterns;
+    }
+
+    return [...new Set(patterns.map(pattern => this.removePatternPort(pattern)))];
+  }
+
+  /**
+  * Generates the document URL patterns of a URI, keeping the port the URI carries.
+  * @param {Object} uri - The URI object ({ text, matcher }).
+  * @return {string[]} The match patterns.
+  */
+  static generateDocumentUrlPatternsWithPort (uri) {
     if (
       !uri ||
       typeof uri !== 'object' ||
@@ -531,6 +561,13 @@ class URIMatcher {
     const normalizedUrlWithoutWWW = this.ignoreWWW(normalizedUrl);
     const urlObj = new URL(normalizedUrlWithoutWWW);
     const parsedUrl = parseDomain(urlObj.hostname);
+    const isLocalHost = parsedUrl?.type === ParseResultType.Ip || parsedUrl?.hostname === 'localhost';
+    // The matchers ignore a leading www, so every pattern is built for the host with and without it.
+    const hosts = isLocalHost ? [urlObj.host] : [urlObj.host, `www.${urlObj.host}`];
+    const origins = hosts.map(host => `${urlObj.protocol}//${host}`);
+    const path = urlObj.pathname === '/' ? '' : urlObj.pathname;
+    // Safari matches a pattern against the path only, so a pattern with a query would never match there.
+    const query = import.meta.env.BROWSER === 'safari' ? '' : urlObj.search;
 
     switch (matcher) {
       case this.M_DOMAIN_TYPE: {
@@ -577,10 +614,7 @@ class URIMatcher {
           ];
         }
 
-        return [
-          `*://${urlObj.hostname}${urlObj.port ? `:${urlObj.port}` : ''}/`,
-          `*://${urlObj.hostname}${urlObj.port ? `:${urlObj.port}` : ''}/*`
-        ];
+        return hosts.flatMap(host => [`*://${host}/`, `*://${host}/*`]);
       }
 
       case this.M_START_WITH_TYPE: {
@@ -588,15 +622,26 @@ class URIMatcher {
           return [`http://${parsedUrl.hostname}${urlObj.port ? `:${urlObj.port}` : ''}/*`];
         }
 
-        return [`${normalizedUrlWithoutWWW}/*`];
+        if (!path && !query) {
+          return origins.map(origin => `${origin}/*`);
+        }
+
+        // A prefix matches the page itself, its sub-pages and every longer path, exactly like prefixMatch.
+        return origins.map(origin => `${origin}${path || '/'}${query}*`);
       }
 
       case this.M_EXACT_TYPE: {
-        if (parsedUrl?.type === ParseResultType.Ip) {
-          return [`http://${parsedUrl.hostname}${urlObj.port ? `:${urlObj.port}` : ''}${urlObj.pathname === '/' ? '/' : `${urlObj.pathname}/`}`];
+        // exactMatch compares the host as the user entered it, so www is neither removed nor added here.
+        const exactOrigin = parsedUrl?.type === ParseResultType.Ip
+          ? `http://${parsedUrl.hostname}${urlObj.port ? `:${urlObj.port}` : ''}`
+          : `${urlObj.protocol}//${new URL(normalizedUrl).host}`;
+
+        if (!path) {
+          return [`${exactOrigin}/${query}`];
         }
 
-        return [`${normalizedUrlWithoutWWW}/`];
+        // exactMatch ignores a trailing slash, so the page must match with and without it.
+        return [`${exactOrigin}${path}${query}`, `${exactOrigin}${path}/${query}`];
       }
 
       default: {

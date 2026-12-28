@@ -11,6 +11,16 @@ import onTabFocused from '../tabs/onTabFocused';
 import shouldHandleTabFocus from '../tabs/shouldHandleTabFocus';
 import handleCheckShareLinkSupport from './handleCheckShareLinkSupport';
 import getLocalKeyId from '../utils/getLocalKeyId';
+import isExtensionPageSender from '../utils/isExtensionPageSender';
+
+const EXTENSION_PAGE_ONLY_ACTIONS = /* @__PURE__ */ new Set([
+  REQUEST_ACTIONS.OPEN_BROWSER_PAGE,
+  REQUEST_ACTIONS.OPEN_POPUP_WINDOW_IN_NEW_WINDOW,
+  REQUEST_ACTIONS.RESET_EXTENSION,
+  REQUEST_ACTIONS.AUTOFILL_CARD_WITH_PERMISSION,
+  REQUEST_ACTIONS.AUTOFILL_WITH_PERMISSION,
+  REQUEST_ACTIONS.CLEAR_SAVE_PROMPT_STATE
+]);
 
 /** 
 * Function to handle messages sent to the background script.
@@ -32,6 +42,13 @@ const onMessage = (request, sender, sendResponse, migrations, savePromptActions,
         target: request.target,
         senderTabId: sender?.tab?.id
       });
+    }
+
+    if (EXTENSION_PAGE_ONLY_ACTIONS.has(request.action) && !isExtensionPageSender(sender)) {
+      logger.warn(LOGGER_CONSTANTS.CATEGORIES.USER_ACTION, 'BackgroundSW - popup-only action refused', { action: request.action });
+      sendResponse({ status: 'error', message: 'Sender not allowed' });
+
+      return false;
     }
 
     switch (request.action) {

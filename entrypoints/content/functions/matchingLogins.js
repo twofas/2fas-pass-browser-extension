@@ -7,6 +7,7 @@
 import { HEX_REGEX, selectors as S } from '@/constants';
 import { createElement, createSVGElement, createTextElement } from '@/partials/DOMElements';
 import getDomain from '@/partials/functions/getDomain';
+import getCustomIconUrl from '@/partials/functions/getCustomIconUrl';
 import logoSrc from '@/assets/logo.svg?raw';
 import logoSrcDark from '@/assets/logo-dark.svg?raw';
 import closeSrc from '@/assets/popup-window/cancel.svg?raw';
@@ -292,29 +293,33 @@ const matchingLogins = (request, sendResponse, container) => {
       }
     } else {
       // Custom
-      const customImageUrl = `https://custom-icon.2fas.com/?url=${item?.content?.customImageUrl}`;
+      const customImageUrl = getCustomIconUrl(item?.content?.customImageUrl);
 
-      itemIcon.classList.add('icon-image');
-
-      const iconImageBlur = createElement('img');
-      iconImageBlur.src = customImageUrl;
-      iconImageBlur.alt = item.content.name;
-      iconImageBlur.classList.add('icon-image-blur');
-      iconImageBlur.onload = () => { iconImageBlur.style.setProperty('opacity', '1', 'important'); };
-      itemIcon.appendChild(iconImageBlur);
-
-      const iconImage = createElement('img');
-      iconImage.src = customImageUrl;
-      iconImage.alt = item.content.name;
-      iconImage.onload = () => { iconImage.style.setProperty('opacity', '1', 'important'); };
-      itemIcon.appendChild(iconImage);
-
-      iconImage.onerror = () => {
-        itemIcon.removeChild(iconImageBlur);
-        itemIcon.removeChild(iconImage);
-        itemIcon.classList.remove('icon-image');
+      if (!customImageUrl) {
         generateLabel(item, itemIcon);
-      };
+      } else {
+        itemIcon.classList.add('icon-image');
+
+        const iconImageBlur = createElement('img');
+        iconImageBlur.src = customImageUrl;
+        iconImageBlur.alt = item.content.name;
+        iconImageBlur.classList.add('icon-image-blur');
+        iconImageBlur.onload = () => { iconImageBlur.style.setProperty('opacity', '1', 'important'); };
+        itemIcon.appendChild(iconImageBlur);
+
+        const iconImage = createElement('img');
+        iconImage.src = customImageUrl;
+        iconImage.alt = item.content.name;
+        iconImage.onload = () => { iconImage.style.setProperty('opacity', '1', 'important'); };
+        itemIcon.appendChild(iconImage);
+
+        iconImage.onerror = () => {
+          itemIcon.removeChild(iconImageBlur);
+          itemIcon.removeChild(iconImage);
+          itemIcon.classList.remove('icon-image');
+          generateLabel(item, itemIcon);
+        };
+      }
     }
 
     const itemAccount = createElement('span');
