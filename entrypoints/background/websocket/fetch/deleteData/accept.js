@@ -8,6 +8,7 @@ import sendPullRequestCompleted from '../sendPullRequestCompleted';
 import getItems from '@/partials/sessionStorage/getItems';
 import getItemsKeys from '@/partials/sessionStorage/getItemsKeys';
 import saveItems from '../../utils/saveItems';
+import enqueueVaultWrite from '@/partials/sessionStorage/vaultWriteQueue';
 
 /** 
 * Handles the deletion of an item.
@@ -17,26 +18,29 @@ import saveItems from '../../utils/saveItems';
 */
 const deleteDataAccept = async (state, messageId) => {
   try {
-    const [items, itemsKeys] = await Promise.all([
-      getItems(),
-      getItemsKeys(state.data.deviceId, state.data.vaultId)
-    ]);
+    // One writer at a time: the items of a vault are read, changed and saved as a whole.
+    await enqueueVaultWrite(async () => {
+      const [items, itemsKeys] = await Promise.all([
+        getItems(),
+        getItemsKeys(state.data.deviceId, state.data.vaultId)
+      ]);
 
-    // Clear alarm if exists
-    const item = items.find(item => item.id === state.data.itemId);
+      // Clear alarm if exists
+      const item = items.find(item => item.id === state.data.itemId);
 
-    if (item && item.securityType === SECURITY_TIER.HIGHLY_SECRET) {
-      await browser.alarms.clear(`sifT2Reset-${state.data.deviceId}|${state.data.vaultId}|${state.data.itemId}`);
-    }
+      if (item && item.securityType === SECURITY_TIER.HIGHLY_SECRET) {
+        await browser.alarms.clear(`sifT2Reset-${state.data.deviceId}|${state.data.vaultId}|${state.data.itemId}`);
+      }
 
-    // Remove data from items
-    const itemsFiltered = items.filter(item => item.id !== state.data.itemId);
+      // Remove data from items
+      const itemsFiltered = items.filter(item => item.id !== state.data.itemId);
 
-    // Remove items from session storage (by itemsKeys)
-    await storage.removeItems(itemsKeys);
+      // Remove items from session storage (by itemsKeys)
+      await storage.removeItems(itemsKeys);
 
-    // saveItems
-    await saveItems(itemsFiltered, state.data.deviceId, state.data.vaultId);
+      // saveItems
+      await saveItems(itemsFiltered, state.data.deviceId, state.data.vaultId);
+    });
 
     // Send response
     await sendPullRequestCompleted(messageId);

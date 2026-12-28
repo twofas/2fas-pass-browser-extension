@@ -9,6 +9,7 @@ import getItemsKeys from '@/partials/sessionStorage/getItemsKeys';
 import getKey from '@/partials/sessionStorage/getKey';
 import saveItems from '@/entrypoints/background/websocket/utils/saveItems';
 import { ENCRYPTION_KEYS } from '@/constants';
+import enqueueVaultWrite from '@/partials/sessionStorage/vaultWriteQueue';
 
 /** 
 * Function to handle the forget password action.
@@ -25,34 +26,37 @@ const handleForgetPassword = async (e, itemId, setMore) => {
     setMore(false);
   } catch {}
 
-  // Get items
-  const items = await getItems();
+  // One writer at a time: the items of a vault are read, changed and saved as a whole.
+  await enqueueVaultWrite(async () => {
+    // Get items
+    const items = await getItems();
 
-  // Update password
-  const item = items.find(item => item.id === itemId);
+    // Update password
+    const item = items.find(item => item.id === itemId);
 
-  if (!item) {
-    return;
-  }
+    if (!item) {
+      return;
+    }
 
-  const { vaultId, deviceId } = item;
+    const { vaultId, deviceId } = item;
 
-  item.removeSif();
+    item.removeSif();
 
-  // Get itemsKeys
-  const itemsKeys = await getItemsKeys(deviceId, vaultId);
+    // Get itemsKeys
+    const itemsKeys = await getItemsKeys(deviceId, vaultId);
 
-  // Remove encryptionItemT2Key in session storage for this deviceId + itemId
-  const itemT2Key = await getKey(ENCRYPTION_KEYS.ITEM_T2.sK, { deviceId, itemId });
-  await storage.removeItem(`session:${itemT2Key}`);
+    // Remove encryptionItemT2Key in session storage for this deviceId + itemId
+    const itemT2Key = await getKey(ENCRYPTION_KEYS.ITEM_T2.sK, { deviceId, itemId });
+    await storage.removeItem(`session:${itemT2Key}`);
 
-  logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'Popup - session write - handleForgetPassword');
+    logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'Popup - session write - handleForgetPassword');
 
-  // Remove items from session storage (by itemsKeys)
-  await storage.removeItems(itemsKeys);
+    // Remove items from session storage (by itemsKeys)
+    await storage.removeItems(itemsKeys);
 
-  // saveItems
-  await saveItems(items, deviceId, vaultId);
+    // saveItems
+    await saveItems(items, deviceId, vaultId);
+  });
 };
 
 export default handleForgetPassword;

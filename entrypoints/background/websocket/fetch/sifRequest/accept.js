@@ -14,6 +14,7 @@ import { generateNonce, encryptValueForTransmission } from '@/partials/functions
 import { ENCRYPTION_KEYS } from '@/constants';
 import Login from '@/models/itemModels/Login';
 import PaymentCard from '@/models/itemModels/PaymentCard';
+import enqueueVaultWrite from '@/partials/sessionStorage/vaultWriteQueue';
 
 /**
 * Decrypts an encrypted SIF value using the T2 encryption key.
@@ -244,54 +245,60 @@ const sifRequestAccept = async (info, state, hkdfSaltAB, sessionKeyForHKDF, mess
       }
     }
 
-    const [items, itemsKeys] = await Promise.all([
-      getItems(),
-      getItemsKeys(state.data.deviceId, state.data.vaultId)
-    ]);
-
-    // Update sif (generic)
-    const item = items.find(item => item.id === state.data.itemId);
-    const sifs = item.sifs || [];
-    const updateSifArr = [];
-
-    // generate encryptionItemT2Key
-    const encryptionItemT2Key = await generateEncryptionAESKey(hkdfSaltAB, ENCRYPTION_KEYS.ITEM_T2.crypto, sessionKeyForHKDF, true);
-    const encryptionItemT2KeyAESRaw = await crypto.subtle.exportKey('raw', encryptionItemT2Key);
-    const encryptionItemT2KeyAES_B64 = ArrayBufferToBase64(encryptionItemT2KeyAESRaw);
-
-    // save encryptionItemT2Key in session storage (must be done before setSif)
-    const itemT2Key = await getKey(ENCRYPTION_KEYS.ITEM_T2.sK, { deviceId: state.data.deviceId, itemId: state.data.itemId });
-    await storage.setItem(`session:${itemT2Key}`, encryptionItemT2KeyAES_B64);
-    logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'BackgroundSW - session write - sifRequest/accept');
-
-    for (const sifKey of sifs) {
-      if (info.data[sifKey] === undefined) {
-        const nonce = await generateNonce();
-        const encryptedEmpty = await crypto.subtle.encrypt(
-          { name: 'AES-GCM', iv: nonce.ArrayBuffer },
-          encryptionItemT2Key,
-          StringToArrayBuffer('')
-        );
-        const encryptedEmptyBytes = EncryptBytes(nonce.ArrayBuffer, encryptedEmpty);
-        const encryptedEmptyB64 = ArrayBufferToBase64(encryptedEmptyBytes);
-
-        updateSifArr.push({ [sifKey]: encryptedEmptyB64 });
-      } else {
-        updateSifArr.push({ [sifKey]: info.data[sifKey] });
-      }
-    }
-
-    item.setSifEncrypted(updateSifArr);
-
-    // Save sifTime in item's internalData
     const sifResetTime = info.expireInSeconds && info.expireInSeconds > 30 ? info.expireInSeconds / 60 : config.passwordResetDelay;
-    item.internalData.sifResetTime = sifResetTime;
 
-    // Remove items from session storage (by itemsKeys)
-    await storage.removeItems(itemsKeys);
+    // One writer at a time: the items of a vault are read, changed and saved as a whole.
+    const { item } = await enqueueVaultWrite(async () => {
+      const [items, itemsKeys] = await Promise.all([
+        getItems(),
+        getItemsKeys(state.data.deviceId, state.data.vaultId)
+      ]);
 
-    // saveItems
-    await saveItems(items, state.data.deviceId, state.data.vaultId);
+      // Update sif (generic)
+      const item = items.find(item => item.id === state.data.itemId);
+      const sifs = item.sifs || [];
+      const updateSifArr = [];
+
+      // generate encryptionItemT2Key
+      const encryptionItemT2Key = await generateEncryptionAESKey(hkdfSaltAB, ENCRYPTION_KEYS.ITEM_T2.crypto, sessionKeyForHKDF, true);
+      const encryptionItemT2KeyAESRaw = await crypto.subtle.exportKey('raw', encryptionItemT2Key);
+      const encryptionItemT2KeyAES_B64 = ArrayBufferToBase64(encryptionItemT2KeyAESRaw);
+
+      // save encryptionItemT2Key in session storage (must be done before setSif)
+      const itemT2Key = await getKey(ENCRYPTION_KEYS.ITEM_T2.sK, { deviceId: state.data.deviceId, itemId: state.data.itemId });
+      await storage.setItem(`session:${itemT2Key}`, encryptionItemT2KeyAES_B64);
+      logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'BackgroundSW - session write - sifRequest/accept');
+
+      for (const sifKey of sifs) {
+        if (info.data[sifKey] === undefined) {
+          const nonce = await generateNonce();
+          const encryptedEmpty = await crypto.subtle.encrypt(
+            { name: 'AES-GCM', iv: nonce.ArrayBuffer },
+            encryptionItemT2Key,
+            StringToArrayBuffer('')
+          );
+          const encryptedEmptyBytes = EncryptBytes(nonce.ArrayBuffer, encryptedEmpty);
+          const encryptedEmptyB64 = ArrayBufferToBase64(encryptedEmptyBytes);
+
+          updateSifArr.push({ [sifKey]: encryptedEmptyB64 });
+        } else {
+          updateSifArr.push({ [sifKey]: info.data[sifKey] });
+        }
+      }
+
+      item.setSifEncrypted(updateSifArr);
+
+      // Save sifTime in item's internalData
+      item.internalData.sifResetTime = sifResetTime;
+
+      // Remove items from session storage (by itemsKeys)
+      await storage.removeItems(itemsKeys);
+
+      // saveItems
+      await saveItems(items, state.data.deviceId, state.data.vaultId);
+
+      return { item };
+    });
 
     // Set alarm for reset T2 SIF
     await browser.alarms.create(`sifT2Reset-${state.data.deviceId}|${state.data.vaultId}|${state.data.itemId}`, { delayInMinutes: sifResetTime });

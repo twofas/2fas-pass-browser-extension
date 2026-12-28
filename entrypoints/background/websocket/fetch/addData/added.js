@@ -13,6 +13,7 @@ import saveItems from '../../utils/saveItems';
 import saveTags from '../../utils/saveTags';
 import { ENCRYPTION_KEYS } from '@/constants';
 import matchModel from '@/models/itemModels/matchModel';
+import enqueueVaultWrite from '@/partials/sessionStorage/vaultWriteQueue';
 
 /** 
 * Handles the addition of a new item.
@@ -28,64 +29,67 @@ const newDataAdded = async (info, state, hkdfSaltAB, sessionKeyForHKDF, messageI
   }
 
   try {
-    const [items, itemsKeys] = await Promise.all([
-      getItems(),
-      getItemsKeys(state.deviceId, info.data.vaultId)
-    ]);
-
-    // Add new data to items
-    const newData = Object.assign({}, info.data);
-    newData.internalData = newData.internalData || {};
-    newData.internalData.type = 'added';
-
     const sifResetTime = info.expireInSeconds && info.expireInSeconds > 30 ? info.expireInSeconds / 60 : config.passwordResetDelay;
 
-    if (newData.securityType === SECURITY_TIER.HIGHLY_SECRET) {
-      newData.internalData.sifResetTime = sifResetTime;
-    }
+    // One writer at a time: the items of a vault are read, changed and saved as a whole.
+    await enqueueVaultWrite(async () => {
+      const [items, itemsKeys] = await Promise.all([
+        getItems(),
+        getItemsKeys(state.deviceId, info.data.vaultId)
+      ]);
 
-    newData.deviceId = state.deviceId;
+      // Add new data to items
+      const newData = Object.assign({}, info.data);
+      newData.internalData = newData.internalData || {};
+      newData.internalData.type = 'added';
 
-    const newItem = await matchModel(newData);
+      if (newData.securityType === SECURITY_TIER.HIGHLY_SECRET) {
+        newData.internalData.sifResetTime = sifResetTime;
+      }
 
-    if (!newItem) {
-      throw new TwoFasError(TwoFasError.errors.pullRequestActionNewLoginAddedWrongData);
-    }
+      newData.deviceId = state.deviceId;
 
-    items.push(newItem);
+      const newItem = await matchModel(newData);
 
-    if (info.data.securityType === SECURITY_TIER.SECRET) {
-      // generate encryptionItemT3Key
-      const encryptionItemT3Key = await generateEncryptionAESKey(hkdfSaltAB, ENCRYPTION_KEYS.ITEM_T3.crypto, sessionKeyForHKDF, true);
-      const encryptionItemT3KeyAESRaw = await crypto.subtle.exportKey('raw', encryptionItemT3Key);
-      const encryptionItemT3KeyAES_B64 = ArrayBufferToBase64(encryptionItemT3KeyAESRaw);
+      if (!newItem) {
+        throw new TwoFasError(TwoFasError.errors.pullRequestActionNewLoginAddedWrongData);
+      }
 
-      // save encryptionItemT3Key in session storage
-      const itemT3Key = await getKey(ENCRYPTION_KEYS.ITEM_T3_NEW.sK, { deviceId: state.deviceId, itemId: info.data.id });
-      await storage.setItem(`session:${itemT3Key}`, encryptionItemT3KeyAES_B64);
-    } else if (info.data.securityType === SECURITY_TIER.HIGHLY_SECRET) {
-      // generate encryptionItemT2Key
-      const encryptionItemT2Key = await generateEncryptionAESKey(hkdfSaltAB, ENCRYPTION_KEYS.ITEM_T2.crypto, sessionKeyForHKDF, true);
-      const encryptionItemT2KeyAESRaw = await crypto.subtle.exportKey('raw', encryptionItemT2Key);
-      const encryptionItemT2KeyAES_B64 = ArrayBufferToBase64(encryptionItemT2KeyAESRaw);
+      items.push(newItem);
 
-      // save encryptionItemT2Key in session storage
-      const itemT2Key = await getKey(ENCRYPTION_KEYS.ITEM_T2.sK, { deviceId: state.deviceId, itemId: info.data.id });
-      await storage.setItem(`session:${itemT2Key}`, encryptionItemT2KeyAES_B64);
-    } else {
-      throw new TwoFasError(TwoFasError.errors.pullRequestActionNewLoginAddedWrongSecurityType);
-    }
+      if (info.data.securityType === SECURITY_TIER.SECRET) {
+        // generate encryptionItemT3Key
+        const encryptionItemT3Key = await generateEncryptionAESKey(hkdfSaltAB, ENCRYPTION_KEYS.ITEM_T3.crypto, sessionKeyForHKDF, true);
+        const encryptionItemT3KeyAESRaw = await crypto.subtle.exportKey('raw', encryptionItemT3Key);
+        const encryptionItemT3KeyAES_B64 = ArrayBufferToBase64(encryptionItemT3KeyAESRaw);
 
-    // Remove items from session storage (by itemsKeys)
-    await storage.removeItems(itemsKeys);
+        // save encryptionItemT3Key in session storage
+        const itemT3Key = await getKey(ENCRYPTION_KEYS.ITEM_T3_NEW.sK, { deviceId: state.deviceId, itemId: info.data.id });
+        await storage.setItem(`session:${itemT3Key}`, encryptionItemT3KeyAES_B64);
+      } else if (info.data.securityType === SECURITY_TIER.HIGHLY_SECRET) {
+        // generate encryptionItemT2Key
+        const encryptionItemT2Key = await generateEncryptionAESKey(hkdfSaltAB, ENCRYPTION_KEYS.ITEM_T2.crypto, sessionKeyForHKDF, true);
+        const encryptionItemT2KeyAESRaw = await crypto.subtle.exportKey('raw', encryptionItemT2Key);
+        const encryptionItemT2KeyAES_B64 = ArrayBufferToBase64(encryptionItemT2KeyAESRaw);
 
-    // saveItems
-    await saveItems(items, state.deviceId, info.data.vaultId);
+        // save encryptionItemT2Key in session storage
+        const itemT2Key = await getKey(ENCRYPTION_KEYS.ITEM_T2.sK, { deviceId: state.deviceId, itemId: info.data.id });
+        await storage.setItem(`session:${itemT2Key}`, encryptionItemT2KeyAES_B64);
+      } else {
+        throw new TwoFasError(TwoFasError.errors.pullRequestActionNewLoginAddedWrongSecurityType);
+      }
 
-    // saveTags
-    const tagsKey = await getKey('tags', { vaultId: info.data.vaultId, deviceId: state.deviceId });
-    await storage.removeItem(`session:${tagsKey}`);
-    await saveTags(info.tags, state.deviceId, info.data.vaultId);
+      // Remove items from session storage (by itemsKeys)
+      await storage.removeItems(itemsKeys);
+
+      // saveItems
+      await saveItems(items, state.deviceId, info.data.vaultId);
+
+      // saveTags
+      const tagsKey = await getKey('tags', { vaultId: info.data.vaultId, deviceId: state.deviceId });
+      await storage.removeItem(`session:${tagsKey}`);
+      await saveTags(info.tags, state.deviceId, info.data.vaultId);
+    });
 
     // Set alarm for reset T2 SIF
     if (info.data.securityType === SECURITY_TIER.HIGHLY_SECRET) {

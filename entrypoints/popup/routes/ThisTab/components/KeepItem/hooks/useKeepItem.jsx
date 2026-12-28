@@ -7,6 +7,7 @@
 import { useCallback } from 'react';
 import { toast } from 'react-toastify';
 import keepItem from '../functions/keepItem';
+import dontKeepItem from '../functions/dontKeepItem';
 
 /**
 * Hook for managing keep password popup actions.
@@ -16,7 +17,13 @@ import keepItem from '../functions/keepItem';
 */
 export const useKeepItem = (state, setAutofillFailed) => {
   const handleKeepItem = useCallback(async () => {
-    await keepItem(state);
+    try {
+      await keepItem(state);
+    } catch (e) {
+      await CatchError(e);
+      showToast(getMessage('error_general'), 'error');
+    }
+
     window.history.replaceState({}, '');
     setAutofillFailed(false);
 
@@ -26,6 +33,7 @@ export const useKeepItem = (state, setAutofillFailed) => {
   }, [state, setAutofillFailed]);
 
   const handleDontKeepItem = useCallback(() => {
+    dontKeepItem(state).catch(CatchError);
     setAutofillFailed(false);
     window.history.replaceState({}, '');
 

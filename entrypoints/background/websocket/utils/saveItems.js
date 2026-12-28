@@ -11,7 +11,7 @@ import compress from '@/partials/gzip/compress';
 import mapModel from '@/models/itemModels/mapModel';
 
 /** 
-* Saves the items in chunks in the session storage.
+* Saves the items of one vault in chunks in the session storage. Items of other vaults or devices are left out.
 * @async
 * @param {string} itemsData - The items array to be saved.
 * @param {string} deviceId - The device ID.
@@ -32,7 +32,9 @@ const saveItems = async (itemsData, deviceId, vaultId) => {
   }
 
   const mappedItems = await Promise.all(itemsData.map(item => mapModel(item, deviceId, vaultId)));
-  const correctData = mappedItems.filter(Boolean);
+  // Callers pass the items of every vault (getItems reads all of them). Only the items of this vault belong under
+  // its keys: the others would come back twice at the next read.
+  const correctData = mappedItems.filter(item => item && item.deviceId === deviceId && item.vaultId === vaultId);
 
   const jsonString = JSON.stringify(correctData);
   const gzipDataAB = await compress(jsonString);
