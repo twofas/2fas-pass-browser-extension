@@ -11,6 +11,7 @@ import openPopupWindowInNewWindow from '../openPopupWindowInNewWindow';
 import { SAVE_PROMPT_ACTIONS, REQUEST_STRING_ACTIONS, PULL_REQUEST_TYPES } from '@/constants';
 import { getCurrentDevice } from '@/partials/functions';
 import Login from '@/models/itemModels/Login';
+import { storePendingFetchRequest } from '@/partials/functions/pendingFetchRequest';
 
 /**
 * Cleans up save prompt state after the user has made a choice.
@@ -94,7 +95,7 @@ const processSavePromptResult = async (request, savePromptActions, tabUpdateData
         throw new Error('No device found. Cannot proceed with saving new login.');
       }
 
-      const data = JSON.stringify({
+      const reference = await storePendingFetchRequest({
         action: PULL_REQUEST_TYPES.ADD_DATA,
         from: 'savePrompt',
         data: {
@@ -108,7 +109,7 @@ const processSavePromptResult = async (request, savePromptActions, tabUpdateData
         deviceId: device.id
       });
 
-      await openPopupWindowInNewWindow({ pathname: `/fetch/${encodeURIComponent(data)}` });
+      await openPopupWindowInNewWindow({ pathname: `/fetch/${reference}` });
       return;
     }
 
@@ -127,7 +128,7 @@ const processSavePromptResult = async (request, savePromptActions, tabUpdateData
         };
       }
 
-      const data = JSON.stringify({
+      const reference = await storePendingFetchRequest({
         action: PULL_REQUEST_TYPES.UPDATE_DATA,
         from: 'savePrompt',
         data: {
@@ -141,7 +142,7 @@ const processSavePromptResult = async (request, savePromptActions, tabUpdateData
         }
       });
 
-      await openPopupWindowInNewWindow({ pathname: `/fetch/${encodeURIComponent(data)}` });
+      await openPopupWindowInNewWindow({ pathname: `/fetch/${reference}` });
       return;
     }
 

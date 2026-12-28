@@ -13,6 +13,7 @@ import initBadgeState from './utils/badge/initBadgeState';
 import { resumeWsSession } from './websocket/wsManager.js';
 import initializeStorage from './migrations/initializeStorage';
 import restoreContextMenu from './contextMenu/restoreContextMenu';
+import { registerTabsInputData } from './utils/savePrompt/tabsInputDataRegistry';
 
 export default defineBackground({
   /**
@@ -34,6 +35,8 @@ export default defineBackground({
     const tabsInputData = {};
     const tabUpdateData = {};
     const savePromptActions = [];
+
+    registerTabsInputData(tabsInputData);
     const migrations = { state: false, freshStorage: false };
 
     // Safari gives every profile its own empty storage and may not fire onInstalled there, so initialize on every start.

@@ -6,7 +6,7 @@
 // See LICENSE file for full terms
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router';
 import { PULL_REQUEST_TYPES } from '@/constants';
@@ -14,6 +14,7 @@ import { PULL_REQUEST_TYPES } from '@/constants';
 vi.mock('@/utils/CatchError.js', () => ({ default: vi.fn() }));
 
 import FetchExternal from './index';
+import { storePendingFetchRequest } from '@/partials/functions/pendingFetchRequest';
 
 let reached;
 
@@ -82,5 +83,38 @@ describe('FetchExternal', () => {
     ['text that is not JSON', 'not-json']
   ])('goes to the main view for %s', (_, param) => {
     expect(open(param)).toEqual({ pathname: '/', state: null });
+  });
+
+  it('reads a request with secrets from session storage by its reference, once', async () => {
+    const data = { contentType: 'login', content: { s_password: { value: 'aB3>x<y&"%\'', action: 'set' } } };
+    const reference = await storePendingFetchRequest({ action: PULL_REQUEST_TYPES.ADD_DATA, from: 'savePrompt', data, deviceId: 'd' });
+
+    open(reference);
+
+    await waitFor(() => expect(reached).not.toBeNull());
+
+    expect(reached).toEqual({
+      pathname: '/fetch',
+      state: { action: PULL_REQUEST_TYPES.ADD_DATA, from: 'savePrompt', data, originalData: undefined, model: undefined, deviceId: 'd' }
+    });
+    expect(await storage.getItem('session:pendingFetchRequest')).toBeNull();
+  });
+
+  it('goes to the main view for a reference with no stored request', async () => {
+    open('ref-00000000-0000-4000-8000-000000000000');
+
+    await waitFor(() => expect(reached).not.toBeNull());
+
+    expect(reached).toEqual({ pathname: '/', state: null });
+  });
+
+  it('goes to the main view when the stored request has an unknown action', async () => {
+    const reference = await storePendingFetchRequest({ action: 'wipeEverything', from: 'savePrompt', data: {} });
+
+    open(reference);
+
+    await waitFor(() => expect(reached).not.toBeNull());
+
+    expect(reached).toEqual({ pathname: '/', state: null });
   });
 });

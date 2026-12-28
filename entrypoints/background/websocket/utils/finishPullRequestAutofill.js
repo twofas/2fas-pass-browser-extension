@@ -13,6 +13,7 @@ import openPopupWithFallback from '../../utils/openPopupWithFallback';
 import { isFetchedSifAutofill, suppressSavePromptForTabDomain } from '../../utils/savePrompt/savePromptDomainSuppression';
 import wsNotify from '../wsNotify.js';
 import { wsState } from '../wsState.js';
+import { forgetTabInputData } from '../../utils/savePrompt/tabsInputDataRegistry';
 
 /**
 * Closes the popup window opened for a shortcut-initiated (windowClose) flow.
@@ -143,13 +144,7 @@ const finishLoginAutofill = async (tabId, actionData, closeData, autofillRes) =>
       });
     } catch { }
 
-    try {
-      await browser.runtime.sendMessage({
-        action: REQUEST_ACTIONS.IGNORE_SAVE_PROMPT,
-        target: REQUEST_TARGETS.BACKGROUND_PROMPT,
-        tabId
-      });
-    } catch { }
+    forgetTabInputData(tabId);
 
     if (!passwordFilled) {
       await recoverLoginAutofill(tabId, closeData, 'this_tab_autofill_partial');

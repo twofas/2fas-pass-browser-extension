@@ -11,6 +11,8 @@ import { FETCH_STATE } from './constants';
 import { PULL_REQUEST_TYPES } from '@/constants';
 import NavigationButton from '@/entrypoints/popup/components/NavigationButton';
 import { useI18n } from '@/partials/context/I18nContext';
+import getCancelNavigation from './functions/getCancelNavigation';
+import getRequestState from './functions/getRequestState';
 
 const PushNotification = lazy(() => import('./components/PushNotification'));
 const ConnectionError = lazy(() => import('./components/ConnectionError'));
@@ -24,6 +26,9 @@ function Fetch (props) {
   const { wsState: bgState, sendCommand } = useBackgroundWS();
   const { state } = location;
   const initDoneRef = useRef(false);
+  const requestStateRef = useRef(null);
+
+  requestStateRef.current = getRequestState(state, bgState?.fetchLocationState) ?? requestStateRef.current;
 
   const fetchState = bgState?.fetchState ?? (state?.action === PULL_REQUEST_TYPES.UPDATE_DATA ? FETCH_STATE.CONTINUE_UPDATE : FETCH_STATE.PUSH_NOTIFICATION);
   const errorText = bgState?.fetchErrorText || getMessage('fetch_connection_error_header');
@@ -55,48 +60,40 @@ function Fetch (props) {
   }, [getMessage]);
 
   const tryAgainHandle = useCallback(async () => {
-    logger.info(LOGGER_CONSTANTS.CATEGORIES.USER_ACTION, 'Popup-Fetch - try again', { action: state?.action });
+    // Read before the cancel: it clears the request the background holds.
+    const request = requestStateRef.current;
+
+    logger.info(LOGGER_CONSTANTS.CATEGORIES.USER_ACTION, 'Popup-Fetch - try again', { action: request?.action });
     await sendCommand(REQUEST_ACTIONS.WS_CANCEL);
 
+    if (!request) {
+      navigate('/', { replace: true });
+      return;
+    }
+
     await sendCommand(REQUEST_ACTIONS.WS_FETCH, {
-      fetchAction: state?.action,
-      fetchData: state?.data,
-      from: state?.from
+      fetchAction: request.action,
+      fetchData: request.data,
+      from: request.from
     });
-  }, [sendCommand, state?.action, state?.data, state?.from]);
+  }, [sendCommand, navigate]);
 
   const cancelHandle = useCallback(async e => {
     e.preventDefault();
+    // Read before the cancel: it clears the request the background holds.
+    const request = requestStateRef.current;
+
     logger.info(LOGGER_CONSTANTS.CATEGORIES.USER_ACTION, 'Popup-Fetch - cancel', {
-      action: state?.action,
-      from: state?.from,
+      action: request?.action,
+      from: request?.from,
       fetchState
     });
     await sendCommand(REQUEST_ACTIONS.WS_CANCEL);
 
-    if (state?.from === 'contextMenu' || state?.from === 'shortcut' || state?.from === 'savePrompt') {
-      navigate('/');
-    } else if (state?.from === 'add-new' && state?.originalData && state?.model) {
-      navigate(`/add-new/${state.model}`, {
-        state: {
-          data: state.originalData,
-          from: 'fetch'
-        }
-      });
-    } else if (state?.from === 'details' && state?.data) {
-      navigate(`/details/${state.data.deviceId}/${state.data.vaultId}/${state.data.itemId}`, {
-        state: { from: 'fetch' }
-      });
-    } else if (state?.from === 'share-import') {
-      navigate('/');
-    } else {
-      if (fetchState === FETCH_STATE.CONNECTION_ERROR) {
-        navigate('/');
-      } else {
-        navigate(-1);
-      }
-    }
-  }, [sendCommand, state, fetchState, navigate]);
+    const { to, options } = getCancelNavigation(request, fetchState === FETCH_STATE.CONNECTION_ERROR);
+
+    navigate(to, options);
+  }, [sendCommand, fetchState, navigate]);
 
   // Initialize fetch
   useEffect(function initiateFetchRequest() {

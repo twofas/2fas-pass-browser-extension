@@ -10,6 +10,7 @@ import openPopupWithFallback from './openPopupWithFallback';
 import storeAutofillFailureData from './storeAutofillFailureData';
 import { isFetchedSifAutofill, suppressSavePromptForTabDomain } from './savePrompt/savePromptDomainSuppression';
 import { finishLoginAutofill } from '../websocket/utils/finishPullRequestAutofill.js';
+import { forgetTabInputData } from './savePrompt/tabsInputDataRegistry';
 
 /**
 * Dispatches a fully-prepared Login autofill to all frames and interprets the result.
@@ -98,13 +99,7 @@ const dispatchLoginAutofill = async (tabId, storageKey, actionData, closeData) =
     });
   } catch { }
 
-  try {
-    await browser.runtime.sendMessage({
-      action: REQUEST_ACTIONS.IGNORE_SAVE_PROMPT,
-      target: REQUEST_TARGETS.BACKGROUND_PROMPT,
-      tabId
-    });
-  } catch { }
+  forgetTabInputData(tabId);
 };
 
 export default dispatchLoginAutofill;

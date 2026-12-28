@@ -76,4 +76,25 @@ describe('checkServicesData', () => {
 
     await expect(checkServicesData(details, { username: ' other@2fas.com ', password: 'secret' })).resolves.toEqual({ type: 'newService' });
   });
+
+  it('asks for nothing when the password of the matching login was not fetched: it cannot be told from the typed one', async () => {
+    getItemsMock.mockResolvedValue([{ ...createLogin('me@2fas.com', null), sifExists: false }]);
+
+    await expect(checkServicesData(details, { username: 'me@2fas.com', password: 'typed' })).resolves.toBe(false);
+  });
+
+  it('asks for nothing when one matching login has an unknown password, even if another one differs', async () => {
+    getItemsMock.mockResolvedValue([
+      createLogin('me@2fas.com', 'old'),
+      { ...createLogin('me@2fas.com', null), id: 'item-2', sifExists: false }
+    ]);
+
+    await expect(checkServicesData(details, { username: 'me@2fas.com', password: 'typed' })).resolves.toBe(false);
+  });
+
+  it('still offers an update when every matching login has a known, different password', async () => {
+    getItemsMock.mockResolvedValue([createLogin('me@2fas.com', 'old'), { ...createLogin('me@2fas.com', 'older'), id: 'item-2' }]);
+
+    await expect(checkServicesData(details, { username: 'me@2fas.com', password: 'typed' })).resolves.toMatchObject({ type: 'updateService', itemId: 'item-1' });
+  });
 });

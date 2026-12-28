@@ -36,6 +36,7 @@ vi.mock('../websocket/utils/finishPullRequestAutofill.js', () => ({
 }));
 
 import dispatchLoginAutofill from './dispatchLoginAutofill.js';
+import { registerTabsInputData } from './savePrompt/tabsInputDataRegistry';
 
 const KEY = 'session:autofillData-5';
 
@@ -51,7 +52,11 @@ beforeEach(async () => {
 });
 
 describe('dispatchLoginAutofill — success path (non-windowClose)', () => {
-  it('clears the storage key and emits both IGNORE_SAVE_PROMPT messages, with no failure escalation', async () => {
+  it('clears the storage key, tells the page to ignore the fill and forgets what was typed in the tab, with no failure escalation', async () => {
+    const tabsInputData = { 5: { frame: { username: 'u', password: 'typed-wrong' } }, 6: { frame: { username: 'other' } } };
+
+    registerTabsInputData(tabsInputData);
+
     const actionData = { action: REQUEST_ACTIONS.AUTOFILL, username: 'u', password: 'p' };
 
     await dispatchLoginAutofill(5, KEY, actionData, {});
@@ -59,11 +64,8 @@ describe('dispatchLoginAutofill — success path (non-windowClose)', () => {
     expect(await storage.getItem(KEY)).toBeNull();
 
     expect(ignoreSavePromptCall()).toBeDefined();
-    expect(browser.runtime.sendMessage).toHaveBeenCalledWith(expect.objectContaining({
-      action: REQUEST_ACTIONS.IGNORE_SAVE_PROMPT,
-      target: REQUEST_TARGETS.BACKGROUND_PROMPT,
-      tabId: 5
-    }));
+    expect(tabsInputData).toEqual({ 5: {}, 6: { frame: { username: 'other' } } });
+    expect(browser.runtime.sendMessage).not.toHaveBeenCalledWith(expect.objectContaining({ action: REQUEST_ACTIONS.IGNORE_SAVE_PROMPT }));
 
     expect(storeAutofillFailureData).not.toHaveBeenCalled();
     expect(openPopupWithFallback).not.toHaveBeenCalled();

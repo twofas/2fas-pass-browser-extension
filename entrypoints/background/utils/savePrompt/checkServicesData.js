@@ -21,7 +21,8 @@ const normalizeUsername = username => String(trimString(username) || '').toLower
 * Function to check the items data. The typed username is compared with the stored ones trimmed, as it is saved, and
 * without letter case (Jan@Example.com and jan@example.com are one login); the password is never trimmed, so it is
 * compared exactly. Stored URI rules are matched against the page that sent the request and the full tab URL, because
-* Chromium reports only the origin as the initiator and a StartsWith or Exact rule would not match it.
+* Chromium reports only the origin as the initiator and a StartsWith or Exact rule would not match it. An update is
+* offered only when the password of every login with that username is known and differs from the typed one.
 * @async
 * @param {Object} details - The details of the tab.
 * @param {Object} values - The values to check.
@@ -89,8 +90,10 @@ const checkServicesData = async (details, values, tabUrl) => {
   for (const item of matchedItemsMatchedUsername) {
     let decryptedPassword;
 
+    // The password of a Highly Secret login that was not fetched is not known here. It may well be the typed one,
+    // so an update is not offered: the prompt would come back at every sign-in with the unchanged password.
     if (!item || !item.sifExists) {
-      continue; // Skip if item or password is not defined
+      return false;
     }
 
     try {
