@@ -186,7 +186,7 @@ function LoginAddNewView() {
         return;
       }
 
-      await copyValue(currentPassword, '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'password');
+      await copyValue(currentPassword);
       showToast(getMessage('notification_password_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_password_copy_failed'), 'error');
@@ -203,7 +203,7 @@ function LoginAddNewView() {
         return;
       }
 
-      await copyValue(currentUrl, '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'uri');
+      await copyValue(currentUrl);
       showToast(getMessage('notification_uri_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_uri_copy_failed'), 'error');
@@ -220,7 +220,7 @@ function LoginAddNewView() {
         return;
       }
 
-      await copyValue(currentUsername, '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'username');
+      await copyValue(currentUsername);
       showToast(getMessage('notification_username_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_username_copy_failed'), 'error');

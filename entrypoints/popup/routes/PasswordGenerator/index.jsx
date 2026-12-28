@@ -188,7 +188,7 @@ function PasswordGenerator (props) {
                                   logger.info(LOGGER_CONSTANTS.CATEGORIES.USER_ACTION, 'Popup-PasswordGenerator - copy generated password');
 
                                   try {
-                                    await copyValue(input.value, '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'password');
+                                    await copyValue(input.value);
                                     showToast(getMessage('notification_password_copied'), 'success');
                                   } catch (e) {
                                     await CatchError(e);

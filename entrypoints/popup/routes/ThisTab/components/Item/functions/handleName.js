@@ -46,7 +46,7 @@ const handleName = async (deviceId, vaultId, itemId, more, setMore) => {
       return;
     }
 
-    await copyValue(name, deviceId, vaultId, item.id, 'name');
+    await copyValue(name);
     showToast(getMessage('notification_secure_note_name_copied'), 'success');
   } catch (e) {
     showToast(getMessage('error_secure_note_name_copy_failed'), 'error');

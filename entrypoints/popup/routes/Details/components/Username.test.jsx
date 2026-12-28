@@ -98,7 +98,7 @@ describe('Username — copy button for empty and non-empty usernames', () => {
       fireEvent.click(copyButton);
     });
 
-    expect(copyValue).toHaveBeenCalledWith('john', 'd', 'v', 'i', 'username');
+    expect(copyValue).toHaveBeenCalledWith('john');
   });
 
   it('cuts a typed username to 255 characters without splitting an emoji', async () => {

@@ -242,7 +242,7 @@ function CardNumber (props) {
         return;
       }
 
-      await copyValue(cardNumberToCopy, itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id, 'cardNumber');
+      await copyValue(cardNumberToCopy);
       showToast(getMessage('notification_card_number_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_card_number_copy_failed'), 'error');

@@ -264,7 +264,7 @@ function CardSecurityCode (props) {
         return;
       }
 
-      await copyValue(securityCodeToCopy, itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id, 'securityCode');
+      await copyValue(securityCodeToCopy);
       showToast(getMessage('notification_card_security_code_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_card_security_code_copy_failed'), 'error');

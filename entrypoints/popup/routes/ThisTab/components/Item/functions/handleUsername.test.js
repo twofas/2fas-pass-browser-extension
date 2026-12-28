@@ -66,7 +66,7 @@ describe('handleUsername — empty username guard (issue #46)', () => {
 
     await handleUsername('dev-1', 'vault-1', 'item-1', false, () => {});
 
-    expect(copyValue).toHaveBeenCalledWith('user@example.com', 'dev-1', 'vault-1', 'item-1', 'username');
+    expect(copyValue).toHaveBeenCalledWith('user@example.com');
     expect(showToastMock).toHaveBeenCalledWith('notification_username_copied', 'success');
   });
 });

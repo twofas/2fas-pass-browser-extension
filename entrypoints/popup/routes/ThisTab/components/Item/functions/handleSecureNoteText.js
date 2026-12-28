@@ -45,7 +45,7 @@ const handleSecureNoteText = async (deviceId, vaultId, itemId, more, setMore) =>
 
   try {
     const decryptedData = await item.decryptSif();
-    await copyValue(decryptedData.text, deviceId, vaultId, item.id, 'text');
+    await copyValue(decryptedData.text);
     showToast(getMessage('notification_secure_note_text_copied'), 'success');
   } catch (e) {
     showToast(getMessage('error_secure_note_name_copy_failed'), 'error');

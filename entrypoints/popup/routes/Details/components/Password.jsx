@@ -224,7 +224,7 @@ function Password (props) {
         return;
       }
 
-      await copyValue(passwordToCopy, itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id, 'password');
+      await copyValue(passwordToCopy);
       showToast(getMessage('notification_password_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_password_copy_failed'), 'error');

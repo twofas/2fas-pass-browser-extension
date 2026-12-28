@@ -10,6 +10,7 @@ import getConfiguredBoolean from '@/partials/sessionStorage/configured/getConfig
 import cleanupDevices from '@/partials/functions/cleanupDevices';
 import regenerateLocalKey from '@/entrypoints/background/utils/regenerateLocalKey';
 import usePopupStateStore from '@/entrypoints/popup/store/popupState';
+import clearSessionOnLock from '@/partials/sessionStorage/clearSessionOnLock';
 
 const AuthStateContext = createContext();
 const AuthActionsContext = createContext();
@@ -67,7 +68,7 @@ export const AuthProvider = memo(({ children }) => {
     await cleanupDevices();
 
     if (clear) {
-      await browser.storage.session.clear();
+      await clearSessionOnLock();
       logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'Popup - session write - useAuth logout (clear all)');
       await regenerateLocalKey();
     }

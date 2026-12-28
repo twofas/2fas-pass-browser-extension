@@ -7,14 +7,12 @@
 /** 
 * Function to handle focus events.
 * @async
-* @param {boolean} cryptoAvailable - Indicates if the crypto API is available.
 * @return {Promise<void>} A promise that resolves when the message is sent.
 */
-const focusFunc = async cryptoAvailable => {
+const focusFunc = async () => {
   await browser.runtime.sendMessage({
     action: REQUEST_ACTIONS.TAB_FOCUS,
-    target: REQUEST_TARGETS.BACKGROUND,
-    cryptoAvailable
+    target: REQUEST_TARGETS.BACKGROUND
   });
 };
 

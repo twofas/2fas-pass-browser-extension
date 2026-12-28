@@ -13,6 +13,7 @@ import checkChecksum from './utils/checkChecksum';
 import getItemsKeys from '@/partials/sessionStorage/getItemsKeys';
 import TwoFasWebSocket from '.';
 import { ENCRYPTION_KEYS } from '@/constants';
+import clearSifResetAlarms from '../utils/alarmsFunctions/clearSifResetAlarms';
 
 /** 
 * Processes the vault data.
@@ -80,8 +81,8 @@ const processFullSyncVaultsData = async (checksum, chunksData, encryptionDataKey
       await storage.removeItems(existingItemsKeys);
     }
 
-    // Remove any existing alarms
-    await browser.alarms.clearAll();
+    // Remove the alarms of the replaced items. The clipboard auto clear and the connection keepalive alarms stay.
+    await clearSifResetAlarms();
 
     // Remove any existing context menu items
     await clearContextMenu();

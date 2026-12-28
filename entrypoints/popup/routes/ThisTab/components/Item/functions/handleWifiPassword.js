@@ -45,7 +45,7 @@ const handleWifiPassword = async (deviceId, vaultId, itemId, more, setMore) => {
 
   try {
     const decryptedData = await item.decryptSif();
-    await copyValue(decryptedData.wifiPassword, deviceId, vaultId, item.id, 'wifiPassword');
+    await copyValue(decryptedData.wifiPassword);
     showToast(getMessage('notification_wifi_password_copied'), 'success');
   } catch (e) {
     showToast(getMessage('error_wifi_password_copy_failed'), 'error');

@@ -93,6 +93,6 @@ describe('AutofillErrorItemData — empty-value copy buttons (issue #46)', () =>
       fireEvent.click(buttons[0]);
     });
 
-    expect(copyValue).toHaveBeenCalledWith('user@example.com', 'dev-1', 'vault-1', 'item-1', 'username');
+    expect(copyValue).toHaveBeenCalledWith('user@example.com');
   });
 });

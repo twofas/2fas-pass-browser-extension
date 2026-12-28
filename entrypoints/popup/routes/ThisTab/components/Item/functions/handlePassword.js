@@ -45,7 +45,7 @@ const handlePassword = async (deviceId, vaultId, itemId, more, setMore) => {
 
   try {
     const decryptedData = await item.decryptSif();
-    await copyValue(decryptedData.password, deviceId, vaultId, item.id, 'password');
+    await copyValue(decryptedData.password);
     showToast(getMessage('notification_password_copied'), 'success');
   } catch (e) {
     showToast(getMessage('error_password_copy_failed'), 'error');

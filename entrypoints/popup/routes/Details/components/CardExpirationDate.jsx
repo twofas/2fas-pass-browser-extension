@@ -202,7 +202,7 @@ function CardExpirationDate (props) {
         return;
       }
 
-      await copyValue(expirationDateToCopy, itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id, 'expirationDate');
+      await copyValue(expirationDateToCopy);
       showToast(getMessage('notification_expiration_date_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_expiration_date_copy_failed'), 'error');

@@ -5,22 +5,26 @@
 // See LICENSE file for full terms
 
 /**
-* Function to add an auto-clear action to session storage for later use (on browser focus).
-* @param {string} deviceId - The ID of the device.
-* @param {string} vaultId - The ID of the vault.
-* @param {string} itemId - The ID of the item to clear.
-* @param {string} itemType - The type of the item to clear ('password', 'username', 'uri', 'name', 'text', 'cardNumber', 'expirationDate', 'securityCode', 'cardHolder', 'wifiPassword', 'ssid').
+* Function to add an auto-clear action to session storage for later use (on browser focus). The action takes over the
+* salted digest of the copied value that copyValue stored with the alarm; without it there is nothing to compare with.
 * @return {Promise<void>} A promise that resolves when the action is added.
 */
-const addAutoClearAction = async (deviceId, vaultId, itemId, itemType) => {
+const addAutoClearAction = async () => {
   if (import.meta.env.BROWSER === 'safari') {
     return;
   }
-  
+
+  const digestData = await storage.getItem('session:autoClearClipboardDigest');
+
+  if (!digestData?.salt || !digestData?.digest) {
+    return;
+  }
+
   const storageClearActions = await storage.getItem('session:autoClearActions') || [];
-  storageClearActions.push({ deviceId, vaultId, itemId, itemType, timestamp: Date.now() });
+  storageClearActions.push({ salt: digestData.salt, digest: digestData.digest, timestamp: Date.now() });
 
   await storage.setItem('session:autoClearActions', storageClearActions);
+  await storage.removeItem('session:autoClearClipboardDigest');
   logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'BackgroundSW - session write - addAutoClearAction');
 };
 

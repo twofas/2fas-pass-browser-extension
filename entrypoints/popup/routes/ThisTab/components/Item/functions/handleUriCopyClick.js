@@ -18,7 +18,7 @@ const handleUriCopyClick = async option => {
   }
 
   try {
-    await copyValue(option.data.value, option.data.deviceId, option.data.vaultId, option.data.itemId, 'uri');
+    await copyValue(option.data.value);
     showToast(getMessage('notification_uri_copied'), 'success');
   } catch (e) {
     showToast(getMessage('error_uri_copy_failed'), 'error');

@@ -179,7 +179,7 @@ function WifiPassword (props) {
         return;
       }
 
-      await copyValue(passwordToCopy, itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id, 'wifiPassword');
+      await copyValue(passwordToCopy);
       showToast(getMessage('notification_wifi_password_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_wifi_password_copy_failed'), 'error');

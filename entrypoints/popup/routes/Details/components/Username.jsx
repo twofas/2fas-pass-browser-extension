@@ -53,7 +53,7 @@ function Username (props) {
       return;
     }
 
-    await copyValue(username, data.item.deviceId, data.item.vaultId, data.item.id, 'username');
+    await copyValue(username);
     showToast(getMessage('notification_username_copied'), 'success');
   }, [data.item.id]);
 

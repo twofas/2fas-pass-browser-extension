@@ -4,13 +4,14 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
-import getItem from '../sessionStorage/getItem';
+import { SECRET_SALT_PATTERN, SECRET_DIGEST_PATTERN } from './getSecretDigest';
 
 /**
-* Function to check storage auto clear actions and retrieve the value to be cleared.
-* Field-type specific value resolution is delegated to the item model via `getClipboardValue`.
+* Function to check the waiting clipboard auto clear actions and get the newest one. An action holds only the salted digest
+* of the copied value (taken by copyValue), so nothing has to be decrypted and a forgotten secret does not stop the clear.
 * @async
-* @return {Promise<string|boolean>} A promise that resolves to the item value if found, 'addNew' for new items, or false if no action.
+* @return {Promise<{salt: string, digest: string}|boolean>} The salt and digest to compare the clipboard with, or false
+* without a valid action.
 */
 const checkStorageAutoClearActions = async () => {
   if (import.meta.env.BROWSER === 'safari') {
@@ -23,56 +24,21 @@ const checkStorageAutoClearActions = async () => {
     return false;
   }
 
-  // Get item with latest timestamp
+  // Get action with latest timestamp
   const action = storageClearActions.reduce((latest, action) => {
     return action.timestamp > latest.timestamp ? action : latest;
   }, storageClearActions[0]);
 
-  if (!action || !action.deviceId || !action.vaultId || !action?.itemId || !action?.itemType) {
-    await storage.setItem('session:autoClearActions', []);
-    logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'Popup - session write - checkStorageAutoClearActions (clearing)');
-    return false;
-  }
-
   if (
-    action?.deviceId === '00000000-0000-0000-0000-000000000000' ||
-    action?.vaultId === '00000000-0000-0000-0000-000000000000' ||
-    action?.itemId === '00000000-0000-0000-0000-000000000000'
+    typeof action?.salt !== 'string' || !SECRET_SALT_PATTERN.test(action.salt) ||
+    typeof action?.digest !== 'string' || !SECRET_DIGEST_PATTERN.test(action.digest)
   ) {
-    return 'addNew';
-  }
-
-  let item;
-
-  try {
-    item = await getItem(action.deviceId, action.vaultId, action.itemId);
-  } catch {
-    return false;
-  }
-
-  if (!item) {
     await storage.setItem('session:autoClearActions', []);
     logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'Popup - session write - checkStorageAutoClearActions (clearing)');
     return false;
   }
 
-  let itemValue;
-
-  try {
-    itemValue = await item.getClipboardValue(action.itemType);
-  } catch {
-    await storage.setItem('session:autoClearActions', []);
-    logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'Popup - session write - checkStorageAutoClearActions (clearing)');
-    return false;
-  }
-
-  if (itemValue === null || itemValue === undefined || itemValue === '') {
-    await storage.setItem('session:autoClearActions', []);
-    logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'Popup - session write - checkStorageAutoClearActions (clearing)');
-    return false;
-  }
-
-  return itemValue;
+  return { salt: action.salt, digest: action.digest };
 };
 
 export default checkStorageAutoClearActions;

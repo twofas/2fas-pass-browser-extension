@@ -4,7 +4,6 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
-import isCryptoAvailable from '@/partials/functions/isCryptoAvailable';
 import focusOnMessage from './focus/events/focusOnMessage';
 import focusFunc from './focus/functions/focusFunc';
 import watchRevealedPasswordInputs from './focus/functions/watchRevealedPasswordInputs';
@@ -17,13 +16,12 @@ export default defineContentScript({
   registration: 'manifest',
   async main (ctx) {
     const emptyFunc = () => {};
-    const cryptoAvailable = isCryptoAvailable();
     const focusFuncAction = () => {
       if (ifCtxIsInvalid(ctx, removeListeners)) {
         return;
       }
 
-      return focusFunc(cryptoAvailable);
+      return focusFunc();
     };
 
     const focusOnMessageHandler = (request, sender, sendResponse) => {

@@ -46,7 +46,7 @@ const handleSsid = async (deviceId, vaultId, itemId, more, setMore) => {
       return;
     }
 
-    await copyValue(ssid, deviceId, vaultId, item.id, 'ssid');
+    await copyValue(ssid);
     showToast(getMessage('notification_wifi_ssid_copied'), 'success');
   } catch (e) {
     showToast(getMessage('error_wifi_ssid_copy_failed'), 'error');

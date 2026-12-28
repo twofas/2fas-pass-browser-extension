@@ -71,7 +71,7 @@ const AutofillErrorItemDataLine = memo(function AutofillErrorItemDataLine (props
     }
 
     try {
-      await copyValue(value, deviceId, vaultId, itemId, type);
+      await copyValue(value);
       showToast(getMessage(messages.success), 'success');
     } catch (e) {
       showToast(getMessage(messages.error), 'error');

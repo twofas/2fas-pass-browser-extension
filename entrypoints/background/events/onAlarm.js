@@ -6,7 +6,7 @@
 
 import { autoClearClipboard, sifT2Reset } from '../utils';
 import { SIF_T2_RESET_REGEX } from '@/constants';
-import { AUTO_CLEAR_CLIPBOARD_REGEX } from '@/constants/clipboardFieldTypes';
+import AUTO_CLEAR_CLIPBOARD_ALARM from '@/constants/AUTO_CLEAR_CLIPBOARD_ALARM';
 import { resumeWsSession } from '../websocket/wsManager.js';
 import { KEEPALIVE_ALARM, stopKeepalive } from '../websocket/connect/keepalive.js';
 
@@ -44,12 +44,9 @@ const onAlarm = async alarm => {
       return true;
     }
 
-    const autoClearClipboardRegexTest = AUTO_CLEAR_CLIPBOARD_REGEX.exec(name);
-
-    if (autoClearClipboardRegexTest) {
-      const [, deviceId, vaultId, itemId, itemType] = autoClearClipboardRegexTest;
-      logger.info(LOGGER_CONSTANTS.CATEGORIES.SYSTEM, 'AlarmHandler - autoClearClipboard alarm', { deviceId, vaultId, itemId, itemType });
-      await autoClearClipboard(deviceId, vaultId, itemId, itemType);
+    if (name === AUTO_CLEAR_CLIPBOARD_ALARM) {
+      logger.info(LOGGER_CONSTANTS.CATEGORIES.SYSTEM, 'AlarmHandler - autoClearClipboard alarm');
+      await autoClearClipboard();
       return true;
     }
 

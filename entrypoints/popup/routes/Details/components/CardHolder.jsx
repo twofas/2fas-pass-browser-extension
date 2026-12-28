@@ -37,7 +37,7 @@ function CardHolder (props) {
       return;
     }
 
-    await copyValue(cardholder, data.item.deviceId, data.item.vaultId, data.item.id, 'cardHolder');
+    await copyValue(cardholder);
     showToast(getMessage('details_cardholder_copied'), 'success');
   }, [data.item.id]);
 

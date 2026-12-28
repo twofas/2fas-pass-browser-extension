@@ -46,7 +46,7 @@ const handleUsername = async (deviceId, vaultId, itemId, more, setMore) => {
       return;
     }
 
-    await copyValue(username, deviceId, vaultId, item.id, 'username');
+    await copyValue(username);
     showToast(getMessage('notification_username_copied'), 'success');
   } catch (e) {
     showToast(getMessage('error_username_copy_failed'), 'error');

@@ -70,7 +70,7 @@ function URLComponent (props) {
       return;
     }
 
-    await copyValue(uriText, data.item.deviceId, data.item.vaultId, data.item.id, 'uri');
+    await copyValue(uriText);
     showToast(getMessage('notification_uri_copied'), 'success');
   }, [data.item]);
 

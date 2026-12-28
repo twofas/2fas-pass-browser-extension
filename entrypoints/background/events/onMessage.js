@@ -113,7 +113,7 @@ const onMessage = (request, sender, sendResponse, migrations, savePromptActions,
               const autoClearValue = await checkStorageAutoClearActions();
 
               if (autoClearValue) {
-                await sendAutoClearAction(autoClearValue, request.cryptoAvailable, sender);
+                await sendAutoClearAction(autoClearValue, sender);
               }
             }
           });

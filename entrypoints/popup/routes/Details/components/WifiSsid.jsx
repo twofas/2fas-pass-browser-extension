@@ -43,7 +43,7 @@ function WifiSsid (props) {
     }
 
     try {
-      await copyValue(ssid, data.item.deviceId, data.item.vaultId, data.item.id, 'ssid');
+      await copyValue(ssid);
       showToast(getMessage('notification_wifi_ssid_copied'), 'success');
     } catch (e) {
       showToast(getMessage('error_wifi_ssid_copy_failed'), 'error');

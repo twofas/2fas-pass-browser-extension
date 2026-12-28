@@ -6,6 +6,7 @@
 
 import { cleanupDevices, isPaidDeviceConnected } from '@/partials/functions';
 import { regenerateLocalKey } from '../utils';
+import clearSessionOnLock from '@/partials/sessionStorage/clearSessionOnLock';
 
 /**
 * Checks whether there is nothing left to lock: the session storage is empty or holds only the local key written by the previous lock.
@@ -45,7 +46,7 @@ const onIdleStateChange = async state => {
 
     logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTH, 'IdleStateChange - auto-lock triggered', { autoIdleLock });
     await cleanupDevices();
-    await browser.storage.session.clear();
+    await clearSessionOnLock();
     logger.debug(LOGGER_CONSTANTS.CATEGORIES.STORAGE, 'BackgroundSW - session write - onIdleStateChange (clear all)');
     await regenerateLocalKey();
     return true;

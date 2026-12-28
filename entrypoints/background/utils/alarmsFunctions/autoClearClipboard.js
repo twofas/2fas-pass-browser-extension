@@ -8,16 +8,13 @@ import { sendMessageToTab, getPopupWindowData } from '@/partials/functions';
 import addAutoClearAction from './addAutoClearAction';
 
 /**
-* Function to automatically clear the clipboard.
+* Function to automatically clear the clipboard: queues the action of the copied value and asks the popup and tabs to check
+* their focus.
 * @async
-* @param {string} deviceId - The ID of the device.
-* @param {string} vaultId - The ID of the vault.
-* @param {string} itemId - The ID of the item to clear.
-* @param {string} itemType - The type of the item to clear ('password', 'username', 'uri', 'name', 'text', 'cardNumber', 'expirationDate', 'securityCode', 'cardHolder', 'wifiPassword', 'ssid').
 * @return {Promise<void>} A promise that resolves when the clipboard is cleared.
 */
-const autoClearClipboard = async (deviceId, vaultId, itemId, itemType) => {
-  await addAutoClearAction(deviceId, vaultId, itemId, itemType);
+const autoClearClipboard = async () => {
+  await addAutoClearAction();
 
   const data = { action: REQUEST_ACTIONS.FOCUS_CHECK };
   const allTabs = await browser.tabs.query({});

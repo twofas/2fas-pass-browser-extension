@@ -45,7 +45,7 @@ const handleCardSecurityCode = async (deviceId, vaultId, itemId, more, setMore) 
 
   try {
     const decryptedData = await item.decryptSif();
-    await copyValue(decryptedData.securityCode, deviceId, vaultId, item.id, 'securityCode');
+    await copyValue(decryptedData.securityCode);
     showToast(getMessage('notification_card_security_code_copied'), 'success');
   } catch (e) {
     showToast(getMessage('error_card_security_code_copy_failed'), 'error');
