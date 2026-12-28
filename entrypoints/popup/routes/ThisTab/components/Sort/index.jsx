@@ -75,7 +75,7 @@ const Sort = ({ selectedSort, onSortChange, forceClose }) => {
         ref={buttonRef}
         className={`${bS.btn} ${bS.btnFilter} ${bS.sort} ${isMenuOpen ? bS.btnFilterActive : ''}`}
         onClick={handleButtonClick}
-        title={getMessage('filters_button_title')}
+        title={getMessage('this_tab_sort')}
       >
         <SortIcon />
       </button>
