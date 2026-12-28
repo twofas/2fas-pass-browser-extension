@@ -111,6 +111,27 @@ describe('URIMatcher', () => {
     });
   });
 
+  describe('isUrl without a protocol', () => {
+    it('accepts registered top-level domains longer than six characters', () => {
+      assert.isTrue(URIMatcher.isUrl('example.solutions'));
+      assert.isTrue(URIMatcher.isUrl('portal.company'));
+      assert.isTrue(URIMatcher.isUrl('sub.example.international/login'));
+      assert.equal(URIMatcher.normalizeUrl('example.solutions'), 'https://example.solutions');
+    });
+
+    it('accepts internationalized hosts', () => {
+      assert.isTrue(URIMatcher.isUrl('bücher.de'));
+      assert.isTrue(URIMatcher.isUrl('пример.рф'));
+      assert.equal(URIMatcher.normalizeUrl('bücher.de'), URIMatcher.normalizeUrl('https://bücher.de'));
+    });
+
+    it('still rejects text whose last label is not a top-level domain', () => {
+      assert.isFalse(URIMatcher.isUrl('com.twofasapp'));
+      assert.isFalse(URIMatcher.isUrl('some.longerwordthansix'));
+      assert.isFalse(URIMatcher.isUrl('example.com_'));
+    });
+  });
+
   describe('isIp', () => {
     it('should return true if the text is an IP address', () => {
       // IP v4
@@ -154,17 +175,16 @@ describe('URIMatcher', () => {
     });
   });
 
-  describe('cleanURLParameters', () => {
-    it('should return the cleaned URL without tracker parameters', () => {
-      assert.strictEqual(URIMatcher.cleanURLParameters('https://www.domain.com/about-us/?moj_param=4&utm_source=google&utm_medium=profile&utm_campaign=gmb&test=true'), 'https://www.domain.com/about-us/?moj_param=4&test=true');
-      assert.strictEqual(URIMatcher.cleanURLParameters('https://www.domain.com/about-us/?utm_source=google&utm_medium=profile&utm_campaign=gmb'), 'https://www.domain.com/about-us/');
-      assert.strictEqual(URIMatcher.cleanURLParameters('https://localhost/about-us/?utm_source=google&utm_medium=profile&utm_campaign=gmb'), 'https://localhost/about-us/');
-      expect(() => URIMatcher.cleanURLParameters(123)).to.throw('Parameter is not a string');
-      expect(() => URIMatcher.cleanURLParameters({})).to.throw('Parameter is not a string');
-      expect(() => URIMatcher.cleanURLParameters(null)).to.throw('Parameter is not a string');
-      expect(() => URIMatcher.cleanURLParameters(undefined)).to.throw('Parameter is not a string');
-      expect(() => URIMatcher.cleanURLParameters('test')).to.throw('Parameter is not a valid URL');
-      expect(() => URIMatcher.cleanURLParameters('https://login.live.com, https://odc.officeapp.com')).to.throw('Parameter is not a valid URL');
+  describe('removeTrackers', () => {
+    it('removes the tracking parameters and keeps the others as written', () => {
+      assert.strictEqual(URIMatcher.removeTrackers('https://www.domain.com/about-us/?moj_param=4&utm_source=google&utm_medium=profile&utm_campaign=gmb&test=true'), 'https://www.domain.com/about-us/?moj_param=4&test=true');
+      assert.strictEqual(URIMatcher.removeTrackers('https://www.domain.com/about-us/?utm_source=google&utm_medium=profile&utm_campaign=gmb'), 'https://www.domain.com/about-us/');
+      assert.strictEqual(URIMatcher.removeTrackers('https://domain.com/?q=a%20b&gclid=1&q=c+d&x'), 'https://domain.com/?q=a%20b&q=c+d&x');
+      assert.strictEqual(URIMatcher.removeTrackers('https://domain.com/?UTM_Source=x&fbclid=1#section'), 'https://domain.com/#section');
+      assert.strictEqual(URIMatcher.removeTrackers('https://domain.com/#/route?utm_source=x'), 'https://domain.com/#/route?utm_source=x');
+      assert.strictEqual(URIMatcher.removeTrackers('https://domain.com/path'), 'https://domain.com/path');
+      assert.strictEqual(URIMatcher.removeTrackers('https://domain.com/?my_utm_source=1&%E0%A4%A=1'), 'https://domain.com/?my_utm_source=1&%E0%A4%A=1');
+      expect(() => URIMatcher.removeTrackers(123)).to.throw('Parameter is not a string');
     });
   });
 
@@ -293,6 +313,15 @@ describe('URIMatcher', () => {
 
   // Matchers
   describe('baseDomainMatch', () => {
+    it('should compare the whole public suffix, not only its first label', () => {
+      assert.isFalse(URIMatcher.baseDomainMatch('https://mybank.com.pl', 'https://mybank.com.ru/login'));
+      assert.isFalse(URIMatcher.baseDomainMatch('https://mybank.com.pl', 'https://mybank.com.de/login'));
+      assert.isFalse(URIMatcher.baseDomainMatch('https://amazon.co.uk', 'https://amazon.co.jp'));
+      assert.isFalse(URIMatcher.baseDomainMatch('https://domain.com', 'https://domain.com.pl'));
+      assert.isTrue(URIMatcher.baseDomainMatch('https://mybank.com.pl', 'https://login.mybank.com.pl/auth'));
+      assert.isTrue(URIMatcher.baseDomainMatch('https://www.amazon.co.uk/gp', 'https://smile.amazon.co.uk'));
+    });
+
     it('should return true if the base domain is matching', () => {
       // Domain 1
       assert.isTrue(URIMatcher.baseDomainMatch('https://www.domain.com/en/my.aspx?error=999', 'https://www.domain.com/en/my.aspx?error=999'));
@@ -407,6 +436,25 @@ describe('URIMatcher', () => {
   });
 
   describe('prefixMatch', () => {
+    it('should not match a longer host that only starts with the service host', () => {
+      assert.isFalse(URIMatcher.prefixMatch('https://example.com', 'https://example.com.evil.com/login'));
+      assert.isFalse(URIMatcher.prefixMatch('https://example.com', 'https://example.computer.org/'));
+      assert.isFalse(URIMatcher.prefixMatch('https://example.com/', 'https://example.com.evil.com/login'));
+      assert.isFalse(URIMatcher.prefixMatch('http://10.10.10.1', 'http://10.10.10.123/admin'));
+      assert.isFalse(URIMatcher.prefixMatch('example.com', 'https://example.community'));
+      assert.isFalse(URIMatcher.prefixMatch('https://example.com', 'https://example.com:8443/x'));
+      assert.isTrue(URIMatcher.prefixMatch('https://example.com:8443', 'https://example.com:8443/x'));
+      assert.isFalse(URIMatcher.prefixMatch('https://example.com:84', 'https://example.com:8443/x'));
+    });
+
+    it('should match the same host with any path, query or fragment', () => {
+      assert.isTrue(URIMatcher.prefixMatch('https://example.com', 'https://example.com'));
+      assert.isTrue(URIMatcher.prefixMatch('https://example.com', 'https://example.com/login'));
+      assert.isTrue(URIMatcher.prefixMatch('https://example.com', 'https://example.com/?next=1'));
+      assert.isTrue(URIMatcher.prefixMatch('http://10.10.10.1', 'http://10.10.10.1/admin'));
+      assert.isTrue(URIMatcher.prefixMatch('https://example.com/app', 'https://example.com/app2/login'));
+    });
+
     it('should return true if the prefix is matching', () => {
       // Domain 1
       assert.isFalse(URIMatcher.prefixMatch('https://www.sd.domain.com/en/my.aspx?error=999', 'https://www.domain.com/en/my.aspx?error=999'));
@@ -440,6 +488,33 @@ describe('URIMatcher', () => {
       expect(() => URIMatcher.prefixMatch(null)).to.throw('Parameter is not a string');
       expect(() => URIMatcher.prefixMatch(undefined)).to.throw('Parameter is not a string');
       expect(() => URIMatcher.prefixMatch('')).to.throw('Parameter is not a valid URL');
+    });
+  });
+
+  describe('exactMatch and tracking parameters', () => {
+    it('matches a page opened with tracking parameters', () => {
+      assert.isTrue(URIMatcher.exactMatch('https://a.com/login', 'https://a.com/login?utm_source=newsletter'));
+      assert.isTrue(URIMatcher.exactMatch('https://a.com/login', 'https://a.com/login/?gclid=abc&fbclid=def'));
+      assert.isTrue(URIMatcher.exactMatch('https://a.com/login?utm_campaign=x', 'https://a.com/login'));
+      assert.isTrue(URIMatcher.exactMatch('https://a.com/login?tab=1', 'https://a.com/login?utm_source=x&tab=1'));
+      assert.isTrue(URIMatcher.exactMatch('https://a.com', 'https://a.com/?utm_source=x'));
+    });
+
+    it('still tells apart every other parameter and the fragment', () => {
+      assert.isFalse(URIMatcher.exactMatch('https://a.com/login', 'https://a.com/login?tab=1'));
+      assert.isFalse(URIMatcher.exactMatch('https://a.com/login?tab=1', 'https://a.com/login?tab=2&utm_source=x'));
+      assert.isFalse(URIMatcher.exactMatch('https://a.com/login', 'https://a.com/login?utm_source=x#other'));
+    });
+
+    it('does not throw for internal pages', () => {
+      assert.isTrue(URIMatcher.exactMatch('chrome://settings', 'chrome://settings', true));
+    });
+  });
+
+  describe('prefixMatch and tracking parameters', () => {
+    it('matches a saved address with a query on a page that adds tracking parameters before it', () => {
+      assert.isTrue(URIMatcher.prefixMatch('https://a.com/app?tab=1', 'https://a.com/app?utm_source=x&tab=1&more=2'));
+      assert.isFalse(URIMatcher.prefixMatch('https://a.com/app?tab=1', 'https://a.com/app?utm_source=x&tab=2'));
     });
   });
 
@@ -768,6 +843,160 @@ describe('URIMatcher', () => {
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: '10.10.10.10/test', matcher: URIMatcher.M_EXACT_TYPE }), ['http://10.10.10.10/test', 'http://10.10.10.10/test/']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://localhost', matcher: URIMatcher.M_EXACT_TYPE }), ['http://localhost/']);
       assert.deepEqual(URIMatcher.generateDocumentUrlPatterns({ text: 'http://localhost/test', matcher: URIMatcher.M_EXACT_TYPE }), ['http://localhost/test', 'http://localhost/test/']);
+    });
+  });
+
+  describe('generateTrackerDocumentUrlPatterns', () => {
+    const trackerPatterns = (text, matcher) => URIMatcher.generateTrackerDocumentUrlPatterns({ text, matcher });
+
+    /**
+    * Tells whether a URL is matched by a match pattern, the way Chromium and Firefox do it: the path of the
+    * pattern is compared with the path and query of the URL, '*' stands for any text.
+    * @param {string} pattern - The match pattern.
+    * @param {string} url - The URL.
+    * @return {boolean} True when the pattern matches the URL.
+    */
+    const matchesPattern = (pattern, url) => {
+      const parsed = new URL(url);
+      const expression = pattern.split('*').map(part => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*');
+
+      return new RegExp(`^${expression}$`).test(`${parsed.origin}${parsed.pathname}${parsed.search}`);
+    };
+
+    const shownOn = (text, matcher, url) => [
+      ...URIMatcher.generateDocumentUrlPatterns({ text, matcher }),
+      ...trackerPatterns(text, matcher)
+    ].some(pattern => matchesPattern(pattern, url));
+
+    it('shows an Exact item on its page opened with tracking parameters, like exactMatch', () => {
+      const pages = [
+        'https://a.com/login?utm_source=newsletter',
+        'https://a.com/login?utm_source=x&utm_medium=y&utm_campaign=z',
+        'https://a.com/login/?gclid=abc',
+        'https://a.com/login?fbclid=abc&msclkid=def'
+      ];
+
+      pages.forEach(page => {
+        assert.isTrue(URIMatcher.exactMatch('https://a.com/login', page), page);
+        assert.isTrue(shownOn('https://a.com/login', URIMatcher.M_EXACT_TYPE, page), page);
+      });
+
+      assert.isTrue(shownOn('https://a.com', URIMatcher.M_EXACT_TYPE, 'https://a.com/?utm_source=x'));
+    });
+
+    it('shows an Exact item saved with a query when tracking parameters come before or after it', () => {
+      assert.isTrue(shownOn('https://a.com/login?tab=1', URIMatcher.M_EXACT_TYPE, 'https://a.com/login?tab=1&fbclid=abc'));
+      assert.isTrue(shownOn('https://a.com/login?tab=1', URIMatcher.M_EXACT_TYPE, 'https://a.com/login?utm_source=x&tab=1'));
+    });
+
+    it('does not show an Exact item for another parameter, another path or another host', () => {
+      assert.isFalse(shownOn('https://a.com/login', URIMatcher.M_EXACT_TYPE, 'https://a.com/login?tab=1'));
+      assert.isFalse(shownOn('https://a.com/login', URIMatcher.M_EXACT_TYPE, 'https://a.com/login?my_utm_source=x'));
+      assert.isFalse(shownOn('https://a.com/login', URIMatcher.M_EXACT_TYPE, 'https://a.com/login/other?utm_source=x'));
+      assert.isFalse(shownOn('https://a.com/login', URIMatcher.M_EXACT_TYPE, 'https://b.com/login?utm_source=x'));
+      assert.isFalse(shownOn('https://a.com/login?tab=1', URIMatcher.M_EXACT_TYPE, 'https://a.com/login?tab=2&utm_source=x'));
+    });
+
+    it('shows an Exact item when tracking parameters sit between the saved ones or in several places', () => {
+      const saved = 'https://a.com/login?a=1&b=2';
+
+      [
+        'https://a.com/login?a=1&utm_source=x&b=2',
+        'https://a.com/login?a=1&utm_source=x&utm_medium=y&b=2',
+        'https://a.com/login?utm_source=x&a=1&b=2&fbclid=y',
+        'https://a.com/login?utm_source=x&a=1&gclid=y&b=2&fbclid=z',
+        'https://a.com/login?a=1&b=2&msclkid=y'
+      ].forEach(page => {
+        assert.isTrue(URIMatcher.exactMatch(saved, page), page);
+        assert.isTrue(shownOn(saved, URIMatcher.M_EXACT_TYPE, page), page);
+      });
+
+      assert.isTrue(shownOn('https://a.com/login?tab=1', URIMatcher.M_EXACT_TYPE, 'https://a.com/login?utm_source=x&tab=1&fbclid=y'));
+    });
+
+    it('shows an Exact item when the tracking parameters are written in uppercase', () => {
+      [
+        'https://a.com/login?UTM_SOURCE=newsletter',
+        'https://a.com/login?UTM_SOURCE=x&UTM_MEDIUM=y',
+        'https://a.com/login/?GCLID=abc',
+        'https://a.com/login?FBCLID=abc'
+      ].forEach(page => {
+        assert.isTrue(URIMatcher.exactMatch('https://a.com/login', page), page);
+        assert.isTrue(shownOn('https://a.com/login', URIMatcher.M_EXACT_TYPE, page), page);
+      });
+
+      assert.isTrue(shownOn('https://a.com/login?a=1&b=2', URIMatcher.M_EXACT_TYPE, 'https://a.com/login?a=1&UTM_CAMPAIGN=x&b=2'));
+    });
+
+    it('shows an Exact item when the tracking parameters are written in any mix of letter case', () => {
+      [
+        'https://a.com/login?Utm_Source=newsletter',
+        'https://a.com/login?uTm_sOuRcE=x&UTM_medium=y',
+        'https://a.com/login?utm_Campaign=x',
+        'https://a.com/login/?GcLiD=abc',
+        'https://a.com/login?DClid=abc',
+        'https://a.com/login?FbClId=abc',
+        'https://a.com/login?MsClkId=abc',
+        'https://a.com/login?TwClid=abc',
+        'https://a.com/login?LmsId=abc',
+        'https://a.com/login?Mc_Eid=abc&mC_cId=def'
+      ].forEach(page => {
+        assert.isTrue(URIMatcher.exactMatch('https://a.com/login', page), page);
+        assert.isTrue(shownOn('https://a.com/login', URIMatcher.M_EXACT_TYPE, page), page);
+      });
+
+      assert.isTrue(shownOn('https://a.com/login?a=1&b=2', URIMatcher.M_EXACT_TYPE, 'https://a.com/login?a=1&Utm_Source=x&b=2&FbClid=y'));
+      assert.isTrue(shownOn('https://a.com/app?tab=1', URIMatcher.M_START_WITH_TYPE, 'https://a.com/app?Utm_Source=x&tab=1'));
+    });
+
+    it('lists every letter case of a text', () => {
+      assert.sameMembers(URIMatcher.getLetterCaseVariants('ab'), ['ab', 'aB', 'Ab', 'AB']);
+      assert.sameMembers(URIMatcher.getLetterCaseVariants('m_1'), ['m_1', 'M_1']);
+      assert.deepEqual(URIMatcher.getLetterCaseVariants(''), ['']);
+    });
+
+    it('never shows an item saved with parameters on a page that lacks one of them or has them in another order', () => {
+      const saved = 'https://a.com/login?a=1&b=2';
+
+      assert.isFalse(shownOn(saved, URIMatcher.M_EXACT_TYPE, 'https://a.com/login?a=1&utm_source=x'));
+      assert.isFalse(shownOn(saved, URIMatcher.M_EXACT_TYPE, 'https://a.com/login?utm_source=x&b=2'));
+      assert.isFalse(shownOn(saved, URIMatcher.M_EXACT_TYPE, 'https://a.com/login?b=2&utm_source=x&a=1'));
+      assert.isFalse(shownOn(saved, URIMatcher.M_EXACT_TYPE, 'https://a.com/login?a=1&c=3&b=2'));
+      assert.isFalse(shownOn(saved, URIMatcher.M_EXACT_TYPE, 'https://a.com/login?a=1&b=2&c=3'));
+    });
+
+    it('builds one pattern per beginning of a tracking parameter, letter case and place it can take', () => {
+      const pieces = URIMatcher.getTrackerPatternPieces();
+
+      assert.lengthOf(pieces, 60);
+      assert.lengthOf(new Set(pieces), 60);
+      assert.includeMembers(pieces, ['utm_*', 'UTM_*', 'Utm_*', 'uTm_*', 'gcl*', 'GcL*', 'dcl*', 'fbc*', 'FbC*', 'msc*', 'twc*', 'lms*', 'mc_*', 'Mc_*', 'mC_*', 'MC_*']);
+      assert.lengthOf(trackerPatterns('https://a.com', URIMatcher.M_EXACT_TYPE), pieces.length);
+      assert.lengthOf(trackerPatterns('https://a.com/login', URIMatcher.M_EXACT_TYPE), pieces.length * 2);
+      assert.lengthOf(trackerPatterns('https://a.com/login?tab=1', URIMatcher.M_EXACT_TYPE), pieces.length * 2 * 2);
+      assert.lengthOf(trackerPatterns('https://a.com/login?a=1&b=2', URIMatcher.M_EXACT_TYPE), pieces.length * 2 * 3);
+      assert.include(trackerPatterns('https://a.com/login', URIMatcher.M_EXACT_TYPE), 'https://a.com/login?utm_*');
+      assert.include(trackerPatterns('https://a.com/login', URIMatcher.M_EXACT_TYPE), 'https://a.com/login/?gcl*');
+      assert.include(trackerPatterns('https://a.com/login?a=1&b=2', URIMatcher.M_EXACT_TYPE), 'https://a.com/login?a=1&utm_*&b=2*');
+      assert.include(trackerPatterns('https://a.com/login?a=1&b=2', URIMatcher.M_EXACT_TYPE), 'https://a.com/login?a=1&b=2&FBC*');
+    });
+
+    it('ignores the tracking parameters saved in the address itself', () => {
+      assert.deepEqual(trackerPatterns('https://a.com/login?utm_source=saved', URIMatcher.M_EXACT_TYPE), trackerPatterns('https://a.com/login', URIMatcher.M_EXACT_TYPE));
+    });
+
+    it('shows a StartsWith item saved with a query when tracking parameters come before it or inside it', () => {
+      assert.isTrue(shownOn('https://a.com/app?tab=1', URIMatcher.M_START_WITH_TYPE, 'https://a.com/app?utm_source=x&tab=1&more=2'));
+      assert.isTrue(shownOn('https://a.com/app?tab=1', URIMatcher.M_START_WITH_TYPE, 'https://a.com/app?UTM_SOURCE=x&tab=1'));
+      assert.isTrue(shownOn('https://a.com/app?a=1&b=2', URIMatcher.M_START_WITH_TYPE, 'https://a.com/app?a=1&gclid=x&b=2&more=3'));
+      assert.isTrue(URIMatcher.prefixMatch('https://a.com/app?a=1&b=2', 'https://a.com/app?a=1&gclid=x&b=2&more=3'));
+      assert.isFalse(shownOn('https://a.com/app?tab=1', URIMatcher.M_START_WITH_TYPE, 'https://a.com/app?utm_source=x&tab=2'));
+    });
+
+    it('adds nothing where the base patterns already cover every query', () => {
+      assert.deepEqual(trackerPatterns('https://a.com/app', URIMatcher.M_START_WITH_TYPE), []);
+      assert.deepEqual(trackerPatterns('https://a.com', URIMatcher.M_DOMAIN_TYPE), []);
+      assert.deepEqual(trackerPatterns('https://a.com', URIMatcher.M_HOST_TYPE), []);
     });
   });
 });

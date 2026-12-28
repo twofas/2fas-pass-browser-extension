@@ -10,6 +10,8 @@ vi.mock('@/utils/CatchError.js', () => ({ default: vi.fn() }));
 vi.mock('../contextMenu/initContextMenu', () => ({ default: vi.fn(async () => {}) }));
 vi.mock('@/partials/sessionStorage/getItem', () => ({ default: vi.fn(async () => undefined) }));
 vi.mock('@/partials/sessionStorage/configured/getConfiguredBoolean', () => ({ default: vi.fn(async () => false) }));
+vi.mock('@/utils/getMessage.js', () => ({ getMessage: key => key }));
+vi.mock('@/partials/TwofasNotification', () => ({ default: { show: vi.fn(async () => {}) } }));
 
 vi.mock('../utils', () => ({
   openPopupWindowInNewWindow: vi.fn(async () => {}),
@@ -23,6 +25,7 @@ import getItem from '@/partials/sessionStorage/getItem';
 import getConfiguredBoolean from '@/partials/sessionStorage/configured/getConfiguredBoolean';
 import CatchError from '@/utils/CatchError.js';
 import { openPopupWindowInNewWindow, sendAutofillToTab, sendCardAutofillToTab, showPrivateAccessInfo } from '../utils';
+import TwofasNotification from '@/partials/TwofasNotification';
 import onContextMenuClick from './onContextMenuClick.js';
 
 const DEVICE_ID = '11111111-1111-4111-8111-111111111111';
@@ -159,3 +162,32 @@ describe('onContextMenuClick — the top "2FAS Pass Browser Extension" entry its
     expect(openPopupWindowInNewWindow).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('onContextMenuClick — an entry shown on a page the login does not match', () => {
+  const EXACT_LOGIN = { contentType: 'login', content: { uris: [{ text: 'https://a.com/login', matcher: 3 }] } };
+
+  it('fills on the page of the login opened with tracking parameters', async () => {
+    getItem.mockResolvedValue(EXACT_LOGIN);
+
+    const url = 'https://a.com/login?utm_source=newsletter';
+    const result = await onContextMenuClick({ ...AUTOFILL_INFO, pageUrl: url }, { id: 7, url });
+
+    expect(result).toBe(true);
+    expect(sendAutofillToTab).toHaveBeenCalledTimes(1);
+  });
+
+  it('fills nothing and tells the user when the page has other parameters than the Exact address allows', async () => {
+    getItem.mockResolvedValue(EXACT_LOGIN);
+
+    const url = 'https://a.com/login?utm_source=newsletter&tab=1';
+    const result = await onContextMenuClick({ ...AUTOFILL_INFO, pageUrl: url }, { id: 7, url });
+
+    expect(result).toBe(false);
+    expect(sendAutofillToTab).not.toHaveBeenCalled();
+    expect(TwofasNotification.show).toHaveBeenCalledWith({
+      Title: 'notification_send_autofill_to_tab_lack_of_service_title',
+      Message: 'notification_send_autofill_to_tab_lack_of_service_message'
+    }, 7, true);
+  });
+});
+

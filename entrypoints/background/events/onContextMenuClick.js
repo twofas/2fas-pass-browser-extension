@@ -10,6 +10,8 @@ import getItem from '@/partials/sessionStorage/getItem';
 import { PaymentCard } from '@/models/itemModels';
 import getConfiguredBoolean from '@/partials/sessionStorage/configured/getConfiguredBoolean';
 import initContextMenu from '../contextMenu/initContextMenu';
+import isLoginForPage from '../contextMenu/isLoginForPage';
+import TwofasNotification from '@/partials/TwofasNotification';
 
 /**
 * Function to handle a click on an item that can no longer be read, e.g. one left in the menu after the extension
@@ -69,6 +71,17 @@ const onContextMenuClick = async (info, tab) => {
       if (item.contentType === PaymentCard.contentType) {
         await sendCardAutofillToTab(tab.id, deviceId, vaultId, itemId, item);
       } else {
+        if (!isLoginForPage(item, info, tab)) {
+          logger.info(LOGGER_CONSTANTS.CATEGORIES.USER_ACTION, 'ContextMenuHandler - login does not match the page', { tabId: tab.id });
+
+          await TwofasNotification.show({
+            Title: getMessage('notification_send_autofill_to_tab_lack_of_service_title'),
+            Message: getMessage('notification_send_autofill_to_tab_lack_of_service_message')
+          }, tab.id, true);
+
+          return false;
+        }
+
         await sendAutofillToTab(tab.id, deviceId, vaultId, itemId, item);
       }
 

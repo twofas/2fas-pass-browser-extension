@@ -16,6 +16,10 @@ import { URL_REGEX, IP_REGEX } from '@/constants';
 class URIMatcher {
   static URL_REGEX = URL_REGEX;
   static IP_REGEX = IP_REGEX;
+  // A service URL that ends inside the host (no path, query or fragment) may only be
+  // followed by the end of the host: 'https://example.com' must not match 'https://example.com.evil.com'.
+  static AUTHORITY_ONLY_REGEX = /^[a-z][a-z0-9+.-]*:\/\/[^/?#]*$/;
+  static AUTHORITY_END_CHARS = new Set(['/', '?', '#']);
   static TRACKERS = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'dclid', 'fbclid', 'msclkid', 'twclid', 'lmsid', 'mc_eid', 'mc_cid']);
 
   static ADDITIONAL_PROTOCOLS = {
@@ -76,7 +80,7 @@ class URIMatcher {
       return url;
     }
 
-    const cleanedUrl = url.replace(/^[^a-zA-Z0-9]+/, '');
+    const cleanedUrl = url.replace(/^[^\p{L}\p{N}]+/u, '');
 
     if (this.PROTOCOL_REGEX[import.meta.env.BROWSER || 'chrome'].test(cleanedUrl)) {
       return cleanedUrl;
@@ -184,36 +188,47 @@ class URIMatcher {
     return url.replace(/(https?:\/\/)(www\.)/, '$1');
   }
 
-  static cleanURLParameters (url) {
+  /**
+  * Removes the tracking parameters (utm_*, gclid, fbclid, …) from the query of a URL, so a link opened from a
+  * campaign still matches the saved address. Every other parameter is kept exactly as written, in its order.
+  * @param {string} url - The URL.
+  * @return {string} The URL without tracking parameters; without the '?' when no parameter is left.
+  */
+  static removeTrackers (url) {
     if (!this.isText(url)) {
       throw new Error('Parameter is not a string');
     }
 
-    if (!this.isUrl(url)) {
-      throw new Error('Parameter is not a valid URL');
+    const queryStart = url.indexOf('?');
+    const hashStart = url.indexOf('#');
+
+    if (queryStart === -1 || (hashStart !== -1 && hashStart < queryStart)) {
+      return url;
     }
 
-    let urlObj;
+    const queryEnd = hashStart === -1 ? url.length : hashStart;
+    const keptParameters = url.slice(queryStart + 1, queryEnd).split('&').filter(parameter => {
+      const rawKey = parameter.split('=')[0];
+      let key = rawKey;
 
-    try {
-      urlObj = new URL(url);
-    } catch {
-      throw new Error('Parameter is not a valid URL');
-    }
+      try {
+        key = decodeURIComponent(rawKey.replace(/\+/g, ' '));
+      } catch {}
 
-    const searchParams = new URLSearchParams(urlObj.search);
-    const cleanedParams = {};
-
-    searchParams.forEach((value, key) => {
-      if (!this.TRACKERS.has(key)) {
-        cleanedParams[key] = value;
-      }
+      return !this.TRACKERS.has(key.toLowerCase());
     });
 
-    const cleanedUrl = new URL(urlObj.origin + urlObj.pathname);
-    cleanedUrl.search = new URLSearchParams(cleanedParams).toString();
+    return `${url.slice(0, queryStart)}${keptParameters.length > 0 ? `?${keptParameters.join('&')}` : ''}${url.slice(queryEnd)}`;
+  }
 
-    return this.normalizeIDN(cleanedUrl.href);
+  /**
+  * Normalizes a URL for the matchers that compare its query (StartsWith, Exact): tracking parameters do not count.
+  * @param {string} url - The URL.
+  * @param {boolean} [internalProtocols=false] - Whether browser-internal protocols are valid.
+  * @return {string} The normalized URL without tracking parameters.
+  */
+  static normalizeUrlWithoutTrackers (url, internalProtocols = false) {
+    return this.removeTrailingChars(this.removeTrackers(this.normalizeUrl(url, internalProtocols)));
   }
 
   static removeTrailingChars (url) {
@@ -342,7 +357,7 @@ class URIMatcher {
       }
     }
 
-    return serviceUrlParsed?.domain === browserUrlParsed?.domain && serviceUrlParsed?.topLevelDomains?.[0] === browserUrlParsed?.topLevelDomains?.[0];
+    return serviceUrlParsed?.domain === browserUrlParsed?.domain && serviceUrlParsed?.topLevelDomains?.join('.') === browserUrlParsed?.topLevelDomains?.join('.');
   }
 
   static hostMatch (serviceUrl, browserUrl, internalProtocols = false) {
@@ -366,14 +381,22 @@ class URIMatcher {
   }
 
   static prefixMatch (serviceUrl, browserUrl, internalProtocols = false) {
-    const normalizedServiceUrl = this.ignoreWWW(this.normalizeUrl(serviceUrl, internalProtocols));
-    const normalizedBrowserUrl = this.ignoreWWW(this.normalizeUrl(browserUrl, internalProtocols));
+    const normalizedServiceUrl = this.ignoreWWW(this.normalizeUrlWithoutTrackers(serviceUrl, internalProtocols));
+    const normalizedBrowserUrl = this.ignoreWWW(this.normalizeUrlWithoutTrackers(browserUrl, internalProtocols));
 
-    return normalizedBrowserUrl.startsWith(normalizedServiceUrl);
+    if (!normalizedBrowserUrl.startsWith(normalizedServiceUrl)) {
+      return false;
+    }
+
+    if (normalizedBrowserUrl.length === normalizedServiceUrl.length || !this.AUTHORITY_ONLY_REGEX.test(normalizedServiceUrl)) {
+      return true;
+    }
+
+    return this.AUTHORITY_END_CHARS.has(normalizedBrowserUrl[normalizedServiceUrl.length]);
   }
 
   static exactMatch (serviceUrl, browserUrl, internalProtocols = false) {
-    return this.normalizeUrl(serviceUrl, internalProtocols) === this.normalizeUrl(browserUrl, internalProtocols);
+    return this.normalizeUrlWithoutTrackers(serviceUrl, internalProtocols) === this.normalizeUrlWithoutTrackers(browserUrl, internalProtocols);
   }
 
   static getMatchedAccounts (items, tabUrl) {
@@ -528,6 +551,103 @@ class URIMatcher {
     }
 
     return [...new Set(patterns.map(pattern => this.removePatternPort(pattern)))];
+  }
+
+  /**
+  * Lists every way of writing a text in lowercase and uppercase letters ('ab' → 'ab', 'aB', 'Ab', 'AB').
+  * Characters without a case (digits, '_') are kept.
+  * @param {string} text - The text.
+  * @return {string[]} The variants.
+  */
+  static getLetterCaseVariants (text) {
+    let variants = [''];
+
+    for (const character of text) {
+      const lower = character.toLowerCase();
+      const upper = character.toUpperCase();
+      const choices = lower === upper ? [character] : [lower, upper];
+
+      variants = variants.flatMap(variant => choices.map(choice => variant + choice));
+    }
+
+    return variants;
+  }
+
+  /**
+  * Lists the pattern pieces that stand for a tracking parameter in a match pattern. A match pattern compares
+  * letter case and the matchers do not, so a piece is the beginning of the parameter name in every letter case,
+  * followed by '*': 'utm_*' for the utm_ family, 'mc_*' for mc_eid and mc_cid, the first three letters for the
+  * click identifiers ('gcl*' for gclid). Whole names in every letter case would take hundreds of patterns for
+  * each address. A piece can match another parameter that starts the same way; the click on the menu entry is
+  * checked with the matcher itself (isLoginForPage).
+  * @return {string[]} The pattern pieces.
+  */
+  static getTrackerPatternPieces () {
+    const beginnings = new Set();
+
+    this.TRACKERS.forEach(tracker => {
+      const separator = tracker.indexOf('_');
+
+      beginnings.add(separator !== -1 && separator <= 3 ? tracker.slice(0, separator + 1) : tracker.slice(0, 3));
+    });
+
+    return [...beginnings].flatMap(beginning => this.getLetterCaseVariants(beginning).map(variant => `${variant}*`));
+  }
+
+  /**
+  * Generates the extra document URL patterns that show an item on its page opened with tracking parameters. The
+  * Exact and StartsWith matchers ignore those parameters (removeTrackers), but a match pattern compares the query
+  * too, so the base patterns would hide the item there. A match pattern cannot say "only tracking parameters".
+  * Each of these patterns names the place of the first tracking parameter: before the saved parameters, between
+  * two of them or after the last one. The saved parameters before it must be there exactly, the ones after it
+  * must follow in order, with anything in between (more tracking parameters, as far as a pattern can tell). So a
+  * pattern can match a page the matcher rejects, but only one that carries a tracking parameter; the click on the
+  * menu entry is checked with the matcher itself (isLoginForPage). Safari matches patterns without the query, so
+  * it needs none.
+  * @param {Object} uri - The URI object ({ text, matcher }).
+  * @return {string[]} The match patterns; empty for the matchers whose base patterns already cover every query.
+  */
+  static generateTrackerDocumentUrlPatterns (uri) {
+    if (import.meta.env.BROWSER === 'safari' || (uri?.matcher !== this.M_EXACT_TYPE && uri?.matcher !== this.M_START_WITH_TYPE)) {
+      return [];
+    }
+
+    if (!this.isText(uri?.text) || uri.text.length <= 0) {
+      return [];
+    }
+
+    const isExact = uri.matcher === this.M_EXACT_TYPE;
+    const textWithoutTrackers = this.removeTrackers(this.normalizeUrl(uri.text));
+    const basePatterns = this.generateDocumentUrlPatternsWithPort({ text: textWithoutTrackers, matcher: uri.matcher });
+    const trackerPieces = this.getTrackerPatternPieces();
+    const patterns = new Set();
+
+    basePatterns.forEach(basePattern => {
+      const queryStart = basePattern.indexOf('?');
+
+      if (queryStart === -1) {
+        // A StartsWith pattern without a query ends with '*' and matches every query already.
+        if (isExact) {
+          trackerPieces.forEach(piece => patterns.add(`${basePattern}?${piece}`));
+        }
+
+        return;
+      }
+
+      const head = basePattern.slice(0, queryStart);
+      // A StartsWith pattern ends with '*': the saved query is a prefix and whatever follows it is covered by the base pattern.
+      const savedParameters = basePattern.slice(queryStart + 1).replace(/\*$/, '').split('&');
+      const lastPosition = isExact ? savedParameters.length : savedParameters.length - 1;
+
+      for (let position = 0; position <= lastPosition; position++) {
+        const before = savedParameters.slice(0, position).map(parameter => `${parameter}&`).join('');
+        const after = savedParameters.slice(position).map(parameter => `&${parameter}*`).join('');
+
+        trackerPieces.forEach(piece => patterns.add(`${head}?${before}${piece}${after}`));
+      }
+    });
+
+    return [...patterns];
   }
 
   /**

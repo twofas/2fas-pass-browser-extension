@@ -188,7 +188,7 @@ export default class Login extends Item {
 
       if (recognizedURIs?.urls && recognizedURIs?.urls.length > 0) {
         recognizedURIs.urls.forEach(uri => {
-          const patterns = URIMatcher.generateDocumentUrlPatterns(uri);
+          const patterns = [...URIMatcher.generateDocumentUrlPatterns(uri), ...URIMatcher.generateTrackerDocumentUrlPatterns(uri)];
 
           if (patterns && patterns.length > 0) {
             patterns.forEach(pattern => documentUrlPatterns.add(pattern));
