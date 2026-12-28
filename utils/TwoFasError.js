@@ -429,6 +429,23 @@ class TwoFasError extends Error {
       message: 'decryptSif: error decrypting password',
       code: 9104
     },
+    // ENCRYPT SIF
+    encryptSifGetKey: {
+      message: 'encryptSif: error getting item key',
+      code: 9105
+    },
+    encryptSifStorageGetKey: {
+      message: 'encryptSif: error getting item key from storage',
+      code: 9106
+    },
+    encryptSifImportKey: {
+      message: 'encryptSif: error importing key',
+      code: 9107
+    },
+    encryptSifEncrypt: {
+      message: 'encryptSif: error encrypting value',
+      code: 9108
+    },
     // SEND AUTOFILL TO TAB
     sendAutofillToTabToTabService: {
       message: 'sendAutofillToTab: service error',

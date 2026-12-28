@@ -819,6 +819,10 @@
     "message": "Download app for Android",
     "description": "Button label for downloading the Android app"
   },
+  "install_scan": {
+    "message": "Scan QR code",
+    "description": "Label of the button showing the QR code with the mobile app download link"
+  },
   "licenses_page_title": {
     "message": "Open source licenses",
     "description": "Page title of the open source licenses page"
@@ -1514,6 +1518,10 @@
   "details_wifi_hidden_no": {
     "message": "No",
     "description": "Option label for hidden network disabled"
+  },
+  "details_remove_domain": {
+    "message": "Remove domain",
+    "description": "Title of the button removing a domain (URI) from an item"
   },
   "details_tags_label": {
     "message": "Tags",

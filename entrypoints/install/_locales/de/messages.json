@@ -66,5 +66,9 @@
   "install_download_android_app": {
     "message": "App für Android herunterladen",
     "description": "Button label for downloading the Android app"
+  },
+  "install_scan": {
+    "message": "QR-Code scannen",
+    "description": "Label of the button showing the QR code with the mobile app download link"
   }
 }

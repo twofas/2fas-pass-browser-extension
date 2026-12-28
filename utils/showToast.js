@@ -18,7 +18,7 @@ import isText from '@/partials/functions/isText';
 */
 const showToast = (message, type = 'info', autoClose, options = {}) => {
   if (!isText(message)) {
-    throw new TwoFasError(TwoFasError.errors.toastMessageNotString, { additional: { func: 'showToast', message } });
+    throw new TwoFasError(TwoFasError.internalErrors.toastMessageNotString, { additional: { func: 'showToast', message } });
   }
 
   if (options.toastId && toast.isActive(options.toastId)) {

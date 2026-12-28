@@ -9,7 +9,7 @@
 * @return {string} The name of the operating system.
 */
 const getOSName = () => {
-  let osName = getMessage('unknownOS');
+  let osName = getMessage('unknown');
 
   if (navigator.userAgentData) {
     osName = navigator.userAgentData.platform;

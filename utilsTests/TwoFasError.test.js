@@ -5,6 +5,9 @@
 // See LICENSE file for full terms
 
 import { describe, it, expect } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { cwd } from 'node:process';
 
 /**
 * Creates a TwoFasError while recording what its constructor hands to the Error constructor.
@@ -78,3 +81,55 @@ describe('TwoFasError', () => {
     expect(new TwoFasError(TwoFasError.errors.generateEphemeralKeys, { consoleLog: false }).consoleLog).toBe(false);
   });
 });
+
+describe('TwoFasError — the error table', () => {
+  const SOURCE_FILE = /\.(js|jsx)$/;
+  const SKIPPED_DIRECTORIES = new Set(['node_modules', '.output', '.wxt', 'testFiles', 'public', 'mobile-mock', '.git']);
+
+  /**
+  * Lists the source files of the project, tests left out.
+  * @param {string} directory - The directory to read.
+  * @return {string[]} The file paths.
+  */
+  const listSourceFiles = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    const path = join(directory, entry.name);
+
+    if (entry.isDirectory()) {
+      return SKIPPED_DIRECTORIES.has(entry.name) || entry.name.endsWith('.xcodeproj') ? [] : listSourceFiles(path);
+    }
+
+    return SOURCE_FILE.test(entry.name) && !entry.name.includes('.test.') ? [path] : [];
+  });
+
+  it('defines every error the code throws: a missing one is reported as the unknown error', () => {
+    const missing = [];
+
+    listSourceFiles(cwd()).forEach(path => {
+      const source = readFileSync(path, 'utf8');
+
+      for (const [, table, key] of source.matchAll(/TwoFasError\.(errors|internalErrors)\.([A-Za-z0-9_]+)/g)) {
+        if (!TwoFasError[table][key]) {
+          missing.push(`${table}.${key} (${path.replace(cwd(), '')})`);
+        }
+      }
+    });
+
+    expect(missing).toEqual([]);
+  });
+
+  it('gives every error its own code', () => {
+    const codes = [...Object.values(TwoFasError.errors), ...Object.values(TwoFasError.internalErrors)].map(error => error.code);
+    const repeated = codes.filter((code, index) => codes.indexOf(code) !== index);
+
+    expect(repeated).toEqual([]);
+  });
+
+  it.each(['encryptSifGetKey', 'encryptSifStorageGetKey', 'encryptSifImportKey', 'encryptSifEncrypt'])('reports %s with its own message and code', key => {
+    const error = new TwoFasError(TwoFasError.internalErrors[key]);
+
+    expect(error.message).toMatch(/^encryptSif: /);
+    expect(error.code).toBe(TwoFasError.internalErrors[key].code);
+    expect(error.code).not.toBe(new TwoFasError().code);
+  });
+});
+

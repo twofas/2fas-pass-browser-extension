@@ -41,8 +41,20 @@ const downloadXcstrings = async url => {
       });
 
       res.on('end', () => {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          reject(new Error(`Loco answered with HTTP ${res.statusCode}; the string catalogs were not changed`));
+          return;
+        }
+
         try {
           const parsed = JSON.parse(data);
+
+          // A string catalog always has its strings; an error answer written over it would empty both Xcode projects.
+          if (!parsed || typeof parsed !== 'object' || typeof parsed.strings !== 'object' || parsed.strings === null) {
+            reject(new Error('Loco did not answer with a string catalog; the string catalogs were not changed'));
+            return;
+          }
+
           resolve(parsed);
         } catch (err) {
           reject(new Error(`Failed to parse xcstrings response: ${err.message}`));

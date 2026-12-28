@@ -187,6 +187,7 @@ const downloadFiles = async urls => {
  */
 const updateFiles = (locoFiles, messagesContent) => {
   const unusedKeysByLanguage = {};
+  const emptyKeys = [];
 
   locoFiles.forEach(locoFile => {
     const { language, data } = locoFile;
@@ -201,8 +202,15 @@ const updateFiles = (locoFiles, messagesContent) => {
         const fileKeysSet = new Set(fileKeys);
 
         if (fileKeysSet.has(key)) {
-          file.data[key] = data[key];
           used = true;
+
+          // An untranslated key comes from Loco with an empty message: keep the local text instead of shipping a blank.
+          if (typeof data[key]?.message === 'string' && data[key].message.trim() === '' && file.data[key]?.message) {
+            emptyKeys.push(`[${language}] ${key}`);
+            return;
+          }
+
+          file.data[key] = data[key];
         }
       });
 
@@ -226,6 +234,13 @@ const updateFiles = (locoFiles, messagesContent) => {
       });
     }
   });
+
+  if (emptyKeys.length > 0) {
+    console.log(`\n${emptyKeys.length} keys are empty in Loco; the local text was kept:`);
+    emptyKeys.forEach(key => {
+      console.log(`  - ${key}`);
+    });
+  }
 
   messagesContent.forEach(file => {
     fs.writeFileSync(file.path, JSON.stringify(file.data, null, 2), 'utf8');
