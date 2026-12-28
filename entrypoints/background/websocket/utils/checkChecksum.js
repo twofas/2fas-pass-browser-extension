@@ -12,7 +12,7 @@
 */
 const checkChecksum = (internalChecksum, checksum) => {
   if (internalChecksum !== checksum) {
-    throw new TwoFasError(TwoFasError.errors.checkChecksum.message);
+    throw new TwoFasError(TwoFasError.errors.checkChecksum);
   }
 };
 

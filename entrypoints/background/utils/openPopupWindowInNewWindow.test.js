@@ -96,4 +96,12 @@ describe('openPopupWindowInNewWindow — reused popup window', () => {
     expect(browser.windows.create).not.toHaveBeenCalled();
     expect(browser.windows.get).not.toHaveBeenCalled();
   });
+
+  it('only focuses the existing popup window when there is no route to open', async () => {
+    await openPopupWindowInNewWindow();
+
+    expect(browser.tabs.update).not.toHaveBeenCalled();
+    expect(browser.windows.update).toHaveBeenCalledWith(9, { focused: true });
+    expect(browser.windows.create).not.toHaveBeenCalled();
+  });
 });

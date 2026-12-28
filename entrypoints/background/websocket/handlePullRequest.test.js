@@ -203,4 +203,22 @@ describe('handlePullRequest trimmed item values', () => {
 
     expect(wifi.data).toEqual({ contentType: 'wifi', vaultId: 'vault-1', itemId: 'item-2', content: { hidden: true, securityType: 'wpa3' }, securityType: 1, tags: ['tag-1'] });
   });
+
+  it.each([
+    ['login', { s_password: { value: 'secret', action: 'set' } }, content => content.s_password.value],
+    ['secureNote', { name: 'Note', s_text: 'secret' }, content => content.s_text],
+    ['paymentCard', { name: 'Card', s_cardNumber: 'secret' }, content => content.s_cardNumber],
+    ['wifi', { name: 'Home', s_wifi_password: 'secret' }, content => content.s_wifi_password]
+  ])('leaves the request of a new %s as it was, so a second attempt encrypts the same secret again', async (contentType, content, readSecret) => {
+    const state = { action: PULL_REQUEST_TYPES.ADD_DATA, data: { contentType, content } };
+
+    const first = await sendPullRequest(state);
+
+    expect(readSecret(state.data.content)).toBe('secret');
+
+    const second = await sendPullRequest(state);
+
+    expect(await decrypt(readSecret(first.data.content))).toBe('secret');
+    expect(await decrypt(readSecret(second.data.content))).toBe('secret');
+  });
 });

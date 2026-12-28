@@ -20,6 +20,8 @@ vi.mock('../migrations', () => ({ default: (...args) => runMigrations(...args) }
 const onWsMessage = vi.fn(() => true);
 vi.mock('./onWsMessage', () => ({ default: (...args) => onWsMessage(...args) }));
 vi.mock('./onPromptMessage', () => ({ default: vi.fn(() => false) }));
+const onConfiguredChange = vi.fn(async () => true);
+vi.mock('./onConfiguredChange', () => ({ default: (...args) => onConfiguredChange(...args) }));
 vi.mock('../devE2E', () => ({ default: vi.fn(() => false) }));
 vi.mock('@/partials/functions', () => ({ isText: vi.fn(), checkStorageAutoClearActions: vi.fn() }));
 vi.mock('../tabs/onTabFocused', () => ({ default: vi.fn() }));
@@ -124,6 +126,7 @@ describe('createMessageRouter — extension reset', () => {
     expect(await storage.getItem('local:theme')).toBeNull();
     expect(runMigrations).toHaveBeenCalledTimes(1);
     expect(openInstallPage).toHaveBeenCalledTimes(1);
+    expect(onConfiguredChange).toHaveBeenCalledWith(false);
   });
 
   it('waits for an initialization started by the same wake-up, so the migration runs never overlap', async () => {

@@ -53,13 +53,14 @@ const onStorageChange = async (change, areaName, migrations) => {
 
     case 'local': {
       try {
-        if (change.contextMenu) {
-          await initContextMenu();
-        }
-
         if (change.lang) {
           resetI18nCache();
           await initI18n();
+        }
+
+        // The titles of the context menu come from the i18n texts, so a new language rebuilds it too.
+        if (change.contextMenu || change.lang) {
+          await initContextMenu();
         }
       } catch (e) {
         await CatchError(e);

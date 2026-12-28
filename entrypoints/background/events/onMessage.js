@@ -5,8 +5,8 @@
 // See LICENSE file for full terms
 
 import { isText, checkStorageAutoClearActions } from '@/partials/functions';
-import { openBrowserPage, openPopupWindowInNewWindow, openInstallPage, getLocalKey, sendAutoClearAction, handleAutofillCardWithPermission, handleAutofillWithPermission, processCrossDomainDialogResult, processMatchingLoginsResult, processSavePromptResult, handleLogEvent } from '../utils';
-import { resetStorage } from '../migrations/initializeStorage';
+import { openBrowserPage, openPopupWindowInNewWindow, getLocalKey, sendAutoClearAction, handleAutofillCardWithPermission, handleAutofillWithPermission, processCrossDomainDialogResult, processMatchingLoginsResult, processSavePromptResult, handleLogEvent } from '../utils';
+import handleResetExtension from './handleResetExtension';
 import onTabFocused from '../tabs/onTabFocused';
 import shouldHandleTabFocus from '../tabs/shouldHandleTabFocus';
 import handleCheckShareLinkSupport from './handleCheckShareLinkSupport';
@@ -83,8 +83,7 @@ const onMessage = (request, sender, sendResponse, migrations, savePromptActions,
       }
 
       case REQUEST_ACTIONS.RESET_EXTENSION: {
-        resetStorage(migrations)
-          .then(async () => { await openInstallPage(); })
+        handleResetExtension(migrations)
           .then(() => { sendResponse({ status: 'ok' }); })
           .catch(e => { sendResponse({ status: 'error', message: e.message }); });
 

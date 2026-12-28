@@ -89,6 +89,14 @@ describe('push message not delivered (fcmStatus failed or skipped)', () => {
     expect(wsNotify).toHaveBeenCalledWith('stateChange', expect.objectContaining({ openAppRequired: true }));
   });
 
+  it('starts nothing for a request without an action: no push, no active state', async () => {
+    const result = await startFetch(undefined, undefined, undefined);
+
+    expect(result.status).toBe('error');
+    expect(getCurrentDevice).not.toHaveBeenCalled();
+    expect(getPublicState().active).toBe(false);
+  });
+
   it('connect by push does not ask to open the app when the push message was sent', async () => {
     sendPush.mockResolvedValueOnce({ notificationId: 'N-1', fcmStatus: 'success' });
 

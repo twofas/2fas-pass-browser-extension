@@ -265,6 +265,11 @@ const startFetch = async (fetchAction, fetchData, from) => {
     return { status: 'busy', state: getPublicState() };
   }
 
+  // Without an action the mobile app would get a push it cannot answer: the request ends with an error on both sides.
+  if (!fetchAction) {
+    return { status: 'error', message: getMessage('error_general') };
+  }
+
   resetState();
   wsState.type = 'fetch';
   wsState.active = true;

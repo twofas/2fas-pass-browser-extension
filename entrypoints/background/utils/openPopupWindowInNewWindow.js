@@ -39,7 +39,10 @@ const openPopupWindowInNewWindow = async data => {
 
     if (windowData && windowData?.windowId && windowData?.id) {
       try {
-        await browser.tabs.update(windowData.id, { url: `popup.html#${data.pathname}?newWindow` });
+        if (data?.pathname) {
+          await browser.tabs.update(windowData.id, { url: `popup.html#${data.pathname}?newWindow` });
+        }
+
         await browser.windows.update(windowData.windowId, { focused: true });
         createNewWindow = false;
       } catch {}

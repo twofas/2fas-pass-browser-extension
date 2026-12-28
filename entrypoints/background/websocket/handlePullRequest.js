@@ -83,6 +83,9 @@ const handlePullRequest = async (json, hkdfSaltAB, sessionKeyForHKDF, state) => 
         throw new TwoFasError(TwoFasError.errors.newLoginNoData);
       }
 
+      // The secrets are encrypted in place below. Work on a copy: the caller's request stays as sent, so the same
+      // request can be sent again (a retry after a timeout) without encrypting ciphertext.
+      state = { ...state, data: structuredClone(state.data) };
       state.data.content = trimItemContent(state.data.content);
 
       switch (state.data.contentType) {

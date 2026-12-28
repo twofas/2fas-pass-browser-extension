@@ -105,8 +105,8 @@ const shortcutAutofill = async () => {
 
   if (!tabs || tabs.length <= 0) {
     return TwofasNotification.show({
-      title: getMessage('notification_shortcut_autofill_no_active_tab_title'),
-      message: getMessage('notification_shortcut_autofill_no_active_tab_message')
+      Title: getMessage('notification_shortcut_autofill_no_active_tab_title'),
+      Message: getMessage('notification_shortcut_autofill_no_active_tab_message')
     }, null, true);
   }
 
@@ -117,8 +117,8 @@ const shortcutAutofill = async () => {
 
   if (tabIsInternal(tab)) {
     return TwofasNotification.show({
-      title: getMessage('notification_shortcut_autofill_internal_page_title'),
-      message: getMessage('notification_shortcut_autofill_internal_page_message')
+      Title: getMessage('notification_shortcut_autofill_internal_page_title'),
+      Message: getMessage('notification_shortcut_autofill_internal_page_message')
     }, tab.id, true);
   }
 

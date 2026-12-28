@@ -135,9 +135,16 @@ const defaultStorage = async () => {
 
   await storage.setItems(itemsToSet);
 
-  // SET PASSWORD SAVING SAVING ENABLED TO FALSE
-  if (browser?.privacy?.services?.passwordSavingEnabled && import.meta.env.BROWSER !== 'safari') {
-    await browser.privacy.services.passwordSavingEnabled.set({ value: false });
+  // SET PASSWORD SAVING ENABLED TO FALSE, unless the user chose the browser to save passwords. A browser that refuses
+  // the change (a setting controlled by a policy) must not fail the migration: the later ones would never run.
+  const savePromptByBrowser = storageData?.savePrompt === 'browser';
+
+  if (!savePromptByBrowser && browser?.privacy?.services?.passwordSavingEnabled && import.meta.env.BROWSER !== 'safari') {
+    try {
+      await browser.privacy.services.passwordSavingEnabled.set({ value: false });
+    } catch (e) {
+      await CatchError(e);
+    }
   }
 };
 

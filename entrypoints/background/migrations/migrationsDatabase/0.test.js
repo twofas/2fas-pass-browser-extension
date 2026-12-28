@@ -64,6 +64,19 @@ describe('migration 0 — initial default storage', () => {
       await expect(storage.getItem('local:savePromptIgnoreDomains')).resolves.toEqual([]);
     });
 
+    it('turns the password saving of the browser off', async () => {
+      await migration();
+
+      expect(browser.privacy.services.passwordSavingEnabled.set).toHaveBeenCalledWith({ value: false });
+    });
+
+    it('finishes when the browser refuses to change its password saving (a setting controlled by a policy)', async () => {
+      browser.privacy.services.passwordSavingEnabled.set = vi.fn().mockRejectedValue(new Error('controlled by policy'));
+
+      await expect(migration()).resolves.toBeUndefined();
+      await expect(storage.getItem('local:savePrompt')).resolves.toBe('default');
+    });
+
     it('generates the persistent keys and the security icon', async () => {
       await migration();
 
@@ -102,6 +115,12 @@ describe('migration 0 — initial default storage', () => {
         { key: 'local:savePrompt', value: 'browser' },
         { key: 'local:savePromptIgnoreDomains', value: ['example.com'] }
       ]);
+    });
+
+    it('leaves the password saving of the browser on for a user who chose the browser to save passwords', async () => {
+      await migration();
+
+      expect(browser.privacy.services.passwordSavingEnabled.set).not.toHaveBeenCalled();
     });
 
     it('does not regenerate the persistent keys or security icon', async () => {
