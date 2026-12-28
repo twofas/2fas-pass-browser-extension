@@ -49,6 +49,11 @@ const listGitIgnoredPaths = root => {
 export default defineWxtModule({
   setup (wxt) {
     wxt.hook('zip:start', wxt => {
+      // Development packages are never submitted to a store, so they get no sources zip.
+      if (wxt.config.mode === 'development') {
+        wxt.config.zip.zipSources = false;
+      }
+
       if (!wxt.config.zip.zipSources) {
         return;
       }

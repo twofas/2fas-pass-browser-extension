@@ -31,12 +31,13 @@ const writeProjectFile = (relativePath, content = 'x') => {
  * Runs the module's zip:start hook against a fake WXT instance.
  * @param {Object} options - Options.
  * @param {boolean} options.zipSources - Whether the browser zips sources.
- * @return {Promise<string[]>} The resulting excludeSources list.
+ * @param {string} [options.mode] - Build mode.
+ * @return {Promise<Object>} The resulting zip config.
  */
-const runZipStart = async ({ zipSources }) => {
+const runZipStartConfig = async ({ zipSources, mode = 'production' }) => {
   const hooks = {};
   const wxt = {
-    config: { zip: { zipSources, sourcesRoot: root, excludeSources: ['**/node_modules'] } },
+    config: { mode, zip: { zipSources, sourcesRoot: root, excludeSources: ['**/node_modules'] } },
     hook: (name, callback) => {
       hooks[name] = callback;
     }
@@ -45,8 +46,15 @@ const runZipStart = async ({ zipSources }) => {
   excludeGitIgnoredSources.setup(wxt);
   await hooks['zip:start'](wxt);
 
-  return wxt.config.zip.excludeSources;
+  return wxt.config.zip;
 };
+
+/**
+ * Runs the module's zip:start hook and returns the exclude globs.
+ * @param {Object} options - Options of runZipStartConfig.
+ * @return {Promise<string[]>} The resulting excludeSources list.
+ */
+const runZipStart = async options => (await runZipStartConfig(options)).excludeSources;
 
 /**
  * Lists the files WXT would put into the sources zip (same glob call as WXT's zipDir).
@@ -134,5 +142,32 @@ describe('modules/2.excludeGitIgnoredSources', () => {
     const excludeSources = await runZipStart({ zipSources: false });
 
     expect(excludeSources).toEqual(['**/node_modules']);
+  });
+
+  it('turns the sources zip off in development mode, without asking git', async () => {
+    const previousCeiling = env.GIT_CEILING_DIRECTORIES;
+    env.GIT_CEILING_DIRECTORIES = path.dirname(root);
+
+    try {
+      const zip = await runZipStartConfig({ zipSources: true, mode: 'development' });
+
+      expect(zip.zipSources).toBe(false);
+      expect(zip.excludeSources).toEqual(['**/node_modules']);
+    } finally {
+      if (previousCeiling === undefined) {
+        delete env.GIT_CEILING_DIRECTORIES;
+      } else {
+        env.GIT_CEILING_DIRECTORIES = previousCeiling;
+      }
+    }
+  });
+
+  it('keeps the sources zip in production mode', async () => {
+    execFileSync('git', ['init', '--quiet'], { cwd: root });
+    writeProjectFile('package.json', '{}');
+
+    const zip = await runZipStartConfig({ zipSources: true, mode: 'production' });
+
+    expect(zip.zipSources).toBe(true);
   });
 });
