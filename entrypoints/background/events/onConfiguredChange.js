@@ -4,14 +4,26 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
-import contextMenuConfigured from '../contextMenu/contextMenuConfigured';
-import contextMenuNotConfigured from '../contextMenu/contextMenuNotConfigured';
+import initContextMenu from '../contextMenu/initContextMenu';
 import { updateBadge, updateContextMenu, setBadgeLocked, notifyShareTabs } from '../utils';
 import getItems from '@/partials/sessionStorage/getItems';
 import injectPromptCSIntoActiveTabs from '../tabs/injectPromptCSIntoActiveTabs';
 
-/** 
-* Function to handle changes in configuration.
+/**
+* Function to rebuild the context menu and refresh its "no accounts" item. initContextMenu removes the menu when
+* the user turned it off.
+* @async
+* @param {Array} items - The items to match against the active tab.
+* @return {Promise<void>} A promise that resolves when the context menu is up to date.
+*/
+const refreshContextMenu = async items => {
+  await initContextMenu();
+  await updateContextMenu(items);
+};
+
+/**
+* Function to handle changes in configuration. The badge, the share tabs and the context menu are updated
+* independently: the context menu setting must never stop the others.
 * @async
 * @param {any} newValue - The new value of the configuration.
 * @return {Promise<boolean>} A promise that resolves to true if the configuration change is handled successfully, otherwise false.
@@ -21,32 +33,19 @@ const onConfiguredChange = async newValue => {
     injectPromptCSIntoActiveTabs().catch(() => {});
   }
 
-  let items;
-
   try {
-    items = await getItems(['Login', 'PaymentCard']);
-  } catch {}
-
-  try {
-    const contextMenuSetting = await storage.getItem('local:contextMenu');
-  
-    if (contextMenuSetting === false) {
-      await browser.contextMenus.removeAll();
-      return false;
-    }
-  
     if (newValue === true) {
+      const items = await getItems(['Login', 'PaymentCard']).catch(() => []);
+
       await Promise.all([
         updateBadge(true, items).catch(() => {}),
-        contextMenuConfigured(items).catch(() => {}),
+        refreshContextMenu(items).catch(() => {}),
         notifyShareTabs(true).catch(() => {})
       ]);
-
-      await updateContextMenu(items);
     } else {
       await Promise.all([
         setBadgeLocked().catch(() => {}),
-        contextMenuNotConfigured(() => {}),
+        initContextMenu().catch(() => {}),
         notifyShareTabs(false).catch(() => {})
       ]);
     }

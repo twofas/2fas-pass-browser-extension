@@ -26,7 +26,7 @@ vi.mock('../utils', () => ({
 }));
 
 vi.mock('./isTabIsPopupWindow', () => ({ default: vi.fn(async () => false) }));
-vi.mock('../contextMenu/updateNoAccountItem', () => ({ default: vi.fn(async () => {}) }));
+vi.mock('../contextMenu/updateNoAccountItem', () => ({ default: vi.fn(async () => {}), hideNoAccountItem: vi.fn(async () => {}) }));
 vi.mock('@/partials/contentScript/checkPromptCS', () => ({ default: vi.fn(async () => {}) }));
 vi.mock('@/partials/contentScript/injectCSIfNotAlready', () => ({ default: vi.fn(async () => {}) }));
 vi.mock('@/partials/sessionStorage/getItems', () => ({ default: vi.fn(async () => []) }));

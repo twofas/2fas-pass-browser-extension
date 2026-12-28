@@ -10,7 +10,6 @@ import bS from '@/partials/global-styles/buttons.module.scss';
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { useI18n } from '@/partials/context/I18nContext';
 import { Form, Field } from 'react-final-form';
-import { filterXSS } from 'xss';
 import usePopupState from '../../../../store/popupState/usePopupState';
 
 /**
@@ -43,8 +42,7 @@ function ExtensionName () {
         const browserInfo = await storage.getItem('local:browserInfo');
 
         if (browserInfo?.name) {
-          const name = filterXSS(browserInfo.name);
-          setData('extName', name);
+          setData('extName', browserInfo.name);
         }
 
         setIsInitialized(true);

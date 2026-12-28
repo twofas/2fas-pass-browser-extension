@@ -6,7 +6,7 @@
 
 import { sendDomainToPopupWindow, sendSavePromptToTab, removeSavePromptAction, checkDomainOnIgnoredList, getRootDomain, setBadgeLocked, setBadgeIcon, setBadgeText } from '../utils';
 import isTabIsPopupWindow from './isTabIsPopupWindow';
-import updateNoAccountItem from '../contextMenu/updateNoAccountItem';
+import updateNoAccountItem, { hideNoAccountItem } from '../contextMenu/updateNoAccountItem';
 import checkPromptCS from '@/partials/contentScript/checkPromptCS';
 import injectCSIfNotAlready from '@/partials/contentScript/injectCSIfNotAlready';
 import getItems from '@/partials/sessionStorage/getItems';
@@ -60,7 +60,12 @@ const onTabUpdated = async (tabID, changeInfo, savePromptActions, tabUpdateData)
   try {
     tab = await browser.tabs.get(tabID);
 
-    if (!tab || !tab?.active || !tab?.url || tab?.url === 'about:blank') {
+    if (!tab || !tab?.active) {
+      return false;
+    }
+
+    if (!tab?.url || tab?.url === 'about:blank') {
+      await hideNoAccountItem().catch(() => {});
       return false;
     }
   } catch {

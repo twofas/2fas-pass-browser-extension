@@ -6,26 +6,45 @@
 
 import getItems from '@/partials/sessionStorage/getItems';
 import URIMatcher from '@/partials/URIMatcher';
+import { enqueueContextMenuTask } from './contextMenuQueue';
 
-/** 
-* Function to configure the context menu when there is no account item for tabId.
-* @param {number} tabId - The ID of the tab to update the context menu for.
-* @param {Array|null} items - The list of items to match against the URL.
-* @return {Promise<boolean>} A promise that resolves to true if the context menu is updated successfully, otherwise false.
+const NO_ACCOUNTS_ITEM_ID = '2fas-pass-no-accounts';
+
+/**
+* Function to set the visibility of the "no accounts" item.
+* @async
+* @param {boolean} visible - Whether the item should be visible.
+* @return {Promise<boolean>} True if the item is updated successfully, otherwise false.
 */
-const updateNoAccountItem = async (tabId, items = null) => {
+const setNoAccountItemVisible = async visible => {
+  try {
+    await browser.contextMenus.update(NO_ACCOUNTS_ITEM_ID, { visible });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
+* Function to decide whether the "no accounts" item should be visible for the tab.
+* @async
+* @param {number} tabId - The ID of the tab.
+* @param {Array|null} items - The list of items to match against the URL.
+* @return {Promise<boolean|null>} The visibility, or null when it cannot be decided (e.g. the tab URL is not known).
+*/
+const getNoAccountItemVisibility = async (tabId, items) => {
   let tab;
 
   if (!tabId) {
-    return false;
+    return null;
   }
 
   try {
     tab = await browser.tabs.get(tabId);
   } catch {}
 
-  if (!tab || !tab.url) {
-    return false;
+  if (!tab?.url || tab.url === 'about:blank') {
+    return null;
   }
 
   try {
@@ -34,40 +53,43 @@ const updateNoAccountItem = async (tabId, items = null) => {
     }
   } catch (e) {
     await CatchError(e);
+    return null;
+  }
+
+  if (!items || items.length === 0) {
     return false;
   }
 
-  if (items && items.length > 0 && tab && tab?.url) {
-    let matchedAccounts = [];
+  try {
+    return URIMatcher.getMatchedAccounts(items, tab.url).length === 0;
+  } catch {
+    return null;
+  }
+};
 
-    try {
-      matchedAccounts = URIMatcher.getMatchedAccounts(items, tab.url);
-    } catch {
-      return false;
-    }
+/**
+* Function to hide the "no accounts" item, in order with the other context menu operations.
+* @return {Promise<boolean>} A promise that resolves to true if the item is hidden successfully, otherwise false.
+*/
+export const hideNoAccountItem = () => enqueueContextMenuTask(() => setNoAccountItemVisible(false));
 
-    if (matchedAccounts && matchedAccounts.length > 0) {
-      try {
-        await browser.contextMenus.update('2fas-pass-no-accounts', { visible: false });
-      } catch {
-        return false;
-      }
-    } else {
-      try {
-        await browser.contextMenus.update('2fas-pass-no-accounts', { visible: true });
-      } catch {
-        return false;
-      }
-    }
-  } else {
-    try {
-      await browser.contextMenus.update('2fas-pass-no-accounts', { visible: false });
-    } catch {
-      return false;
-    }
+/**
+* Function to show the "no accounts" item when no login matches the tab. The item is one
+* flag for the whole menu, so it is hidden whenever the answer is not known (Safari does not reveal the URL of a
+* site the user has not allowed); otherwise it would keep the value computed for another tab.
+* @param {number} tabId - The ID of the tab to update the context menu for.
+* @param {Array|null} items - The list of items to match against the URL.
+* @return {Promise<boolean>} A promise that resolves to true if the visibility was decided and set, otherwise false.
+*/
+const updateNoAccountItem = (tabId, items = null) => enqueueContextMenuTask(async () => {
+  const visible = await getNoAccountItemVisibility(tabId, items);
+
+  if (visible === null) {
+    await setNoAccountItemVisible(false);
+    return false;
   }
 
-  return true;
-};
+  return setNoAccountItemVisible(visible);
+});
 
 export default updateNoAccountItem;

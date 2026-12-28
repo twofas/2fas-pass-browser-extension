@@ -16,7 +16,6 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Form, Field } from 'react-final-form';
 import onMessage from '@/entrypoints/popup/routes/AddNew/events/onMessage';
 import { copyValue, getCurrentDevice } from '@/partials/functions';
-import { filterXSS } from 'xss';
 import domainValidation from '@/partials/functions/domainValidation.jsx';
 import Tooltip from '@/entrypoints/popup/components/Tooltip';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
@@ -25,6 +24,7 @@ import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
 import RefreshIcon from '@/assets/popup-window/refresh.svg?react';
 import { PULL_REQUEST_TYPES, REQUEST_STRING_ACTIONS } from '@/constants';
 import { getLoginStringField, getLoginPasswordField } from '@/entrypoints/popup/routes/AddNew/functions/loginFormValues';
+import getPasswordLengthRule from '@/entrypoints/popup/routes/AddNew/functions/getPasswordLengthRule';
 import Login from '@/models/itemModels/Login';
 import { useI18n } from '@/partials/context/I18nContext';
 import { limitInputCharacters } from '@/partials/functions/itemTextLength';
@@ -35,9 +35,9 @@ const additionalVariants = {
 };
 
 const PAGE_PASSWORD_RULES = [
-  { key: 'minLength', sanitize: true },
-  { key: 'maxLength', sanitize: true },
-  { key: 'pattern', sanitize: false }
+  { key: 'minLength', read: getPasswordLengthRule },
+  { key: 'maxLength', read: getPasswordLengthRule },
+  { key: 'pattern', read: value => value }
 ];
 
 /**
@@ -73,7 +73,7 @@ function LoginAddNewView() {
         const isReturningFromFetch = location?.state?.from === 'fetch';
         const generatedPassword = location?.state?.generatedPassword;
 
-        const getValueWithPriority = (key, stateValue, storeValue, fallback, shouldSanitize = false) => {
+        const getValueWithPriority = (key, stateValue, storeValue, fallback) => {
           let selectedValue;
 
           if (isReturningFromPasswordGenerator || isReturningFromFetch) {
@@ -102,23 +102,23 @@ function LoginAddNewView() {
             return null;
           }
 
-          return shouldSanitize && typeof selectedValue === 'string' ? filterXSS(selectedValue) : selectedValue;
+          return selectedValue;
         };
 
         const fieldDefinitions = [
-          { key: 'url', fallback: undefined, sanitize: true },
-          { key: 'username', fallback: undefined, sanitize: true },
-          { key: 's_password', fallback: undefined, sanitize: true },
-          { key: 'minLength', fallback: undefined, sanitize: true },
-          { key: 'maxLength', fallback: undefined, sanitize: true },
-          { key: 'pattern', fallback: undefined, sanitize: false },
-          { key: 'onMobile', fallback: true, sanitize: false },
-          { key: 'additionalOverflow', fallback: true, sanitize: false },
-          { key: 'passwordVisible', fallback: undefined, sanitize: false }
+          { key: 'url', fallback: undefined },
+          { key: 'username', fallback: undefined },
+          { key: 's_password', fallback: undefined },
+          { key: 'minLength', fallback: undefined },
+          { key: 'maxLength', fallback: undefined },
+          { key: 'pattern', fallback: undefined },
+          { key: 'onMobile', fallback: true },
+          { key: 'additionalOverflow', fallback: true },
+          { key: 'passwordVisible', fallback: undefined }
         ];
 
-        fieldDefinitions.forEach(({ key, fallback, sanitize }) => {
-          const value = getValueWithPriority(key, stateData[key], storeData[key], fallback, sanitize);
+        fieldDefinitions.forEach(({ key, fallback }) => {
+          const value = getValueWithPriority(key, stateData[key], storeData[key], fallback);
 
           if (value !== null) {
             setData(key, value);
@@ -141,7 +141,7 @@ function LoginAddNewView() {
         }
 
         if (!resolvedKeys.has('url') && !urlEditedRef.current && tab.url) {
-          setData('url', filterXSS(tab.url));
+          setData('url', tab.url);
         }
 
         const domainData = await getDomainInfo(tab);
@@ -150,14 +150,14 @@ function LoginAddNewView() {
           return;
         }
 
-        PAGE_PASSWORD_RULES.forEach(({ key, sanitize }) => {
-          const value = domainData?.[key];
+        PAGE_PASSWORD_RULES.forEach(({ key, read }) => {
+          const value = read(domainData?.[key]);
 
           if (resolvedKeys.has(key) || value === null || value === undefined) {
             return;
           }
 
-          setData(key, sanitize && typeof value === 'string' ? filterXSS(value) : value);
+          setData(key, value);
         });
       } catch (e) {
         CatchError(e);

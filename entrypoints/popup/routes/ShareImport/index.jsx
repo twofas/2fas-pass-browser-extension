@@ -9,7 +9,6 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router';
 import { getSecret } from '@/partials/share/ShareAPI';
 import { fromBase64Url, decryptShareData, deriveKeyFromPassword } from '@/partials/share/ShareCrypto';
-import { filterXSS } from 'xss';
 import useScrollPosition from '../../hooks/useScrollPosition';
 import usePopupState from '../../store/popupState/usePopupState';
 import NavigationButton from '@/entrypoints/popup/components/NavigationButton';
@@ -69,38 +68,6 @@ function ShareImport (props) {
 
   useScrollPosition(scrollableRef, true);
 
-  const sanitizeContent = useCallback(result => {
-    if (!result?.content) {
-      return result;
-    }
-
-    const sanitized = { ...result, content: {} };
-
-    for (const [key, value] of Object.entries(result.content)) {
-      if (typeof value === 'string') {
-        sanitized.content[key] = filterXSS(value);
-      } else if (Array.isArray(value)) {
-        sanitized.content[key] = value.map(item => {
-          if (typeof item === 'object' && item !== null) {
-            const sanitizedItem = {};
-
-            for (const [k, v] of Object.entries(item)) {
-              sanitizedItem[k] = typeof v === 'string' ? filterXSS(v) : v;
-            }
-
-            return sanitizedItem;
-          }
-
-          return typeof item === 'string' ? filterXSS(item) : item;
-        });
-      } else {
-        sanitized.content[key] = value;
-      }
-    }
-
-    return sanitized;
-  }, []);
-
   const decrypt = useCallback(async (keyBytes, nonce, apiData) => {
     const nonceBytes = fromBase64Url(nonce);
     const ciphertext = fromBase64Url(apiData);
@@ -148,9 +115,8 @@ function ShareImport (props) {
         if (params.type === 'v1k') {
           const keyBytes = fromBase64Url(params.key);
           const result = await decrypt(keyBytes, params.nonce, secretResponse.data);
-          const sanitized = sanitizeContent(result);
-          storeDecryptedContent(sanitized.contentType, sanitized.content);
-          logger.info(LOGGER_CONSTANTS.CATEGORIES.ITEM, 'Popup-ShareImport - decrypted (no password)', { contentType: sanitized?.contentType });
+          storeDecryptedContent(result.contentType, result.content);
+          logger.info(LOGGER_CONSTANTS.CATEGORIES.ITEM, 'Popup-ShareImport - decrypted (no password)', { contentType: result?.contentType });
           setView(VIEWS.DATA);
         } else {
           setData('shareEncryptedData', secretResponse.data);
@@ -174,8 +140,7 @@ function ShareImport (props) {
       const salt = fromBase64Url(params.key);
       const keyBytes = await deriveKeyFromPassword(password, salt);
       const result = await decrypt(keyBytes, params.nonce, data.shareEncryptedData);
-      const sanitized = sanitizeContent(result);
-      storeDecryptedContent(sanitized.contentType, sanitized.content);
+      storeDecryptedContent(result.contentType, result.content);
       setView(VIEWS.DATA);
     } catch (e) {
       if (e.message === 'Decryption failed' || e.name === 'OperationError') {

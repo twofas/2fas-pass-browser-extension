@@ -9,6 +9,7 @@ import onPromptMessage from './onPromptMessage';
 import onWsMessage from './onWsMessage';
 import handleE2EMessage from '../devE2E';
 import { whenStorageInitialized } from '../migrations/initializeStorage';
+import isExtensionPageSender from '../utils/isExtensionPageSender';
 
 const createMessageRouter = ({ migrations, tabsInputData, savePromptActions, tabUpdateData }) => (request, sender, sendResponse) => {
   if (sender.id !== browser.runtime.id) {
@@ -27,6 +28,10 @@ const createMessageRouter = ({ migrations, tabsInputData, savePromptActions, tab
       return onPromptMessage(request, sender, sendResponse, tabsInputData);
 
     case REQUEST_TARGETS.BACKGROUND_WS: {
+      if (!isExtensionPageSender(sender)) {
+        return false;
+      }
+
       // Connect and Fetch need the persistent keys, which a fresh storage gets from the running initialization.
       whenStorageInitialized().then(() => onWsMessage(request, sender, sendResponse));
 

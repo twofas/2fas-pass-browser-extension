@@ -5,7 +5,7 @@
 // See LICENSE file for full terms
 
 import isTabIsPopupWindow from './isTabIsPopupWindow';
-import updateNoAccountItem from '../contextMenu/updateNoAccountItem';
+import updateNoAccountItem, { hideNoAccountItem } from '../contextMenu/updateNoAccountItem';
 import getItems from '@/partials/sessionStorage/getItems';
 import getConfiguredBoolean from '@/partials/sessionStorage/configured/getConfiguredBoolean';
 import checkPromptCS from '@/partials/contentScript/checkPromptCS';
@@ -48,7 +48,12 @@ const onTabActivated = async ({ tabId }) => {
     return false;
   }
 
-  if (!tab || !tab.active || !tab.url || tab.url === 'about:blank') {
+  if (!tab || !tab.active) {
+    return false;
+  }
+
+  if (!tab.url || tab.url === 'about:blank') {
+    await hideNoAccountItem().catch(() => {});
     return false;
   }
 

@@ -10,7 +10,20 @@ import getItems from '@/partials/sessionStorage/getItems';
 import getConfiguredBoolean from '@/partials/sessionStorage/configured/getConfiguredBoolean';
 
 /**
-* Function to handle changes in storage version.
+* Function to rebuild the context menu and refresh its "no accounts" item. initContextMenu removes the menu when
+* the user turned it off.
+* @async
+* @param {Array} items - The items to match against the active tab.
+* @return {Promise<void>} A promise that resolves when the context menu is up to date.
+*/
+const refreshContextMenu = async items => {
+  await initContextMenu();
+  await updateContextMenu(items);
+};
+
+/**
+* Function to handle changes in storage version. The badge and the context menu are updated independently: the
+* context menu setting must never stop the badge.
 * @async
 * @param {number|undefined} newValue - The new storageVersion value. undefined when session was cleared.
 * @return {Promise<void>} A promise that resolves when the storage version change is handled.
@@ -23,21 +36,15 @@ const onStorageVersionChange = async newValue => {
     return;
   }
 
-  const contextMenuSetting = await storage.getItem('local:contextMenu');
-
-  if (contextMenuSetting === false) {
-    await browser.contextMenus.removeAll();
-    return;
-  }
-
   const [items, configured] = await Promise.all([
     getItems().catch(() => []),
     getConfiguredBoolean().catch(() => false)
   ]);
 
-  await initContextMenu(items);
-  await updateContextMenu(items);
-  await updateBadge(configured, items).catch(() => {});
+  await Promise.all([
+    updateBadge(configured, items).catch(() => {}),
+    refreshContextMenu(items).catch(() => {})
+  ]);
 };
 
 export default onStorageVersionChange;
