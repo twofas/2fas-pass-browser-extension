@@ -36,6 +36,7 @@ const downloadXcstrings = async url => {
     https.get(url, res => {
       let data = '';
 
+      res.setEncoding('utf8');
       res.on('data', chunk => {
         data += chunk;
       });

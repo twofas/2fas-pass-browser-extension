@@ -164,6 +164,8 @@ const downloadFiles = async urls => {
       const url = urls[language];
       https.get(url, res => {
         let data = '';
+
+        res.setEncoding('utf8');
         res.on('data', chunk => {
           data += chunk;
         });
