@@ -266,5 +266,9 @@
   "details_wifi_hidden_no": {
     "message": "Nie",
     "description": "Option label for hidden network disabled"
+  },
+  "details_remove_domain": {
+    "message": "Usuń domenę",
+    "description": "Title of the button removing a domain (URI) from an item"
   }
 }

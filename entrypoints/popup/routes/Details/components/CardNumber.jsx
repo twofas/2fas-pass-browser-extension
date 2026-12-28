@@ -19,6 +19,7 @@ import InfoIcon from '@/assets/popup-window/info.svg?react';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import { useI18n } from '@/partials/context/I18nContext';
+import restoreItemSif from '../functions/restoreItemSif';
 
 /**
 * Renders the card number input field for PaymentCard details view.
@@ -206,8 +207,7 @@ function CardNumber (props) {
     if (data?.cardNumberEditable) {
       let item = await getItem(itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id);
 
-      const itemData = item.toJSON();
-      const restoredItem = new PaymentCard(itemData);
+      const restoredItem = restoreItemSif(PaymentCard, data.item, item, 's_cardNumber');
 
       item = null;
 

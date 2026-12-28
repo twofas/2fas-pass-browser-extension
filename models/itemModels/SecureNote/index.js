@@ -24,7 +24,7 @@ class SecureNote extends Item {
     super(secureNoteData, deviceId, vaultId);
 
     validate(secureNoteData.content && typeof secureNoteData.content === 'object', 'Invalid secureNote data');
-    validate(secureNoteData?.content?.name, isValidString, 'Invalid content.name: must be a string');
+    validateOptional(secureNoteData?.content?.name, isValidString, 'Invalid content.name: must be a string');
     validateOptional(secureNoteData?.content?.s_text, isValidBase64, 'Invalid content.s_text: must be a base64 string');
     validateOptional(secureNoteData?.content?.additionalInfo, isValidString, 'Invalid content.additionalInfo: must be a string');
 

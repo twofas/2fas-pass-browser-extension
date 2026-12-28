@@ -14,6 +14,8 @@ import { useEffect, useRef } from 'react';
 import { isText } from '@/partials/functions';
 import usePopupState from '../../../store/popupState/usePopupState';
 import SecureNote from '@/models/itemModels/SecureNote';
+import getItem from '@/partials/sessionStorage/getItem';
+import restoreItemSif from '../functions/restoreItemSif';
 import InfoIcon from '@/assets/popup-window/info.svg?react';
 import { useI18n } from '@/partials/context/I18nContext';
 
@@ -227,8 +229,15 @@ function SecureNoteText (props) {
 
   const handleEditableClick = async () => {
     if (data?.sifEditable) {
+      let storedItem = await getItem(itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id);
+
+      const restoredItem = restoreItemSif(SecureNote, data.item, storedItem, 's_text');
+
+      storedItem = null;
+
       hasFocusedRef.current = false;
       setLocalEditedText(null);
+      setItem(restoredItem);
       setBatchData({
         sifEdited: false,
         sifEditable: false,

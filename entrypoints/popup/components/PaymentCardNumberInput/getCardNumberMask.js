@@ -133,6 +133,29 @@ const maxCardNumberLength = issuer => {
 };
 
 /**
+ * Returns minimum card number length for a given issuer.
+ * Matches iOS PaymentCardUtilityInteractor.minCardNumberLength.
+ * @param {string|null} issuer - The card issuer identifier.
+ * @returns {number} Minimum card number length.
+ */
+const minCardNumberLength = issuer => {
+  switch (issuer) {
+    case CARD_ISSUER.VISA:
+    case CARD_ISSUER.MASTERCARD:
+    case CARD_ISSUER.JCB:
+    case CARD_ISSUER.DISCOVER:
+    case CARD_ISSUER.UNION_PAY:
+      return 16;
+    case CARD_ISSUER.AMERICAN_EXPRESS:
+      return 15;
+    case CARD_ISSUER.DINERS_CLUB:
+      return 14;
+    default:
+      return 13;
+  }
+};
+
+/**
  * Detects card type and returns appropriate mask based on card number prefix.
  * @param {string} cardNumber - The card number (can include spaces).
  * @returns {string} The mask string for the detected card type.
@@ -156,5 +179,5 @@ const getCardNumberMask = cardNumber => {
   return CARD_MASKS.DEFAULT;
 };
 
-export { getCardNumberMask, detectCardIssuer, maxCardNumberLength, CARD_MASKS, CARD_ISSUER };
+export { getCardNumberMask, detectCardIssuer, maxCardNumberLength, minCardNumberLength, CARD_MASKS, CARD_ISSUER };
 export default getCardNumberMask;

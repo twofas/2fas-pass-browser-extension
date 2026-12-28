@@ -12,8 +12,8 @@
 */
 const sortFunction = (data, sort = 'az') => {
   return data.sort((a, b) => {
-    const nameA = a?.content?.name?.toLowerCase();
-    const nameB = b?.content?.name?.toLowerCase();
+    const nameA = typeof a?.content?.name === 'string' ? a.content.name.toLowerCase() : '';
+    const nameB = typeof b?.content?.name === 'string' ? b.content.name.toLowerCase() : '';
 
     switch (sort) {
       case 'za':

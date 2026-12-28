@@ -96,7 +96,7 @@ const handleCardAutofill = async (item, navigate) => {
     if (!hasCardData && hasCardholderName) {
       sifDecrypt = false;
     } else if (!hasCardData && !hasCardholderName) {
-      showToast(getMessage('this_tab_autofill_no_card_data'), 'error');
+      showToast(getMessage('notification_card_autofill_no_data_message'), 'error');
       return;
     }
   }

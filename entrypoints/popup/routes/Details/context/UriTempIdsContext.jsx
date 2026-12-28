@@ -7,26 +7,16 @@
 import { createContext, useContext, useState, useCallback, useMemo, useEffect } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import usePopupState from '@/entrypoints/popup/store/popupState/usePopupState';
+import { withOriginalIndexes } from '../functions/uriOriginalIndex';
 
 const UriTempIdsContext = createContext(null);
 
 /**
-* Generates tempIds for an array of URIs.
+* Generates tempIds for an array of URIs and records the position each has in the stored item.
 * @param {Array} uris - Array of URI objects.
-* @return {Array} Array of URI objects with _tempId property.
+* @return {Array} Array of URI objects with _tempId and _originalIndex properties.
 */
-const generateTempIds = uris => {
-  if (!uris || uris.length === 0) {
-    return [];
-  }
-
-  return uris.map(uri => ({
-    text: uri.text,
-    matcher: uri.matcher,
-    new: uri.new || false,
-    _tempId: uri._tempId || uuidv4()
-  }));
-};
+const generateTempIds = uris => withOriginalIndexes(uris, uuidv4);
 
 /**
 * Provider component for managing URI tempIds locally in the Details view.
@@ -51,7 +41,8 @@ export function UriTempIdsProvider ({ initialUris, children }) {
       text,
       matcher,
       new: true,
-      _tempId: uuidv4()
+      _tempId: uuidv4(),
+      _originalIndex: null
     };
 
     setUrisWithTempIds(prev => [...prev, newUri]);
@@ -80,7 +71,8 @@ export function UriTempIdsProvider ({ initialUris, children }) {
           text: originalUri?.text || '',
           matcher: originalUri?.matcher ?? 0,
           new: false,
-          _tempId: tempId
+          _tempId: tempId,
+          _originalIndex: uri._originalIndex ?? null
         };
       }
 

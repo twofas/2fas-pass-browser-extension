@@ -192,7 +192,7 @@ function PasswordGenerator (props) {
                                     showToast(getMessage('notification_password_copied'), 'success');
                                   } catch (e) {
                                     await CatchError(e);
-                                    showToast(getMessage('error_copy_password'));
+                                    showToast(getMessage('error_password_copy_failed'), 'error');
                                   }
                                 }}
                                 className={bS.btnIcon}

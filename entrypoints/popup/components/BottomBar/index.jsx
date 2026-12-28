@@ -53,7 +53,7 @@ const applyThemeToSecIcon = (secIcon, theme) => {
 * @return {JSX.Element} The rendered component.
 */
 function BottomBar () {
-  const { getMessage } = useI18n();
+  const { getMessage, lang } = useI18n();
   const [secIconData, setSecIconData] = useState(null);
   const [effectiveTheme, setEffectiveTheme] = useState('light');
   const [separateWindow, setSeparateWindow] = useState(false);
@@ -199,10 +199,10 @@ function BottomBar () {
     [themedSvg, wsActive]
   );
 
-  const newWindowTitle = useMemo(() => getMessage('open_in_new_window'), []);
-  const settingsTitle = useMemo(() => getMessage('go_to_settings'), []);
-  const tooltipHeader = useMemo(() => getMessage('bottom_bar_security_icon_tooltip_header'), []);
-  const tooltipText = useMemo(() => getMessage('bottom_bar_security_icon_tooltip_text'), []);
+  const newWindowTitle = useMemo(() => getMessage('open_in_new_window'), [getMessage, lang]);
+  const settingsTitle = useMemo(() => getMessage('go_to_settings'), [getMessage, lang]);
+  const tooltipHeader = useMemo(() => getMessage('bottom_bar_security_icon_tooltip_header'), [getMessage, lang]);
+  const tooltipText = useMemo(() => getMessage('bottom_bar_security_icon_tooltip_text'), [getMessage, lang]);
 
   useEffect(function loadInitialBottomBarState() {
     popupCheck()

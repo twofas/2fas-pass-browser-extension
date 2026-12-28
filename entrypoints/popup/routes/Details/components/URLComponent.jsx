@@ -20,6 +20,7 @@ import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
 import TrashIcon from '@/assets/popup-window/trash.svg?react';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import { useI18n } from '@/partials/context/I18nContext';
+import { getOriginalUri } from '../functions/uriOriginalIndex';
 
 const urlVariants = {
   hidden: {
@@ -87,7 +88,7 @@ function URLComponent (props) {
     } else {
       let item = await getItem(data.item.deviceId, data.item.vaultId, data.item.id);
 
-      const originalUri = item?.content?.uris?.[index];
+      const originalUri = getOriginalUri(item?.content?.uris, uri, index);
       const newContentUris = [...data.item.content.uris];
 
       if (originalUri) {
@@ -237,7 +238,7 @@ function URLComponent (props) {
                   type='button'
                   className={`${bS.btn} ${pI.iconButton} ${pI.trashButton} ${data?.domainsEditable?.[uri._tempId] ? '' : pI.hiddenButton}`}
                   onClick={handleRemoveUri}
-                  title={getMessage('remove')}
+                  title={getMessage('details_remove_domain')}
                   disabled={!data?.domainsEditable?.[uri._tempId]}
                 >
                   <TrashIcon />

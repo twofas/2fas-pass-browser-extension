@@ -10,6 +10,7 @@ import bS from '@/partials/global-styles/buttons.module.scss';
 import * as m from 'motion/react-m';
 import { useNavigate, useLocation } from 'react-router';
 import usePopupState from '@/entrypoints/popup/store/popupState/usePopupState';
+import usePopupStateStore from '@/entrypoints/popup/store/popupState';
 import getDomainInfo from '@/entrypoints/popup/routes/AddNew/functions/getDomainInfo';
 import getLastActiveTab from '@/partials/functions/getLastActiveTab';
 import { useLayoutEffect, useRef, useState } from 'react';
@@ -229,15 +230,19 @@ function LoginAddNewView() {
   };
 
   const handleGeneratePassword = () => {
+    usePopupStateStore.getState().clearData('/password-generator');
     navigate('/password-generator', { state: { from: 'addNew' } });
   };
 
   const onSubmit = async e => {
     // FUTURE - change to select device
-    const device = await getCurrentDevice();
+    let device;
 
-    if (!device) {
-      return showToast(getMessage('error_no_current_device'), 'error');
+    try {
+      device = await getCurrentDevice();
+    } catch (e) {
+      await CatchError(e);
+      return showToast(getMessage('error_general'), 'error');
     }
 
     const deviceId = device.id;

@@ -43,7 +43,7 @@ export default class Wifi extends Item {
 
     validate(wifiData.content && typeof wifiData.content === 'object', 'Invalid wifi data');
 
-    validate(wifiData?.content?.name, isValidString, 'Invalid or missing wifiData.content.name: must be a string');
+    validateOptional(wifiData?.content?.name, isValidString, 'Invalid wifiData.content.name: must be a string');
 
     validate(
       typeof wifiData?.content?.securityType === 'string' && WIFI_SECURITY_TYPES.includes(wifiData.content.securityType),

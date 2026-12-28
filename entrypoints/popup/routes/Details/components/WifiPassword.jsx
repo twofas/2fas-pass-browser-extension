@@ -17,6 +17,7 @@ import InfoIcon from '@/assets/popup-window/info.svg?react';
 import CopyIcon from '@/assets/popup-window/copy-to-clipboard.svg?react';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import { useI18n } from '@/partials/context/I18nContext';
+import restoreItemSif from '../functions/restoreItemSif';
 
 function WifiPassword (props) {
   const { getMessage } = useI18n();
@@ -191,8 +192,7 @@ function WifiPassword (props) {
     if (data?.wifiPasswordEditable) {
       let item = await getItem(itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id);
 
-      const itemData = item.toJSON();
-      const restoredItem = new Wifi(itemData);
+      const restoredItem = restoreItemSif(Wifi, data.item, item, 's_wifi_password');
 
       item = null;
 

@@ -122,10 +122,13 @@ function LoginShareImportView () {
       return false;
     }
 
-    const device = await getCurrentDevice();
+    let device;
 
-    if (!device) {
-      return showToast(getMessage('error_no_current_device'), 'error');
+    try {
+      device = await getCurrentDevice();
+    } catch (e) {
+      await CatchError(e);
+      return showToast(getMessage('error_general'), 'error');
     }
 
     const deviceId = device.id;

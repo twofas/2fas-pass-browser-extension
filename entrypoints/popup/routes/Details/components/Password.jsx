@@ -22,6 +22,7 @@ import ExternalLinkIcon from '@/assets/popup-window/new-tab.svg?react';
 import ClearLink from '@/entrypoints/popup/components/ClearLink';
 import CopyTooltip from '@/entrypoints/popup/components/CopyTooltip';
 import { useI18n } from '@/partials/context/I18nContext';
+import restoreItemSif from '../functions/restoreItemSif';
 
 const passwordMobileVariants = {
   hidden: { maxHeight: '0px' },
@@ -254,8 +255,7 @@ function Password (props) {
     if (data?.passwordEditable) {
       let item = await getItem(itemInstance?.deviceId, itemInstance?.vaultId, itemInstance?.id);
 
-      const itemData = item.toJSON();
-      const restoredItem = new Login(itemData);
+      const restoredItem = restoreItemSif(Login, data.item, item, 's_password');
 
       item = null;
 

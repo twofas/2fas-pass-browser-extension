@@ -16,7 +16,7 @@
     "description": "Label for a single field in the item details"
   },
   "details_field_many": {
-    "message": "",
+    "message": "Felder",
     "description": "Label for multiple fields in the item details"
   },
   "details_field_few": {
@@ -266,5 +266,9 @@
   "details_wifi_hidden_no": {
     "message": "Nein",
     "description": "Option label for hidden network disabled"
+  },
+  "details_remove_domain": {
+    "message": "Domain entfernen",
+    "description": "Title of the button removing a domain (URI) from an item"
   }
 }

@@ -58,6 +58,12 @@ vi.mock('@/assets/popup-window/copy-to-clipboard.svg?react', () => ({ default: (
 vi.mock('@/assets/popup-window/refresh.svg?react', () => ({ default: () => createElement('svg') }));
 vi.mock('@/assets/popup-window/learn-more.svg?react', () => ({ default: () => createElement('svg') }));
 
+const clearStoreData = vi.fn();
+
+vi.mock('@/entrypoints/popup/store/popupState', () => ({
+  default: { getState: () => ({ clearData: clearStoreData }) }
+}));
+
 vi.mock('@/partials/functions/getLastActiveTab', () => ({ default: vi.fn() }));
 vi.mock('@/entrypoints/popup/routes/AddNew/functions/getDomainInfo', () => ({ default: vi.fn() }));
 
@@ -307,3 +313,27 @@ describe('LoginAddNewView — password rules read from the page', () => {
   });
 });
 
+describe('LoginAddNewView — password generator', () => {
+  beforeEach(() => {
+    storeData = { onMobile: false };
+    setData.mockClear();
+    clearStoreData.mockClear();
+    getLastActiveTab.mockReset();
+    getDomainInfo.mockReset();
+    getLastActiveTab.mockReturnValue(new Promise(() => {}));
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('opens the generator without the password generated for an earlier login', async () => {
+    renderView();
+
+    await act(async () => {
+      fireEvent.click(screen.getByTitle('details_generate_password'));
+    });
+
+    expect(clearStoreData).toHaveBeenCalledWith('/password-generator');
+  });
+});
