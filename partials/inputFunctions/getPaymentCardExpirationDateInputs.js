@@ -14,6 +14,7 @@ import {
 import getShadowRoots from '../../entrypoints/content/functions/autofillFunctions/getShadowRoots';
 import uniqueElementOnly from '@/partials/functions/uniqueElementOnly';
 import { containsDeniedWord, filterDeniedKeywords, makeConflictingAutocompleteFilter, getParentDataField, collectInputs } from './shared';
+import paymentCardExpirationDateDeniedKeywords from '@/constants/paymentCards/paymentCardExpirationDate/paymentCardExpirationDateDeniedKeywords.js';
 import { createLabelMatcher, getElementLabelTexts, getPaymentCardElementsByLabel, getCardFieldScope } from './paymentCardLabels';
 
 const conflictingAutocompleteValues = [
@@ -165,6 +166,14 @@ const getExpirationDateType = element => {
 const coversExpirationType = (selectorType, labelType) => selectorType === labelType || selectorType === 'combined' || labelType === 'combined';
 
 /**
+* Filters out fields whose name or id names the expiry date of a document, licence, membership or policy.
+* @param {HTMLElement} element - The input or select element to check.
+* @return {boolean} True if the element should be kept, false otherwise.
+*/
+const isNotOtherExpiryDate = element => !containsDeniedWord(element.name || '', paymentCardExpirationDateDeniedKeywords) &&
+  !containsDeniedWord(element.id || '', paymentCardExpirationDateDeniedKeywords);
+
+/**
 * Gets the payment card expiration date input/select elements from the document, including those inside shadow DOMs.
 * Fields are found by their identifiers (selectors) and, inside a payment context where the selectors did not
 * find the same part, by the words of their label.
@@ -177,7 +186,8 @@ const getPaymentCardExpirationDateInputs = (shadowRoots = null, labelPass = null
   const resolvedShadowRoots = Array.isArray(shadowRoots) ? shadowRoots : getShadowRoots();
   const filterExpirationElements = elements => elements
     .filter(filterConflictingAutocomplete)
-    .filter(filterDeniedKeywords);
+    .filter(filterDeniedKeywords)
+    .filter(isNotOtherExpiryDate);
   const toResult = element => ({
     element,
     type: getExpirationDateType(element),

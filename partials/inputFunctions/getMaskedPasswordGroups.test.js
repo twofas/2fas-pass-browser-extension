@@ -177,3 +177,66 @@ describe('getMaskedPasswordGroups', () => {
     expect(getMaskedPasswordBoxes([]).size).toBe(8);
   });
 });
+
+describe('getMaskedPasswordGroups — boxes the page does not render', () => {
+  /**
+  * Gives every input the browser's checkVisibility(), which jsdom lacks: false for the inputs marked data-hidden.
+  * @return {void}
+  */
+  const stubCheckVisibility = () => {
+    document.querySelectorAll('input').forEach(input => {
+      input.checkVisibility = () => !input.hasAttribute('data-hidden');
+    });
+  };
+
+  const numberedRow = (enabled, numberOf = index => index + 1) => row(8, enabled, (index, isEnabled) => `<input type="password" maxlength="1" name="pass-${numberOf(index)}"${isEnabled ? '' : ' disabled'}>`);
+
+  it('does not trust a row with a hidden disabled box before boxes numbered from 1: every position would be one too late', () => {
+    document.body.innerHTML = `<form><input type="password" maxlength="1" disabled data-hidden>${numberedRow([1, 4])}</form>`;
+    stubCheckVisibility();
+
+    const [group] = getMaskedPasswordGroups([]);
+
+    expect(group.valid).toBe(false);
+  });
+
+  it('does not trust a row with a hidden box and no numbering at all', () => {
+    document.body.innerHTML = `<form><input type="password" maxlength="1" disabled data-hidden>${row(8, [1, 4], (index, isEnabled) => `<input type="password" maxlength="1"${isEnabled ? '' : ' disabled'}>`)}</form>`;
+    stubCheckVisibility();
+
+    expect(getMaskedPasswordGroups([])[0].valid).toBe(false);
+  });
+
+  it('does not trust a row with a hidden enabled box or a hidden box after the row', () => {
+    document.body.innerHTML = `<form><input type="password" maxlength="1" data-hidden>${numberedRow([1, 4])}</form>`;
+    stubCheckVisibility();
+
+    expect(getMaskedPasswordGroups([])[0].valid).toBe(false);
+
+    document.body.innerHTML = `<form>${numberedRow([1, 4])}<input type="password" maxlength="1" disabled data-hidden></form>`;
+    stubCheckVisibility();
+
+    expect(getMaskedPasswordGroups([])[0].valid).toBe(false);
+  });
+
+  it('still keeps the boxes of such a row away from the regular password fill', () => {
+    document.body.innerHTML = `<form><input type="password" maxlength="1" disabled data-hidden>${numberedRow([1, 4])}</form>`;
+    stubCheckVisibility();
+
+    expect(getMaskedPasswordBoxes([]).size).toBe(9);
+  });
+
+  it('trusts a row whose boxes are rendered but have no height until focused', () => {
+    document.body.innerHTML = `<form>${numberedRow([1, 4])}</form>`;
+    stubCheckVisibility();
+    document.querySelectorAll('input').forEach(input => {
+      input.getBoundingClientRect = () => ({ width: 30, height: 0, top: 0, left: 0, right: 30, bottom: 0, x: 0, y: 0 });
+    });
+
+    const [group] = getMaskedPasswordGroups([]);
+
+    expect(group.valid).toBe(true);
+    expect(group.required.map(({ position }) => position)).toEqual([1, 4]);
+  });
+});
+

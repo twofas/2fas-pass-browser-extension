@@ -286,4 +286,28 @@ describe('getPaymentCardSecurityCodeInputs', () => {
       expect(getPaymentCardSecurityCodeInputs()).toEqual([]);
     });
   });
+
+  describe('regression: only fields that take typed text', () => {
+    it.each([
+      ['a checkbox', '<input type="checkbox" id="save-cvv" />'],
+      ['a radio', '<input type="radio" name="cvv_mode" />'],
+      ['a button', '<input type="button" id="cvvHelp" value="?" />'],
+      ['a submit button', '<input type="submit" name="cvc" value="Pay" />'],
+      ['a hidden field', '<input type="hidden" name="cvv" />'],
+      ['a file field', '<input type="file" name="cvv_scan" />']
+    ])('does not return %s whose identifier names the security code', (_, markup) => {
+      document.body.innerHTML = `<form>${markup}</form>`;
+
+      expect(getPaymentCardSecurityCodeInputs()).toHaveLength(0);
+    });
+
+    it('returns only the text field when a "save CVV" checkbox sits next to it', () => {
+      document.body.innerHTML = '<form><input type="text" name="cvv" /><input type="checkbox" id="save-cvv" /></form>';
+
+      const inputs = getPaymentCardSecurityCodeInputs();
+
+      expect(inputs).toHaveLength(1);
+      expect(inputs[0].type).toBe('text');
+    });
+  });
 });

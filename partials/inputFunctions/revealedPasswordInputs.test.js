@@ -197,6 +197,28 @@ describe('isRevealedPasswordInput', () => {
       expect(isRevealedPasswordInput(input)).toBe(false);
     });
 
+    it.each([
+      ['the address a reset link is sent to', 'password_reset_email'],
+      ['a forgotten-password login field', 'forgotPasswordLogin'],
+      ['a password recovery field', 'password-recovery'],
+      ['a minimum length setting', 'password_min_length'],
+      ['a maximum age setting', 'passwordMaxAge'],
+      ['an expiry setting', 'password_expiry_days'],
+      ['a password policy field', 'pwd_policy']
+    ])('rejects %s named after the password', (_, name) => {
+      expect(isRevealedPasswordInput(mountInput(`<form><input type="text" name="${name}" /></form>`))).toBe(false);
+      expect(isRevealedPasswordInput(mountInput(`<form><input type="text" id="${name}" /></form>`))).toBe(false);
+    });
+
+    it('still accepts a field seen masked earlier whatever its name', () => {
+      const input = mountInput('<input type="password" name="password_reset_new" />');
+
+      rememberPasswordInputs([input]);
+      input.type = 'text';
+
+      expect(isRevealedPasswordInput(input)).toBe(true);
+    });
+
     it('rejects a missing element', () => {
       expect(isRevealedPasswordInput(null)).toBe(false);
     });

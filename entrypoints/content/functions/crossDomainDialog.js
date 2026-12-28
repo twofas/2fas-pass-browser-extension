@@ -367,8 +367,17 @@ const crossDomainDialog = (request, sendResponse, container) => {
     }
   });
 
-  container.appendChild(dialog);
-  dialog.showModal();
+  try {
+    container.appendChild(dialog);
+    dialog.showModal();
+  } catch (e) {
+    // showModal() throws for a dialog outside the document. The background was already told that the dialog is
+    // shown, so it must get an answer, or the autofill waits until the page unloads.
+    dialog.remove();
+    respondCancel();
+    CatchError(e);
+    return;
+  }
 
   activeDialog = { cancel: respondCancel };
 };

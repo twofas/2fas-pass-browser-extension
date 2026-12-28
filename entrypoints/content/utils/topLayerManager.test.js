@@ -227,3 +227,93 @@ describe('topLayerManager pause/resume', () => {
     expect(() => cleanup()).not.toThrow();
   });
 });
+
+describe('topLayerManager keeps the host in the document', () => {
+  it('puts the host back after the page empties the body', async () => {
+    spawn(shadowHost, noop, noop);
+
+    document.body.innerHTML = '<main>new content</main>';
+    await flushMutations();
+
+    expect(shadowHost.isConnected).toBe(true);
+    expect(shadowHost.parentElement).toBe(document.body);
+  });
+
+  it('puts the host into the new body after the page replaces the body element', async () => {
+    spawn(shadowHost, noop, noop);
+
+    const newBody = document.createElement('body');
+
+    document.body = newBody;
+    await flushMutations();
+
+    expect(shadowHost.parentElement).toBe(newBody);
+  });
+
+  it('puts the host into the new body, not the old one, after it had been inside a page dialog', async () => {
+    const dialog = document.createElement('dialog');
+
+    document.body.appendChild(dialog);
+    vi.spyOn(document, 'querySelectorAll').mockImplementation(selector => (selector === 'dialog:modal' ? [dialog] : []));
+
+    spawn(shadowHost, noop, noop);
+    await new Promise(resolve => setTimeout(resolve, 120));
+
+    expect(shadowHost.parentElement).toBe(dialog);
+
+    document.querySelectorAll.mockRestore();
+
+    const oldBody = document.body;
+    const newBody = document.createElement('body');
+
+    document.body = newBody;
+    await flushMutations();
+
+    expect(shadowHost.parentElement).toBe(newBody);
+    expect(oldBody.contains(shadowHost)).toBe(false);
+  });
+
+  it('stops putting the host back when the page keeps removing it, and ensureAttached() still restores it', async () => {
+    const api = spawn(shadowHost, noop, noop);
+    let restored = 0;
+
+    for (let attempt = 0; attempt < 20; attempt++) {
+      shadowHost.remove();
+      await flushMutations();
+
+      if (shadowHost.isConnected) {
+        restored++;
+      }
+    }
+
+    expect(restored).toBeGreaterThan(0);
+    expect(restored).toBeLessThan(20);
+    expect(shadowHost.isConnected).toBe(false);
+
+    api.ensureAttached();
+
+    expect(shadowHost.isConnected).toBe(true);
+  });
+
+  it('ensureAttached() restores the host while the manager is paused', () => {
+    const api = spawn(shadowHost, noop, noop);
+
+    api.pause();
+    shadowHost.remove();
+    api.ensureAttached();
+
+    expect(shadowHost.parentElement).toBe(document.body);
+  });
+
+  it('ensureAttached() leaves a connected host where it is', () => {
+    const api = spawn(shadowHost, noop, noop);
+    const wrapper = document.createElement('div');
+
+    document.body.appendChild(wrapper);
+    wrapper.appendChild(shadowHost);
+    api.ensureAttached();
+
+    expect(shadowHost.parentElement).toBe(wrapper);
+  });
+});
+

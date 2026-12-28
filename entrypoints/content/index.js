@@ -110,6 +110,9 @@ export default defineContentScript({
                 return;
               }
 
+              // A page that replaced its body detached the host: put it back before anything is shown in it.
+              topLayer.ensureAttached();
+
               return contentOnMessage(request, sender, sendResponse, isTopFrame(), container, cryptoAvailable);
             };
 

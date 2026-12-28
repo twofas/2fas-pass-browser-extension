@@ -8,7 +8,7 @@ import { paymentCardholderNameSelectors, paymentCardholderNameWords } from '@/co
 import isVisible from '../functions/isVisible';
 import getShadowRoots from '../../entrypoints/content/functions/autofillFunctions/getShadowRoots';
 import uniqueElementOnly from '@/partials/functions/uniqueElementOnly';
-import { filterDeniedKeywords, makeConflictingAutocompleteFilter, getAssociatedLabelText } from './shared';
+import { filterDeniedKeywords, makeConflictingAutocompleteFilter, getAssociatedLabelText, acceptsTypedValue } from './shared';
 import { hasDeniedLabelText, hasDeniedParentContext, isInPaymentContext } from './paymentCardLabels';
 
 const conflictingAutocompleteValues = [
@@ -267,7 +267,7 @@ const getPaymentCardholderNameInputs = (shadowRoots = null) => {
     ...shadowLabelInputs
   ];
 
-  const afterVisible = allInputs.filter(input => isVisible(input));
+  const afterVisible = allInputs.filter(acceptsTypedValue).filter(input => isVisible(input));
   const afterUnique = afterVisible.filter(uniqueElementOnly);
   const afterConflicting = afterUnique.filter(filterConflictingAutocomplete);
   const filteredInputs = afterConflicting.filter(filterDeniedKeywords);

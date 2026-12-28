@@ -356,4 +356,17 @@ describe('getPaymentCardholderNameInputs', () => {
       expect(getPaymentCardholderNameInputs().map(entry => entry.type)).toEqual(['full']);
     });
   });
+
+  describe('regression: only fields that take typed text', () => {
+    it.each([
+      ['a checkbox', '<input type="checkbox" name="cardholder_same_as_billing" />'],
+      ['a radio', '<input type="radio" name="cardholder" value="me" />'],
+      ['a hidden field', '<input type="hidden" name="cardholder" />'],
+      ['a button', '<input type="button" name="cardholderHelp" value="?" />']
+    ])('does not return %s whose identifier names the cardholder', (_, markup) => {
+      document.body.innerHTML = `<form>${markup}</form>`;
+
+      expect(getPaymentCardholderNameInputs()).toHaveLength(0);
+    });
+  });
 });

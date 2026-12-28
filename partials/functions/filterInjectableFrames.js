@@ -204,6 +204,13 @@ const filterInjectableFrames = frames => {
   const currentBrowser = import.meta.env.BROWSER;
   const framesById = new Map(frames.map(frame => [frame.frameId, frame]));
 
+  /**
+  * Tells whether a frame is the page itself and not a frame embedded in it.
+  * @param {Object} frame - The frame details from webNavigation.getAllFrames.
+  * @return {boolean} True for an outermost frame.
+  */
+  const isOutermostFrame = frame => frame.frameId === 0 || frame.parentFrameId === -1;
+
   const ancestorIsHttp = (frame, seen) => {
     if (!frame || seen.has(frame.frameId)) {
       return false;
@@ -218,7 +225,7 @@ const filterInjectableFrames = frames => {
     }
 
     if (isHttpFrameUrl(parent.url)) {
-      return !isRestrictedHostUrl(parent.url, currentBrowser) && !isTrackerHostUrl(parent.url);
+      return !isRestrictedHostUrl(parent.url, currentBrowser) && (isOutermostFrame(parent) || !isTrackerHostUrl(parent.url));
     }
 
     if (isInheritedOriginFrameUrl(parent.url)) {
@@ -234,7 +241,9 @@ const filterInjectableFrames = frames => {
     }
 
     if (isHttpFrameUrl(frame.url)) {
-      return !isRestrictedHostUrl(frame.url, currentBrowser) && !isTrackerHostUrl(frame.url);
+      // The tracker list is about embedded frames. A page the user opened is never dropped for its host: the
+      // vendors on the list have login pages of their own on the same domains.
+      return !isRestrictedHostUrl(frame.url, currentBrowser) && (isOutermostFrame(frame) || !isTrackerHostUrl(frame.url));
     }
 
     if (isInheritedOriginFrameUrl(frame.url)) {

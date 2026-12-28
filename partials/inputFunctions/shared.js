@@ -228,8 +228,24 @@ const resolveLabelledByText = (input, idRefs) => {
     .trim();
 };
 
+const NON_TYPED_INPUT_TYPES = /* @__PURE__ */ new Set(['hidden', 'checkbox', 'radio', 'button', 'submit', 'reset', 'image', 'file', 'range', 'color']);
+
 /**
-* Collects visible, unique elements matching a selector from the document and all shadow roots.
+* Checks whether an element takes a typed (or selected) value. Checkboxes, radios, buttons and hidden, file, range and
+* color inputs do not: a value written into them is submitted or shown by the page (a card code as a button caption).
+* @param {HTMLElement} element - The input, select or textarea element to check.
+* @return {boolean} True if a value may be written into the element.
+*/
+const acceptsTypedValue = element => {
+  if (element?.tagName?.toLowerCase() !== 'input') {
+    return true;
+  }
+
+  return !NON_TYPED_INPUT_TYPES.has((element.getAttribute('type') || '').toLowerCase().trim());
+};
+
+/**
+* Collects visible, unique elements that take a typed value, matching a selector, from the document and all shadow roots.
 * @param {string} selector - The CSS selector to query.
 * @param {ShadowRoot[]|null} [shadowRoots] - Precomputed shadow roots to reuse for the current pass; the DOM is scanned only when omitted.
 * @return {HTMLElement[]} The array of matched, visible, unique elements.
@@ -242,10 +258,10 @@ const collectInputs = (selector, shadowRoots = null) => {
     root => Array.from(root.querySelectorAll(selector))
   );
 
-  const allElements = [...regularElements, ...shadowElements];
+  const allElements = [...regularElements, ...shadowElements].filter(acceptsTypedValue);
   const afterVisible = allElements.filter(element => isVisible(element));
 
   return afterVisible.filter(uniqueElementOnly);
 };
 
-export { containsDeniedWord, filterDeniedKeywords, makeConflictingAutocompleteFilter, getParentDataField, getAssociatedLabelText, resolveLabelledByText, collectInputs };
+export { containsDeniedWord, filterDeniedKeywords, makeConflictingAutocompleteFilter, getParentDataField, getAssociatedLabelText, resolveLabelledByText, collectInputs, acceptsTypedValue };

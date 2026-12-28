@@ -5,6 +5,7 @@
 // See LICENSE file for full terms
 
 import { passwordKeywords, passwordIdentifierKeywords, passwordDeniedKeywords, passwordDeniedAutocompleteValues, userNameWords } from '@/constants';
+import { passwordIdentifierDeniedKeywords } from '@/constants/passwordKeywords.js';
 import { containsDeniedWord, getAssociatedLabelText } from './shared';
 import { getRevealedPasswordRegistry } from './revealedPasswordRegistry';
 
@@ -60,7 +61,7 @@ const getAutocompleteToken = input => {
 * Checks whether a type="text" input is a password field revealed by a "show password" toggle
 * (which flips type="password" to type="text" or swaps the element for a text input). Recognised
 * when the input was seen masked earlier, carries a current/new-password autocomplete token, its
-* name or id names a password, or — for fields not named as a username — its placeholder,
+* name or id names a password (and nothing about one, such as its reset e-mail or length), or — for fields not named as a username — its placeholder,
 * aria-label or label names a password while no masked password field remains in its form; a
 * hint, security question or one-time code never counts. Inputs still masked as type="password"
 * return false.
@@ -94,6 +95,11 @@ const isRevealedPasswordInput = input => {
   ].join(' ');
 
   if (containsDeniedWord(`${identifiers} ${texts}`, passwordDeniedKeywords)) {
+    return false;
+  }
+
+  // 'password_reset_email' or 'password_min_length' is a field about a password, not the password.
+  if (containsDeniedWord(identifiers, passwordIdentifierDeniedKeywords)) {
     return false;
   }
 

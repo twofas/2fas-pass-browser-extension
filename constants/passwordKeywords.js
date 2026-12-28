@@ -102,4 +102,30 @@ const passwordDeniedAutocompleteValues = /* @__PURE__ */ Object.freeze([
   'one-time-code'
 ]);
 
-export { passwordKeywords, passwordIdentifierKeywords, passwordDeniedKeywords, passwordDeniedAutocompleteValues };
+// Words that, next to a password word in a field's name or id, make it a field about a password
+// instead of the password itself: the address a reset link goes to, a length or expiry setting.
+const passwordIdentifierDeniedKeywords = /* @__PURE__ */ Object.freeze([
+  'email',
+  'mail',
+  'forgot',
+  'forgotten',
+  'recover',
+  'recovery',
+  'reset',
+  'length',
+  'min',
+  'max',
+  'minimum',
+  'maximum',
+  'policy',
+  'rules',
+  'expiry',
+  'expires',
+  'expiration',
+  'days',
+  'age',
+  'history',
+  'attempts'
+]);
+
+export { passwordKeywords, passwordIdentifierKeywords, passwordDeniedKeywords, passwordIdentifierDeniedKeywords, passwordDeniedAutocompleteValues };

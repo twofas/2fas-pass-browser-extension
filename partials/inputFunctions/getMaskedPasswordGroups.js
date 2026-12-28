@@ -42,7 +42,8 @@ const TEXT_INDEX_PATTERN = /(?:^|\D)(\d{1,2})(?!\d)/;
 /**
 * Tells whether an input is a one-character password box: maxlength="1", or no maxlength and a narrow rendered box.
 * Fields the page removed from the tab order while they stay enabled (tabindex="-1") are traps for password managers,
-* not boxes the user types in, and fields the page does not render at all are left out.
+* not boxes the user types in. A box without a maxlength counts only when it is rendered narrow; a maxlength="1" box
+* counts whether rendered or not (see isRenderedBox for why it is not left out).
 * @param {HTMLInputElement} input - The password input.
 * @return {boolean} True for a one-character box.
 */
@@ -67,6 +68,16 @@ const isSingleCharacterBox = input => {
 
   return rect.width > 0 && rect.width <= MAX_BOX_WIDTH;
 };
+
+/**
+* Tells whether the page renders a box (it is not display: none, itself or through an ancestor). Size does not count:
+* some banks keep the boxes 0 px high until focused. A row with a box that is not rendered cannot be trusted either
+* way: counting the hidden box may shift every position by one, and leaving it out shifts them when the hidden boxes
+* are the positions the bank did not ask for. Such a row is reported as not valid and nothing is filled.
+* @param {HTMLInputElement} box - The password box.
+* @return {boolean} True when the box is rendered, or the browser cannot tell.
+*/
+const isRenderedBox = box => typeof box.checkVisibility !== 'function' || box.checkVisibility();
 
 /**
 * Returns the key grouping the boxes of one masked password: their form, otherwise the document or shadow root.
@@ -224,7 +235,7 @@ const getMaskedPasswordGroups = (shadowRoots = null) => {
     groups.push({
       inputs: boxes,
       required: requiredBoxes.map(input => ({ input, position: boxes.indexOf(input) })),
-      valid: isOrderConfirmed(boxes, requiredBoxes)
+      valid: boxes.every(isRenderedBox) && isOrderConfirmed(boxes, requiredBoxes)
     });
   });
 

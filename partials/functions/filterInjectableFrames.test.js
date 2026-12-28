@@ -286,6 +286,20 @@ describe('filterInjectableFrames', () => {
       expect(frameIds(frames)).toEqual([0, 5]);
     });
 
+    it.each([
+      'https://app.optimizely.com/signin',
+      'https://insights.hotjar.com/login',
+      'https://marketing.criteo.com/login',
+      'https://tr.snapchat.com/'
+    ])('keeps the top frame of a page the user opened on a listed host: %s', url => {
+      const frames = [
+        { frameId: 0, parentFrameId: -1, url },
+        { frameId: 1, parentFrameId: 0, url: 'https://statefarm.demdex.net/dest5.html' },
+        { frameId: 2, parentFrameId: 0, url: 'about:blank' }
+      ];
+      expect(frameIds(frames)).toEqual([0, 2]);
+    });
+
     it('drops an about:blank child of a tracker frame (inherited origin)', () => {
       const frames = [
         { frameId: 0, parentFrameId: -1, url: 'https://example.com/' },

@@ -51,4 +51,25 @@ describe('crossDomainDialog — cancels and cleans up when the page unloads (fin
 
     expect(browser.runtime.sendMessage).not.toHaveBeenCalled();
   });
+
+  it('answers confirmed:false at once when the dialog cannot be shown, and listens for nothing more', () => {
+    HTMLDialogElement.prototype.showModal = vi.fn(() => {
+      throw new DOMException('The element is not in a Document.', 'InvalidStateError');
+    });
+
+    openDialog();
+
+    expect(browser.runtime.sendMessage).toHaveBeenCalledTimes(1);
+    expect(browser.runtime.sendMessage.mock.calls[0][0]).toMatchObject({
+      action: REQUEST_ACTIONS.CROSS_DOMAIN_DIALOG_RESULT,
+      storageKey: 'session:autofillData-1',
+      confirmed: false
+    });
+    expect(container.querySelector('dialog')).toBeNull();
+
+    browser.runtime.sendMessage.mockClear();
+    window.dispatchEvent(new Event('pagehide'));
+
+    expect(browser.runtime.sendMessage).not.toHaveBeenCalled();
+  });
 });

@@ -4,6 +4,9 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
+const REATTACH_LIMIT = 5;
+const REATTACH_WINDOW_MS = 2000;
+
 /**
  * Manages the shadow host position relative to top layer elements (modal dialogs, popovers).
  * When a website opens a modal dialog, the dialog is placed in the browser's "top layer" which
@@ -13,13 +16,15 @@
  * @param {HTMLElement} shadowHost - The shadow host element to manage
  * @param {Function} disconnectStyleObserver - Function to disconnect the style observer
  * @param {Function} reconnectStyleObserver - Function to reconnect the style observer
- * @return {Object} Object containing cleanup function
+ * @return {Object} Object containing the cleanup, pause, resume and ensureAttached functions
  */
 const topLayerManager = (shadowHost, disconnectStyleObserver, reconnectStyleObserver) => {
   let currentTopLayerElement = null;
   let originalParent = null;
   let bodyObserver = null;
   let isPaused = false;
+  let reattachWindowStart = 0;
+  let reattachCount = 0;
   const dialogCloseHandlers = new Map();
 
   const moveShadowHostToTopLayer = topLayerElement => {
@@ -51,12 +56,29 @@ const topLayerManager = (shadowHost, disconnectStyleObserver, reconnectStyleObse
     reconnectStyleObserver();
   };
 
+  /**
+  * Gets the element the host lives in outside a top layer element: the parent it had first, or the body when that
+  * parent is gone (a page that replaces its body leaves the old one detached).
+  * @return {HTMLElement|null} The parent to attach the host to, null when the document has no body yet.
+  */
+  const getHomeParent = () => {
+    if (originalParent && !originalParent.isConnected) {
+      originalParent = null;
+    }
+
+    return originalParent || document.body || null;
+  };
+
   const moveShadowHostToBody = () => {
     if (!shadowHost) {
       return;
     }
 
-    const targetParent = originalParent || document.body;
+    const targetParent = getHomeParent();
+
+    if (!targetParent) {
+      return;
+    }
 
     disconnectStyleObserver();
 
@@ -81,8 +103,12 @@ const topLayerManager = (shadowHost, disconnectStyleObserver, reconnectStyleObse
       return;
     }
 
-    if (!document.contains(shadowHost)) {
-      const targetParent = originalParent || document.body;
+    if (!shadowHost.isConnected) {
+      const targetParent = getHomeParent();
+
+      if (!targetParent) {
+        return;
+      }
 
       disconnectStyleObserver();
 
@@ -90,12 +116,40 @@ const topLayerManager = (shadowHost, disconnectStyleObserver, reconnectStyleObse
         targetParent.appendChild(shadowHost);
       } catch (e) {
         CatchError(e);
-        document.body.appendChild(shadowHost);
+
+        if (document.body) {
+          document.body.appendChild(shadowHost);
+        }
       }
 
       currentTopLayerElement = null;
       reconnectStyleObserver();
     }
+  };
+
+  /**
+  * Puts a detached host back from the mutation observer, a limited number of times per time window: a page that
+  * removes foreign nodes on every mutation must not be answered forever. ensureAttached() has no such limit.
+  * @return {void}
+  */
+  const reattachDetachedHost = () => {
+    if (!shadowHost || shadowHost.isConnected) {
+      return;
+    }
+
+    const now = Date.now();
+
+    if (now - reattachWindowStart > REATTACH_WINDOW_MS) {
+      reattachWindowStart = now;
+      reattachCount = 0;
+    }
+
+    if (reattachCount >= REATTACH_LIMIT) {
+      return;
+    }
+
+    reattachCount++;
+    ensureShadowHostInDocument();
   };
 
   const findActiveTopLayerElement = () => {
@@ -242,6 +296,9 @@ const topLayerManager = (shadowHost, disconnectStyleObserver, reconnectStyleObse
       if (hasRemovedNodes) {
         pruneDetachedDialogs();
       }
+
+      // The page may remove the host itself or replace the body it sits in (Turbo visits, body.innerHTML).
+      reattachDetachedHost();
     });
 
     observer.observe(document.documentElement, {
@@ -318,7 +375,16 @@ const topLayerManager = (shadowHost, disconnectStyleObserver, reconnectStyleObse
     isPaused = false;
   };
 
-  return { cleanup, pause, resume };
+  /**
+  * Puts the host back into the document when the page detached it. Called before the extension shows anything in
+  * it, also while the manager is paused.
+  * @return {void}
+  */
+  const ensureAttached = () => {
+    ensureShadowHostInDocument();
+  };
+
+  return { cleanup, pause, resume, ensureAttached };
 };
 
 export default topLayerManager;

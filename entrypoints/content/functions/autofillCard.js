@@ -14,6 +14,8 @@ import { resolvePaymentCardIssuerKey, findPaymentCardIssuerOption } from '@/part
 import { isIssuerRadioUsable } from '@/partials/inputFunctions/getPaymentCardIssuerRadioGroups';
 import trimString from '@/partials/functions/trimString';
 import inputSetValue from './autofillFunctions/inputSetValue';
+import fitsMaxLength from './autofillFunctions/fitsMaxLength';
+import planCardNumberFill from './autofillFunctions/planCardNumberFill';
 import getShadowRoots from './autofillFunctions/getShadowRoots';
 import decryptTransmittedValue from './autofillFunctions/decryptTransmittedValue';
 import checkCrossDomainFramePermission from './autofillFunctions/checkCrossDomainFramePermission';
@@ -406,10 +408,12 @@ const autofillCard = async request => {
     cardNumberValue = null;
 
     if (cardNumberWithoutSpaces) {
-      cardNumberInputs.forEach(input => {
-        inputSetValue(input, cardNumberWithoutSpaces, cardAutofillOptions);
+      const cardNumberPlan = planCardNumberFill(cardNumberInputs, cardNumberWithoutSpaces);
+
+      cardNumberPlan.forEach(({ input, value }) => {
+        inputSetValue(input, value, cardAutofillOptions);
       });
-      filledFields.cardNumber = true;
+      filledFields.cardNumber = cardNumberPlan.length > 0;
     }
   }
 
@@ -461,11 +465,13 @@ const autofillCard = async request => {
     }
 
     if (securityCodeValue) {
-      securityCodeInputs.forEach(input => {
+      const fittingSecurityCodeInputs = securityCodeInputs.filter(input => fitsMaxLength(input, securityCodeValue));
+
+      fittingSecurityCodeInputs.forEach(input => {
         inputSetValue(input, securityCodeValue, cardAutofillOptions);
       });
       securityCodeValue = null;
-      filledFields.securityCode = true;
+      filledFields.securityCode = fittingSecurityCodeInputs.length > 0;
     }
   }
 

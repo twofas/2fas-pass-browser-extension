@@ -294,4 +294,40 @@ describe('getPaymentCardExpirationDateInputs', () => {
       expect(getPaymentCardExpirationDateInputs().map(entry => entry.type)).toEqual(['month']);
     });
   });
+
+  describe('regression: only fields that take typed text, only card expiry', () => {
+    it.each([
+      ['a checkbox', '<input type="checkbox" name="save_expiry" />'],
+      ['a hidden field', '<input type="hidden" name="cardExpiry" />'],
+      ['a button', '<input type="button" name="expiration_help" value="?" />']
+    ])('does not return %s whose identifier names the expiry', (_, markup) => {
+      document.body.innerHTML = `<form>${markup}</form>`;
+
+      expect(getPaymentCardExpirationDateInputs()).toHaveLength(0);
+    });
+
+    it.each([
+      ['a passport expiry date', '<input type="text" name="passportExpiryDate" />'],
+      ['a driving licence expiry year', '<select name="license_expiration_year"><option>2030</option></select>'],
+      ['a British-spelled licence expiry', '<input type="text" name="licenceExpiry" />'],
+      ['a document expiry', '<input type="text" name="document_expiration" />'],
+      ['a membership expiry', '<input type="text" name="membershipExpiry" />'],
+      ['an insurance expiry', '<input type="text" name="insurance_expiration_date" />'],
+      ['a Polish passport expiry', '<input type="text" name="paszport_expiry" />'],
+      ['a German passport expiry', '<input type="text" name="reisepass_expiry" />']
+    ])('does not take %s for the card expiry', (_, markup) => {
+      document.body.innerHTML = `<form><input type="text" name="cardnumber" autocomplete="cc-number" />${markup}</form>`;
+
+      expect(getPaymentCardExpirationDateInputs()).toHaveLength(0);
+    });
+
+    it('still returns a card expiry field next to a passport expiry field', () => {
+      document.body.innerHTML = '<form><input type="text" name="passportExpiryDate" /><input type="text" name="cardExpiry" /></form>';
+
+      const results = getPaymentCardExpirationDateInputs();
+
+      expect(results).toHaveLength(1);
+      expect(results[0].element.name).toBe('cardExpiry');
+    });
+  });
 });
