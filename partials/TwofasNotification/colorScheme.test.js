@@ -43,45 +43,36 @@ const compileRules = () => {
 };
 
 /**
-* Reads the color-scheme declared by a theme class of a themed root.
-* @param {string} root - The selector of the themed root.
-* @param {string} theme - The theme class name.
-* @param {boolean} darkMedia - True to read the rule inside the dark prefers-color-scheme query.
-* @return {string|null} The declared color-scheme value, or null when there is none.
+* Lists every color-scheme value declared by the rules matching a selector, in any media query.
+* @param {Function} matches - Tells whether a rule selector is one to read.
+* @return {Array<string>} The declared color-scheme values.
 */
-const declaredColorScheme = (root, theme, darkMedia = false) => {
-  const themeRules = rules.filter(rule => {
-    const inDarkMedia = rule.media !== null && /prefers-color-scheme:\s*dark/.test(rule.media);
+const declaredColorSchemes = matches => {
+  const values = [];
 
-    return rule.selector === `${root}.${theme}` && inDarkMedia === darkMedia;
-  });
-
-  for (const rule of themeRules) {
-    const declaration = rule.body.match(/(?:^|[;\s])color-scheme:\s*([^;!]+?)\s*(?:!important)?;/);
-
-    if (declaration) {
-      return declaration[1].trim();
+  for (const rule of rules.filter(candidate => matches(candidate.selector))) {
+    for (const declaration of rule.body.matchAll(/(?:^|[;\s])color-scheme:\s*([^;!]+?)\s*(?:!important)?;/g)) {
+      values.push(declaration[1].trim());
     }
   }
 
-  return null;
+  return values;
 };
 
 beforeAll(() => {
   rules = compileRules();
 });
 
-describe('TwofasNotification.scss — theme roots opt out of browser color overrides', () => {
-  it.each(THEMED_ROOTS)('%s.light is only light', root => {
-    expect(declaredColorScheme(root, 'light')).toBe('only light');
+describe('TwofasNotification.scss — themed roots opt out of browser color overrides', () => {
+  it.each(THEMED_ROOTS)('%s is only light in every theme', root => {
+    expect(declaredColorSchemes(selector => selector === root)).toEqual(['only light']);
   });
 
-  it.each(THEMED_ROOTS)('%s.dark is only dark', root => {
-    expect(declaredColorScheme(root, 'dark')).toBe('only dark');
+  it.each(THEMED_ROOTS)('%s theme classes never switch the color scheme', root => {
+    expect(declaredColorSchemes(selector => selector.startsWith(`${root}.`))).toEqual([]);
   });
 
-  it.each(THEMED_ROOTS)('%s.unset follows the system: only light, only dark in the dark media query', root => {
-    expect(declaredColorScheme(root, 'unset')).toBe('only light');
-    expect(declaredColorScheme(root, 'unset', true)).toBe('only dark');
+  it('nothing in the stylesheet uses a dark color scheme, which thins the text in Safari on macOS', () => {
+    expect(declaredColorSchemes(() => true).filter(value => value !== 'only light')).toEqual([]);
   });
 });

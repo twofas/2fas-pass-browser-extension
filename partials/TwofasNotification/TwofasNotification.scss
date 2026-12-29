@@ -218,6 +218,7 @@
     background-color: var(--primary-bg) !important;
     border-radius: 16px !important;
     box-shadow: 0 0 10px 2px fn.hex-rgba(var(--primary-box-stroke), .2) !important;
+    color-scheme: only light !important;
     display: inline-flex !important;
     flex-direction: row !important;
     flex-shrink: 0 !important;
@@ -227,21 +228,17 @@
     width: 100% !important;
 
     &.light {
-      color-scheme: only light !important;
       @include tokens.generate-light-vars;
     }
 
     &.dark {
-      color-scheme: only dark !important;
       @include tokens.generate-dark-vars;
     }
 
     &.unset {
-      color-scheme: only light !important;
       @include tokens.generate-light-vars;
 
       @media all and (prefers-color-scheme: dark) {
-        color-scheme: only dark !important;
         @include tokens.generate-dark-vars;
       }
     }
@@ -732,6 +729,7 @@
       align-items: center !important;
       display: flex !important;
       flex-direction: row !important;
+      gap: 0 8px !important;
       justify-content: space-between !important;
       margin-top: 16px !important;
       opacity: 0 !important;
@@ -740,22 +738,27 @@
 
       &-do-not-ask {
         background: transparent !important;
+        flex-shrink: 1 !important;
         font-size: 14px !important;
         font-style: normal !important;
         font-weight: 600 !important;
         line-height: 1 !important;
+        min-width: 0 !important;
         width: 140px !important;
       }
 
       &-add-login {
         border-radius: 6px !important;
         color: var(--tertiary-text) !important;
+        flex-shrink: 0 !important;
         font-size: 14px !important;
         font-style: normal !important;
-        font-weight: 500 !important;
+        font-weight: 600 !important;
         line-height: 1 !important;
+        min-width: 110px !important;
         text-align: center !important;
-        width: 110px !important;
+        white-space: nowrap !important;
+        width: auto !important;
       }
 
       button {
@@ -764,6 +767,10 @@
         cursor: pointer !important;
         font-family: Arial, sans-serif !important;
         padding: 14px 0 !important;
+
+        &.twofas-pass-notification-save-prompt-buttons-add-login {
+          padding: 14px 16px !important;
+        }
       }
     }
   }
@@ -775,6 +782,7 @@
   background-color: transparent !important;
   border: 0 !important;
   box-sizing: border-box !important;
+  color-scheme: only light !important;
   font-family: Arial, sans-serif !important;
   margin: auto !important;
   max-height: 90vh !important;
@@ -787,21 +795,17 @@
   width: 90vw !important;
 
   &.light {
-    color-scheme: only light !important;
     @include tokens.generate-light-vars;
   }
 
   &.dark {
-    color-scheme: only dark !important;
     @include tokens.generate-dark-vars;
   }
 
   &.unset {
-    color-scheme: only light !important;
     @include tokens.generate-light-vars;
 
     @media all and (prefers-color-scheme: dark) {
-      color-scheme: only dark !important;
       @include tokens.generate-dark-vars;
     }
   }
