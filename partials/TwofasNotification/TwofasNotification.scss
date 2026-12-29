@@ -227,17 +227,21 @@
     width: 100% !important;
 
     &.light {
+      color-scheme: only light !important;
       @include tokens.generate-light-vars;
     }
 
     &.dark {
+      color-scheme: only dark !important;
       @include tokens.generate-dark-vars;
     }
 
     &.unset {
+      color-scheme: only light !important;
       @include tokens.generate-light-vars;
 
       @media all and (prefers-color-scheme: dark) {
+        color-scheme: only dark !important;
         @include tokens.generate-dark-vars;
       }
     }
@@ -783,17 +787,21 @@
   width: 90vw !important;
 
   &.light {
+    color-scheme: only light !important;
     @include tokens.generate-light-vars;
   }
 
   &.dark {
+    color-scheme: only dark !important;
     @include tokens.generate-dark-vars;
   }
 
   &.unset {
+    color-scheme: only light !important;
     @include tokens.generate-light-vars;
 
     @media all and (prefers-color-scheme: dark) {
+      color-scheme: only dark !important;
       @include tokens.generate-dark-vars;
     }
   }
