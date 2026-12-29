@@ -12,6 +12,7 @@ const ALLOWED_CATEGORIES = new Set(Object.values(LOGGER_CONSTANTS.CATEGORIES));
 const ALLOWED_CONTEXTS = new Set(Object.values(LOGGER_CONSTANTS.CONTEXTS));
 const MAX_MSG_LEN = 512;
 const DEFAULT_CONTEXT = LOGGER_CONSTANTS.CONTEXTS.CONTENT;
+const VERSION_REGEX = /^\d{1,5}(\.\d{1,5}){0,3}$/;
 
 const handleLogEvent = async payload => {
   if (!payload || typeof payload !== 'object') {
@@ -25,8 +26,11 @@ const handleLogEvent = async payload => {
   const msg = msgRaw.length > MAX_MSG_LEN ? msgRaw.slice(0, MAX_MSG_LEN) : msgRaw;
   const ts = typeof payload.t === 'number' && payload.t > 0 ? payload.t : Date.now();
 
+  const version = typeof payload.v === 'string' && VERSION_REGEX.test(payload.v) ? payload.v : null;
+
   await writeLogDirect({
     t: ts,
+    v: version,
     l: level,
     c: cat,
     x: ctx,

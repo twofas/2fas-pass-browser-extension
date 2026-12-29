@@ -54,6 +54,47 @@ const getInjectableFrameCount = async tabID => {
 };
 
 /**
+* Reads what a failed injection needs for diagnosis: the load status of the tab and the protocol of its URL
+* (never the URL itself). A tab on about:blank or an error page reports a URL no script can be injected into.
+* @async
+* @param {number} tabID - The ID of the tab.
+* @return {Promise<{tabStatus: string|null, tabProtocol: string|null}>} The tab status and URL protocol, null when unknown.
+*/
+const getTabDiagnostics = async tabID => {
+  let tab;
+
+  try {
+    tab = await browser.tabs.get(tabID);
+  } catch {
+    return { tabStatus: null, tabProtocol: null };
+  }
+
+  let tabProtocol = null;
+
+  try {
+    tabProtocol = new URL(tab?.url).protocol;
+  } catch {}
+
+  return { tabStatus: tab?.status ?? null, tabProtocol };
+};
+
+/**
+* Counts all frames of a tab, injectable or not.
+* @async
+* @param {number} tabID - The ID of the tab.
+* @return {Promise<number|null>} The number of frames, null when it cannot be read.
+*/
+const getFrameCount = async tabID => {
+  try {
+    const frames = await browser.webNavigation.getAllFrames({ tabId: tabID });
+
+    return Array.isArray(frames) ? frames.length : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
 * Function to inject the content script and CSS if not already injected (one run).
 * @async
 * @param {number} tabID - The ID of the tab to inject the content script and CSS into.
@@ -64,24 +105,22 @@ const runInjection = async (tabID, type) => {
   const injectScript = async () => {
     switch (type) {
       case REQUEST_TARGETS.CONTENT: {
-        await browser.scripting.executeScript({
+        return browser.scripting.executeScript({
           target: { tabId: tabID, allFrames: true },
           files: ['content-scripts/content.js'],
           injectImmediately: true
         });
-        break;
       }
 
       case REQUEST_TARGETS.PROMPT: {
         // all_frames so credentials typed in same-site iframes are captured for the
         // save prompt; prompt.js self-gates to the top frame + same-root-domain
         // sub-frames, so cross-domain iframes load it but never capture (finding #19).
-        await browser.scripting.executeScript({
+        return browser.scripting.executeScript({
           target: { tabId: tabID, allFrames: true },
           files: ['content-scripts/prompt.js'],
           injectImmediately: true
         });
-        break;
       }
 
       default: {
@@ -119,7 +158,7 @@ const runInjection = async (tabID, type) => {
   let expectedFrameCount = await getInjectableFrameCount(tabID);
 
   if (expectedFrameCount === 0) {
-    logger.warn(LOGGER_CONSTANTS.CATEGORIES.CONTENT, 'injectCSIfNotAlready - no injectable frames', { tabID, type });
+    logger.warn(LOGGER_CONSTANTS.CATEGORIES.CONTENT, 'injectCSIfNotAlready - no injectable frames', { tabID, type, frameCount: await getFrameCount(tabID), ...await getTabDiagnostics(tabID) });
     verifiedInjectionCache.delete(cacheKey);
     return false;
   }
@@ -160,8 +199,12 @@ const runInjection = async (tabID, type) => {
     return true;
   }
 
+  let injectionResultCount = null;
+
   try {
-    await injectScript();
+    const injectionResults = await injectScript();
+
+    injectionResultCount = Array.isArray(injectionResults) ? injectionResults.length : null;
   } catch (e) {
     logger.error(LOGGER_CONSTANTS.CATEGORIES.CONTENT, 'injectCSIfNotAlready - executeScript failed', { tabID, type, errorName: e?.name, errorMessage: e?.message });
     verifiedInjectionCache.delete(cacheKey);
@@ -231,7 +274,15 @@ const runInjection = async (tabID, type) => {
   }
 
   if (!injected) {
-    logger.error(LOGGER_CONSTANTS.CATEGORIES.CONTENT, 'injectCSIfNotAlready - injection verification timed out', { tabID, type, expectedFrameCount, attempts });
+    logger.error(LOGGER_CONSTANTS.CATEGORIES.CONTENT, 'injectCSIfNotAlready - injection verification timed out', {
+      tabID,
+      type,
+      expectedFrameCount,
+      attempts,
+      okCount: Math.max(lastOkCount, 0),
+      injectionResultCount,
+      ...await getTabDiagnostics(tabID)
+    });
     verifiedInjectionCache.delete(cacheKey);
   } else {
     verifiedInjectionCache.set(cacheKey, Date.now());

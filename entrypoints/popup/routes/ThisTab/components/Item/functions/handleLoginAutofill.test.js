@@ -225,3 +225,43 @@ describe('handleLoginAutofill — KeepItem only after a fetched secret was not f
     expect(navigate).not.toHaveBeenCalled();
   });
 });
+
+const loggerInfo = vi.hoisted(() => vi.fn());
+
+vi.mock('@/utils/logger', () => {
+  const logger = { info: (...args) => loggerInfo(...args), debug: vi.fn(), warn: vi.fn(), error: vi.fn() };
+
+  return { logger, default: logger };
+});
+
+describe('handleLoginAutofill — logs', () => {
+  beforeEach(() => {
+    sendMessageToAllFrames.mockResolvedValue([{ status: 'ok', canAutofillPassword: true, canAutofillUsername: true }]);
+  });
+
+  it.each([true, false])('logs the outcome of the autofill (isOk: %s)', async isOk => {
+    aggregateLoginAutofillResponses.mockReturnValue({ isOk, passwordFilled: isOk });
+
+    await handleLoginAutofill(buildSecretItem(), navigate);
+
+    expect(loggerInfo).toHaveBeenCalledWith(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - login autofill outcome', { tabId: 1, isOk, crossDomainBlocked: false });
+  });
+
+  it('logs that every cross-domain frame was blocked', async () => {
+    resolveCrossDomainPermissions.mockResolvedValue({ needsDialog: false, allBlocked: true, crossDomainAllowedDomains: [] });
+
+    await handleLoginAutofill(buildSecretItem(), navigate);
+
+    expect(loggerInfo).toHaveBeenCalledWith(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - login autofill outcome', { tabId: 1, isOk: true, crossDomainBlocked: true });
+  });
+
+  it('logs that the autofill waits for the cross-domain dialog', async () => {
+    resolveCrossDomainPermissions.mockResolvedValue({ needsDialog: true, allBlocked: false, trustedDomains: ['a.example.com'], untrustedDomains: [], unknownDomains: ['b.example.com'] });
+    protectActionDataPassword.mockResolvedValue({ status: 'ok', actionData: {} });
+    browser.runtime.sendMessage = vi.fn();
+
+    await handleLoginAutofill(buildSecretItem(), navigate);
+
+    expect(loggerInfo).toHaveBeenCalledWith(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - login autofill waiting for cross-domain dialog', { tabId: 1, domainCount: 2 });
+  });
+});

@@ -162,6 +162,8 @@ const handleCardAutofill = async (item, navigate) => {
   encryptedExpirationDateB64 = null;
   encryptedSecurityCodeB64 = null;
 
+  let crossDomainBlocked = false;
+
   try {
     const resolution = await resolveCrossDomainPermissions(tab.id, 'card', {
       hasCardholderName,
@@ -171,6 +173,7 @@ const handleCardAutofill = async (item, navigate) => {
     });
 
     if (resolution.allBlocked) {
+      crossDomainBlocked = true;
       actionData.crossDomainAllowedDomains = [];
     } else if (resolution.needsDialog) {
       const storageKey = `session:autofillCardData-${tab.id}`;
@@ -195,6 +198,11 @@ const handleCardAutofill = async (item, navigate) => {
         tabId: tab.id,
         storageKey,
         domains: [...resolution.trustedDomains, ...resolution.untrustedDomains, ...resolution.unknownDomains]
+      });
+
+      logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - card autofill waiting for cross-domain dialog', {
+        tabId: tab.id,
+        domainCount: resolution.trustedDomains.length + resolution.untrustedDomains.length + resolution.unknownDomains.length
       });
 
       return;
@@ -231,6 +239,8 @@ const handleCardAutofill = async (item, navigate) => {
   }
 
   const { outcome } = aggregateCardAutofillResponses(res);
+
+  logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - card autofill outcome', { tabId: tab.id, outcome, crossDomainBlocked });
 
   if (outcome === 'partial') {
     showToast(getMessage('notification_card_autofill_partial_message'), 'info');

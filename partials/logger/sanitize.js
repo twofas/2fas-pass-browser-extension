@@ -111,6 +111,11 @@ const sanitizeValue = (key, value, depth, seen) => {
     return value;
   }
 
+  // A boolean is a flag (e.g. canAutofillPassword, fcmTokenPresent), never a secret itself.
+  if (typeof value === 'boolean') {
+    return value;
+  }
+
   if (isRedactedKey(key)) {
     if (typeof value === 'string') {
       return redactStringValue(key, value);
@@ -123,7 +128,7 @@ const sanitizeValue = (key, value, depth, seen) => {
     return truncateString(value);
   }
 
-  if (typeof value === 'number' || typeof value === 'boolean') {
+  if (typeof value === 'number') {
     return value;
   }
 

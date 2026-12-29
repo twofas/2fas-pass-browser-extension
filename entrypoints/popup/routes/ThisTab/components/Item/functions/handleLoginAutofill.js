@@ -178,6 +178,8 @@ const handleLoginAutofill = async (item, navigate) => {
 
   const actionData = maskedResult.actionData;
 
+  let crossDomainBlocked = false;
+
   try {
     const resolution = await resolveCrossDomainPermissions(tab.id, 'login', {
       hasUsername,
@@ -185,6 +187,7 @@ const handleLoginAutofill = async (item, navigate) => {
     });
 
     if (resolution.allBlocked) {
+      crossDomainBlocked = true;
       actionData.crossDomainAllowedDomains = [];
     } else if (resolution.needsDialog) {
       const storageKey = `session:autofillData-${tab.id}`;
@@ -215,6 +218,11 @@ const handleLoginAutofill = async (item, navigate) => {
         tabId: tab.id,
         storageKey,
         domains: [...resolution.trustedDomains, ...resolution.untrustedDomains, ...resolution.unknownDomains]
+      });
+
+      logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - login autofill waiting for cross-domain dialog', {
+        tabId: tab.id,
+        domainCount: resolution.trustedDomains.length + resolution.untrustedDomains.length + resolution.unknownDomains.length
       });
 
       return;
@@ -259,6 +267,8 @@ const handleLoginAutofill = async (item, navigate) => {
   }
 
   const { isOk } = aggregateLoginAutofillResponses(res, actionData);
+
+  logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - login autofill outcome', { tabId: tab.id, isOk, crossDomainBlocked });
 
   if (!isHighlySecret) {
     pageHasPasswordInputs = res.some(r => r.canAutofillPassword);

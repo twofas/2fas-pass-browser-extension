@@ -191,3 +191,45 @@ describe('handleCardAutofill — result reporting', () => {
     expect(showToastMock).toHaveBeenCalledWith('this_tab_can_t_find_inputs', 'info');
   });
 });
+
+const loggerInfo = vi.hoisted(() => vi.fn());
+
+vi.mock('@/utils/logger', () => {
+  const logger = { info: (...args) => loggerInfo(...args), debug: vi.fn(), warn: vi.fn(), error: vi.fn() };
+
+  return { logger, default: logger };
+});
+
+describe('handleCardAutofill — logs', () => {
+  it.each([
+    ['ok', [{ status: 'ok', filledFields: filled({ cardNumber: true, expirationDate: true, securityCode: true }) }]],
+    ['partial', [{ status: 'ok', filledFields: filled({ cardNumber: true }), missingInputFields: ['expirationDate', 'securityCode'] }]]
+  ])('logs the %s outcome of the autofill', async (outcome, frameResponses) => {
+    respondToAutofillWith(frameResponses);
+
+    await handleCardAutofill(buildSecretCard(), navigate);
+
+    expect(loggerInfo).toHaveBeenCalledWith(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - card autofill outcome', { tabId: 1, outcome, crossDomainBlocked: false });
+  });
+
+  it('logs that every cross-domain frame was blocked', async () => {
+    resolveCrossDomainPermissions.mockResolvedValue({ needsDialog: false, allBlocked: true, crossDomainAllowedDomains: [] });
+    respondToAutofillWith([{ status: 'cancelled', code: AUTOFILL_RESULT_CODES.CROSS_DOMAIN_DENIED, filledFields: filled({}) }]);
+
+    await handleCardAutofill(buildSecretCard(), navigate);
+
+    const outcomeCall = loggerInfo.mock.calls.find(([, message]) => message === 'Popup-ThisTab - card autofill outcome');
+
+    expect(outcomeCall[2]).toMatchObject({ tabId: 1, crossDomainBlocked: true });
+  });
+
+  it('logs that the autofill waits for the cross-domain dialog', async () => {
+    resolveCrossDomainPermissions.mockResolvedValue({ needsDialog: true, allBlocked: false, trustedDomains: [], untrustedDomains: [], unknownDomains: ['pay.example.com'] });
+    protectCardActionData.mockResolvedValue({ status: 'ok', actionData: {} });
+    browser.runtime.sendMessage = vi.fn();
+
+    await handleCardAutofill(buildSecretCard(), navigate);
+
+    expect(loggerInfo).toHaveBeenCalledWith(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'Popup-ThisTab - card autofill waiting for cross-domain dialog', { tabId: 1, domainCount: 1 });
+  });
+});

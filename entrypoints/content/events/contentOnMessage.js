@@ -103,11 +103,11 @@ const contentOnMessage = (request, sender, sendResponse, isTopFrame, container, 
 
         autofill(request)
           .then(autofillStatus => {
-            logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ContentScript - autofill result', { status: autofillStatus?.status });
+            logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ContentScript - autofill result', { status: autofillStatus?.status, code: autofillStatus?.code, topFrame: isTopFrame });
             sendResponse(autofillStatus);
           })
           .catch(error => {
-            logger.error(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ContentScript - autofill failed', { errorName: error?.name });
+            logger.error(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ContentScript - autofill failed', { errorName: error?.name, topFrame: isTopFrame });
             sendResponse({ status: 'error', message: 'Autofill failed', error });
           });
 
@@ -128,9 +128,17 @@ const contentOnMessage = (request, sender, sendResponse, isTopFrame, container, 
       }
 
       case REQUEST_ACTIONS.AUTOFILL_CARD: {
+        logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ContentScript - card autofill triggered', { topFrame: isTopFrame });
+
         autofillCard(request)
-          .then(autofillStatus => { sendResponse(autofillStatus); })
-          .catch(error => { sendResponse({ status: 'error', message: 'Autofill card failed', error }); });
+          .then(autofillStatus => {
+            logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ContentScript - card autofill result', { status: autofillStatus?.status, code: autofillStatus?.code, topFrame: isTopFrame });
+            sendResponse(autofillStatus);
+          })
+          .catch(error => {
+            logger.error(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ContentScript - card autofill failed', { errorName: error?.name, topFrame: isTopFrame });
+            sendResponse({ status: 'error', message: 'Autofill card failed', error });
+          });
 
         break;
       }

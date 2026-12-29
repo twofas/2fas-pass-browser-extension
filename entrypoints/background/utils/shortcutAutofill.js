@@ -94,6 +94,8 @@ const shortcutAutofill = async () => {
   }
 
   if (!configured) {
+    logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ShortcutAutofill - decision', { decision: 'notConfigured' });
+
     return openPopupWithFallback();
   }
 
@@ -104,6 +106,8 @@ const shortcutAutofill = async () => {
   } catch {}
 
   if (!tabs || tabs.length <= 0) {
+    logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ShortcutAutofill - decision', { decision: 'noActiveTab' });
+
     return TwofasNotification.show({
       Title: getMessage('notification_shortcut_autofill_no_active_tab_title'),
       Message: getMessage('notification_shortcut_autofill_no_active_tab_message')
@@ -116,6 +120,8 @@ const shortcutAutofill = async () => {
   const tab = tabs[0];
 
   if (tabIsInternal(tab)) {
+    logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ShortcutAutofill - decision', { decision: 'internalPage', tabId: tab.id });
+
     return TwofasNotification.show({
       Title: getMessage('notification_shortcut_autofill_internal_page_title'),
       Message: getMessage('notification_shortcut_autofill_internal_page_message')
@@ -133,6 +139,8 @@ const shortcutAutofill = async () => {
   } catch {}
 
   if (matchingLogins.length === 0) {
+    logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ShortcutAutofill - decision', { decision: 'noMatches', tabId: tab.id, matchCount: 0 });
+
     return openPopupWithFallback();
   }
 
@@ -164,9 +172,13 @@ const shortcutAutofill = async () => {
           }
         }));
 
+        logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ShortcutAutofill - decision', { decision: 'singleMatchFetch', tabId: tab.id, matchCount: 1 });
+
         return openPopupWindowInNewWindow({ pathname: `/fetch/${data}` });
       }
     }
+
+    logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ShortcutAutofill - decision', { decision: 'singleMatch', tabId: tab.id, matchCount: 1 });
 
     return sendAutofillToTab(tab.id, item.deviceId, item.vaultId, item.id, item);
   }
@@ -178,6 +190,8 @@ const shortcutAutofill = async () => {
 
     return item;
   });
+
+  logger.info(LOGGER_CONSTANTS.CATEGORIES.AUTOFILL, 'ShortcutAutofill - decision', { decision: 'matchingList', tabId: tab.id, matchCount: matchingLogins.length });
 
   await sendMatchingLoginsToTab(tab.id, matchingLogins);
 };

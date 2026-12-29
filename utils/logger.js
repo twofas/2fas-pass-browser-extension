@@ -7,51 +7,8 @@
 import { writeLogDirect } from '@/partials/logger/idb';
 import { writeLogViaMessage } from '@/partials/logger/contentLogger';
 import { sanitizeMeta } from '@/partials/logger/sanitize';
+import detectContextName from '@/partials/logger/detectContextName';
 import { LOGGER_CONSTANTS } from './LOGGER_CONSTANTS';
-
-const detectContextName = () => {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return 'background';
-  }
-
-  const proto = (typeof location !== 'undefined' && location.protocol) || '';
-  const isExtensionPage =
-    proto === 'chrome-extension:' ||
-    proto === 'moz-extension:' ||
-    proto === 'safari-web-extension:';
-
-  if (!isExtensionPage) {
-    return 'content';
-  }
-
-  const path = (typeof location !== 'undefined' && location.pathname) || '';
-
-  if (path.includes('popup')) {
-    return 'popup';
-  }
-
-  if (path.includes('install')) {
-    return 'install';
-  }
-
-  if (path.includes('prompt')) {
-    return 'prompt';
-  }
-
-  if (path.includes('focus')) {
-    return 'focus';
-  }
-
-  if (path.includes('devpanel')) {
-    return 'devpanel';
-  }
-
-  if (path.includes('share')) {
-    return 'share';
-  }
-
-  return 'extension-page';
-};
 
 const detectAppVersion = () => {
   try {

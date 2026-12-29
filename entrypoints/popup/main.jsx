@@ -13,6 +13,7 @@ import { createRoot } from 'react-dom/client';
 import Popup from './Popup.jsx';
 import { preloadInterFontAsync } from '@/partials/functions/preloadFonts.js';
 import bootstrapPopup from './utils/bootstrapPopup.js';
+import isNewWindowHash from './utils/isNewWindowHash.js';
 
 try {
   browser.runtime.connect({ name: 'popup-lifecycle' });
@@ -26,7 +27,7 @@ preloadInterFontAsync();
 
 try {
   logger.info(LOGGER_CONSTANTS.CATEGORIES.SYSTEM, 'Popup - opened', {
-    isSeparateWindow: window.location.search.includes('separate'),
+    isSeparateWindow: isNewWindowHash(window.location.hash),
     initialHash: window.location.hash || ''
   });
 } catch {}
