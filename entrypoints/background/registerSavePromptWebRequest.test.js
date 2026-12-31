@@ -190,6 +190,15 @@ describe('registerSavePromptWebRequest — response outcome', () => {
     expect(show).toHaveBeenCalledTimes(1);
   });
 
+  it('passes the response status on to the prompt', async () => {
+    const { show, before, completed } = setup();
+
+    await before({ requestId: 'r1' });
+    await completed({ requestId: 'r1', statusCode: 202 });
+
+    expect(show).toHaveBeenCalledWith({ statusCode: 202 });
+  });
+
   it('shows no prompt after an error status', async () => {
     const { show, before, completed } = setup();
 

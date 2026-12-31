@@ -4,7 +4,7 @@
 // Licensed under the Business Source License 1.1
 // See LICENSE file for full terms
 
-import { onTabUpdated, onTabActivated, onTabCreated, onTabRemoved, onFrameNavigationCompleted } from './tabs';
+import { onTabUpdated, onTabActivated, onTabCreated, onTabRemoved, onFrameNavigationCompleted, onFrameDomContentLoaded, onTabDomContentLoaded } from './tabs';
 import { createMessageRouter, onInstalled, onContextMenuClick, onStorageChange, onAlarm, onCommand, onStartup } from './events';
 import nonSafariBackground from './nonSafariBackground';
 import registerSavePromptWebRequest from './registerSavePromptWebRequest';
@@ -59,6 +59,16 @@ export default defineBackground({
 
     if (browser?.webNavigation?.onCompleted) {
       browser.webNavigation.onCompleted.addListener(details => onFrameNavigationCompleted(details).catch(() => {}));
+    }
+
+    if (browser?.webNavigation?.onDOMContentLoaded) {
+      browser.webNavigation.onDOMContentLoaded.addListener(details => {
+        if (details?.frameId === 0) {
+          onTabDomContentLoaded(details, savePromptActions, tabUpdateData).catch(() => {});
+        } else {
+          onFrameDomContentLoaded(details).catch(() => {});
+        }
+      });
     }
 
     browser.alarms.onAlarm.addListener(onAlarm);

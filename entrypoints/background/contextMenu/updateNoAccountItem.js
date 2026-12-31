@@ -30,9 +30,10 @@ const setNoAccountItemVisible = async visible => {
 * @async
 * @param {number} tabId - The ID of the tab.
 * @param {Array|null} items - The list of items to match against the URL.
+* @param {{ url: string, count: number|null }|null} [match=null] - The number of items matching a page, when the caller already knows it.
 * @return {Promise<boolean|null>} The visibility, or null when it cannot be decided (e.g. the tab URL is not known).
 */
-const getNoAccountItemVisibility = async (tabId, items) => {
+const getNoAccountItemVisibility = async (tabId, items, match = null) => {
   let tab;
 
   if (!tabId) {
@@ -45,6 +46,11 @@ const getNoAccountItemVisibility = async (tabId, items) => {
 
   if (!tab?.url || tab.url === 'about:blank') {
     return null;
+  }
+
+  // A caller that already matched the vault against this very page hands over the count.
+  if (match?.url === tab.url && Number.isInteger(match?.count) && match.count >= 0) {
+    return match.count === 0;
   }
 
   try {
@@ -79,10 +85,11 @@ export const hideNoAccountItem = () => enqueueContextMenuTask(() => setNoAccount
 * site the user has not allowed); otherwise it would keep the value computed for another tab.
 * @param {number} tabId - The ID of the tab to update the context menu for.
 * @param {Array|null} items - The list of items to match against the URL.
+* @param {{ url: string, count: number|null }|null} [match=null] - The number of items matching a page, when the caller already knows it.
 * @return {Promise<boolean>} A promise that resolves to true if the visibility was decided and set, otherwise false.
 */
-const updateNoAccountItem = (tabId, items = null) => enqueueContextMenuTask(async () => {
-  const visible = await getNoAccountItemVisibility(tabId, items);
+const updateNoAccountItem = (tabId, items = null, match = null) => enqueueContextMenuTask(async () => {
+  const visible = await getNoAccountItemVisibility(tabId, items, match);
 
   if (visible === null) {
     await setNoAccountItemVisible(false);

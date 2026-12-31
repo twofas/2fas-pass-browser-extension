@@ -31,17 +31,24 @@ describe('injectPromptCSIntoActiveTabs', () => {
     expect(checkPromptCS.mock.calls.map(([tabId]) => tabId)).toEqual([1, 2]);
   });
 
-  it('skips internal, extension, discarded and still loading tabs', async () => {
+  it('skips internal, extension and discarded tabs', async () => {
     vi.spyOn(browser.tabs, 'query').mockResolvedValue([
       { id: 1, active: true, status: 'complete', url: 'chrome://settings/' },
       { id: 2, active: true, status: 'complete', url: `chrome-extension://${browser.runtime.id}/popup.html` },
-      { id: 3, active: true, status: 'complete', url: 'https://example.com/', discarded: true },
-      { id: 4, active: true, status: 'loading', url: 'https://example.com/' }
+      { id: 3, active: true, status: 'complete', url: 'https://example.com/', discarded: true }
     ]);
 
     await injectPromptCSIntoActiveTabs();
 
     expect(checkPromptCS).not.toHaveBeenCalled();
+  });
+
+  it('injects it into an active page that is still loading when the vault is unlocked', async () => {
+    vi.spyOn(browser.tabs, 'query').mockResolvedValue([{ id: 4, active: true, status: 'loading', url: 'https://example.com/' }]);
+
+    await injectPromptCSIntoActiveTabs();
+
+    expect(checkPromptCS).toHaveBeenCalledWith(4);
   });
 
   it('does not throw when the tabs cannot be read', async () => {

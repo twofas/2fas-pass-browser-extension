@@ -14,6 +14,7 @@ import {
   resolveSavePromptRequest,
   completeSavePromptRequest,
   isFailedResponseStatus,
+  isAcceptedResponseStatus,
   PENDING_SAVE_PROMPT_REQUEST_TTL_MS
 } from './pendingSavePromptRequests';
 
@@ -46,6 +47,23 @@ describe('pendingSavePromptRequests', () => {
 
     expect(show).toHaveBeenCalledTimes(1);
     expect(pending.size).toBe(0);
+  });
+
+  it('tells the prompt the status of the response, whichever comes first', async () => {
+    const pending = new Map();
+    const first = vi.fn();
+    const second = vi.fn();
+
+    trackSavePromptRequest(pending, 'r1');
+    await resolveSavePromptRequest(pending, 'r1', first);
+    await completeSavePromptRequest(pending, 'r1', true, 202);
+
+    trackSavePromptRequest(pending, 'r2');
+    await completeSavePromptRequest(pending, 'r2', true, 200);
+    await resolveSavePromptRequest(pending, 'r2', second);
+
+    expect(first).toHaveBeenCalledWith({ statusCode: 202 });
+    expect(second).toHaveBeenCalledWith({ statusCode: 200 });
   });
 
   it('does not show the prompt when the request did not succeed', async () => {
@@ -113,6 +131,13 @@ describe('pendingSavePromptRequests', () => {
 
     expect(pending.has('old')).toBe(false);
     expect(pending.has('new')).toBe(true);
+  });
+
+  it('takes only 202 Accepted for a login that goes on with another step', () => {
+    expect(isAcceptedResponseStatus(202)).toBe(true);
+    expect(isAcceptedResponseStatus(200)).toBe(false);
+    expect(isAcceptedResponseStatus(204)).toBe(false);
+    expect(isAcceptedResponseStatus(undefined)).toBe(false);
   });
 
   it('treats 4xx and 5xx as failed, and other or missing statuses as not failed', () => {

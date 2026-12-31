@@ -34,7 +34,7 @@ const registerResponseListeners = pendingRequests => {
   * @param {boolean} succeeded - False when the request failed or its response has an error status.
   * @return {Promise<void>}
   */
-  const complete = (details, succeeded) => completeSavePromptRequest(pendingRequests, details?.requestId, succeeded).catch(e => CatchError(e));
+  const complete = (details, succeeded) => completeSavePromptRequest(pendingRequests, details?.requestId, succeeded, details?.statusCode).catch(e => CatchError(e));
 
   try {
     browser.webRequest.onCompleted.addListener(details => complete(details, !isFailedResponseStatus(details?.statusCode)), filter);

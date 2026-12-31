@@ -15,7 +15,7 @@ import parseRequestBody from '../utils/savePrompt/parseRequestBody';
 import { isSavePromptSuppressedForDomain } from '../utils/savePrompt/savePromptDomainSuppression';
 import getPageUrl from '@/partials/functions/getPageUrl';
 import { getCurrentLocalKeyId, isStalePromptInput, dropStalePromptInputs, hasEncryptedPromptInputs } from '../utils/savePrompt/promptInputKeyId';
-import { trackSavePromptRequest, resolveSavePromptRequest } from '../utils/savePrompt/pendingSavePromptRequests';
+import { trackSavePromptRequest, resolveSavePromptRequest, isAcceptedResponseStatus } from '../utils/savePrompt/pendingSavePromptRequests';
 import { dropExpiredPromptInputs } from '../utils/savePrompt/expiredPromptInputs';
 import { hasRecentSubmitIntent } from '../utils/savePrompt/submitIntents';
 import { isTabSavePromptSuppressed } from '../utils/savePrompt/tabSavePromptSuppression';
@@ -125,7 +125,8 @@ const onWebRequest = async (details, tabsInputData, savePromptActions, pendingRe
 * @param {Object} details - The details of the web request.
 * @param {Object} tabsInputData - Encrypted input data for the tabs.
 * @param {Array} savePromptActions - The actions to save the prompt.
-* @return {Promise<Function|null>} A function showing the save prompt, or null when the request does not qualify.
+* @return {Promise<Function|null>} A function showing the save prompt (it takes the outcome of the request,
+* { statusCode }), or null when the request does not qualify.
 */
 const getSavePromptShow = async (details, tabsInputData, savePromptActions) => {
   const requestTime = typeof details.timeStamp === 'number' ? details.timeStamp : Date.now();
@@ -264,9 +265,10 @@ const getSavePromptShow = async (details, tabsInputData, savePromptActions) => {
     return null;
   }
 
-  return async () => {
+  // A login answered with 202 goes on with another step: its prompt is kept for the page that step leads to.
+  return async outcome => {
     try {
-      await addSavePromptAction(details, serviceTypeData, values, savePromptActions);
+      await addSavePromptAction(details, serviceTypeData, values, savePromptActions, { awaitsNextStep: isAcceptedResponseStatus(outcome?.statusCode) });
       await savePromptAction(details, serviceTypeData, tabsInputData, values, savePromptActions);
     } catch (e) {
       throw new TwoFasError(TwoFasError.internalErrors.onWebRequestSavePromptActionError, { event: e });

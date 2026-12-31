@@ -14,9 +14,10 @@ import badgeState from './badgeState';
 * @param {Array} services - The list of services to check against.
 * @param {string} url - The current URL to match.
 * @param {number} tabId - The ID of the tab to update.
+* @param {number|null} [knownMatchedCount=null] - The number of items matching the URL, when the caller already knows it.
 * @return {Promise<void>} A promise that resolves when the badge text is set.
 */
-const setBadgeText = async (configured, services, url, tabId) => {
+const setBadgeText = async (configured, services, url, tabId, knownMatchedCount = null) => {
   if (typeof configured !== 'boolean') {
     throw new Error('Configured parameter must be a boolean');
   }
@@ -45,13 +46,18 @@ const setBadgeText = async (configured, services, url, tabId) => {
     throw new Error('Tab ID must be a number');
   }
 
-  let matchingLogins = [];
+  // A caller that already matched the vault against the page hands over the count, so it is not matched again.
+  let matchedCount = Number.isInteger(knownMatchedCount) && knownMatchedCount >= 0 ? knownMatchedCount : null;
 
-  try {
-    matchingLogins = await URIMatcher.getMatchedAccounts(services, url);
-  } catch {}
+  if (matchedCount === null) {
+    try {
+      matchedCount = URIMatcher.getMatchedAccounts(services, url).length;
+    } catch {
+      matchedCount = 0;
+    }
+  }
 
-  if (!matchingLogins || matchingLogins.length <= 0) {
+  if (matchedCount <= 0) {
     try {
       if (tabId) {
         await browser.action.setBadgeText({ text: '', tabId });
@@ -60,7 +66,7 @@ const setBadgeText = async (configured, services, url, tabId) => {
       }
     } catch {}
   } else {
-    const text = matchingLogins.length > 9 ? '9+' : matchingLogins.length.toString();
+    const text = matchedCount > 9 ? '9+' : matchedCount.toString();
 
     const promises = [];
 

@@ -43,6 +43,18 @@ describe('addSavePromptAction — per-field encryption flags', () => {
     });
   });
 
+  it('marks the action as waiting for the next step of the login only when asked to', async () => {
+    const savePromptActions = [];
+    const values = { username: 'alice', password: 'hunter2' };
+
+    await addSavePromptAction({ tabId: 3 }, { type: 'newService' }, values, savePromptActions);
+    expect(savePromptActions[0].awaitsNextStep).toBe(false);
+
+    await addSavePromptAction({ tabId: 3 }, { type: 'newService' }, values, savePromptActions, { awaitsNextStep: true });
+    expect(savePromptActions).toHaveLength(1);
+    expect(savePromptActions[0].awaitsNextStep).toBe(true);
+  });
+
   it('defaults missing per-field flags to false', async () => {
     const savePromptActions = [];
     const values = { username: 'alice', password: 'hunter2' };

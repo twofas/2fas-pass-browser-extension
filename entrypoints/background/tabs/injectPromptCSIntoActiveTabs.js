@@ -8,9 +8,9 @@ import checkPromptCS from '@/partials/contentScript/checkPromptCS';
 import tabIsInternal from '@/partials/functions/tabIsInternal';
 
 /**
-* Function to inject prompt.js into the loaded web page active in each window. Pages loaded while the vault was locked
-* have no prompt.js (onTabUpdated and onTabActivated stop at the lock), so it is called on unlock; tabs activated later
-* get it from onTabActivated, and tabs still loading from onTabUpdated.
+* Function to inject prompt.js into the web page active in each window, also one that is still loading. Pages loaded
+* while the vault was locked have no prompt.js (the tab handlers stop at the lock), so it is called on unlock; tabs
+* activated later get it from onTabActivated.
 * @async
 * @return {Promise<void>}
 */
@@ -23,7 +23,7 @@ const injectPromptCSIntoActiveTabs = async () => {
     return;
   }
 
-  const webTabs = (tabs || []).filter(tab => tab?.id && tab.status === 'complete' && !tab.discarded && !tabIsInternal(tab));
+  const webTabs = (tabs || []).filter(tab => tab?.id && !tab.discarded && !tabIsInternal(tab));
 
   await Promise.all(webTabs.map(tab => checkPromptCS(tab.id).catch(() => {})));
 };

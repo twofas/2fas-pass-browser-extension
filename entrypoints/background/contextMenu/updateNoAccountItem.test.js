@@ -88,6 +88,40 @@ describe('updateNoAccountItem', () => {
   });
 });
 
+describe('updateNoAccountItem — count handed over by the caller', () => {
+  it('uses the count worked out for the same page instead of matching the vault again', async () => {
+    mockTab({ url: 'https://other.org/' });
+    const match = vi.spyOn(URIMatcher, 'getMatchedAccounts');
+
+    await updateNoAccountItem(7, [exampleLogin()], { url: 'https://other.org/', count: 0 });
+    expect(browser.contextMenus.update).toHaveBeenLastCalledWith(NO_ACCOUNTS_ID, { visible: true });
+
+    await updateNoAccountItem(7, [exampleLogin()], { url: 'https://other.org/', count: 3 });
+    expect(browser.contextMenus.update).toHaveBeenLastCalledWith(NO_ACCOUNTS_ID, { visible: false });
+
+    expect(match).not.toHaveBeenCalled();
+  });
+
+  it('matches the vault itself when the tab shows another page than the count was worked out for', async () => {
+    mockTab({ url: 'https://example.com/login' });
+    const match = vi.spyOn(URIMatcher, 'getMatchedAccounts');
+
+    await updateNoAccountItem(7, [exampleLogin()], { url: 'https://other.org/', count: 0 });
+
+    expect(match).toHaveBeenCalledTimes(1);
+    expect(browser.contextMenus.update).toHaveBeenLastCalledWith(NO_ACCOUNTS_ID, { visible: false });
+  });
+
+  it('matches the vault itself when the count is not known', async () => {
+    mockTab({ url: 'https://other.org/' });
+    const match = vi.spyOn(URIMatcher, 'getMatchedAccounts');
+
+    await updateNoAccountItem(7, [exampleLogin()], { url: 'https://other.org/', count: null });
+
+    expect(match).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('hideNoAccountItem', () => {
   it('hides the item', async () => {
     await hideNoAccountItem();

@@ -19,6 +19,7 @@ class URIMatcher {
   // A service URL that ends inside the host (no path, query or fragment) may only be
   // followed by the end of the host: 'https://example.com' must not match 'https://example.com.evil.com'.
   static AUTHORITY_ONLY_REGEX = /^[a-z][a-z0-9+.-]*:\/\/[^/?#]*$/;
+  static PLAIN_HOSTNAME_REGEX = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/;
   static AUTHORITY_END_CHARS = new Set(['/', '?', '#']);
   static TRACKERS = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'dclid', 'fbclid', 'msclkid', 'twclid', 'lmsid', 'mc_eid', 'mc_cid']);
 
@@ -318,20 +319,82 @@ class URIMatcher {
     return urlWithoutTrailingChars;
   }
 
-  static baseDomainMatch (serviceUrl, browserUrl, internalProtocols = false) {
+  /**
+  * Prepares the page address for the Domain matcher: the normalized address, its URL object and its host split into
+  * the domain and the public suffix. Each part is worked out when first asked for and only once, so matching many
+  * saved addresses against one page does that work a single time. The result lives in the caller's scope only;
+  * nothing is stored on the class.
+  * @param {string} browserUrl - The page address.
+  * @param {boolean} [internalProtocols=false] - Whether browser internal protocols are allowed.
+  * @return {{ getNormalized: Function, getUrl: Function, getParsed: Function, getDomainSuffix: Function }} The prepared page address.
+  */
+  static prepareBrowserDomain (browserUrl, internalProtocols = false) {
+    let normalized, url, parsed, domainSuffix;
+
+    const getNormalized = () => {
+      if (normalized === undefined) {
+        normalized = this.ignoreWWW(this.normalizeUrl(browserUrl, internalProtocols));
+      }
+
+      return normalized;
+    };
+
+    const getUrl = () => {
+      if (url === undefined) {
+        try {
+          url = new URL(getNormalized());
+        } catch {
+          url = null;
+        }
+      }
+
+      return url;
+    };
+
+    const getParsed = () => {
+      if (parsed === undefined) {
+        parsed = parseDomain(getUrl().hostname);
+      }
+
+      return parsed;
+    };
+
+    // ".domain.suffix" of a page whose host is a plain, listed domain name; null for anything else (an IP address,
+    // an internal page, an unknown suffix, a host with unusual characters), where no shortcut is taken.
+    const getDomainSuffix = () => {
+      if (domainSuffix === undefined) {
+        const page = getParsed();
+        const isPlainListed = page?.type === ParseResultType.Listed && this.isText(page.domain) && page.domain.length > 0 && Array.isArray(page.topLevelDomains) && page.topLevelDomains.length > 0 && this.PLAIN_HOSTNAME_REGEX.test(getUrl().hostname);
+
+        domainSuffix = isPlainListed ? `.${page.domain}.${page.topLevelDomains.join('.')}` : null;
+      }
+
+      return domainSuffix;
+    };
+
+    return { getNormalized, getUrl, getParsed, getDomainSuffix };
+  }
+
+  static baseDomainMatch (serviceUrl, browserUrl, internalProtocols = false, preparedBrowser = null) {
+    const browser = preparedBrowser || this.prepareBrowserDomain(browserUrl, internalProtocols);
     const normalizedServiceUrl = this.ignoreWWW(this.normalizeUrl(serviceUrl, internalProtocols));
-    const normalizedBrowserUrl = this.ignoreWWW(this.normalizeUrl(browserUrl, internalProtocols));
+    const normalizedBrowserUrl = browser.getNormalized();
 
     if (normalizedServiceUrl === normalizedBrowserUrl) {
       return true;
     }
 
-    let serviceUrlObj, browserUrlObj;
+    let serviceUrlObj;
 
     try {
       serviceUrlObj = new URL(normalizedServiceUrl);
-      browserUrlObj = new URL(normalizedBrowserUrl);
     } catch {
+      return false;
+    }
+
+    const browserUrlObj = browser.getUrl();
+
+    if (!browserUrlObj) {
       return false;
     }
 
@@ -339,8 +402,22 @@ class URIMatcher {
       return true;
     }
 
+    // Two hosts with the same domain and public suffix both end with ".domain.suffix" (or one is "domain.suffix"
+    // itself). A saved host that does not end with the page's one cannot match, so it is not split at all (most
+    // saved addresses belong to other sites). A host that does end with it is still split and compared in full below.
+    const browserDomainSuffix = browser.getDomainSuffix();
+
+    if (
+      browserDomainSuffix &&
+      this.PLAIN_HOSTNAME_REGEX.test(serviceUrlObj.hostname) &&
+      !serviceUrlObj.hostname.endsWith(browserDomainSuffix) &&
+      `.${serviceUrlObj.hostname}` !== browserDomainSuffix
+    ) {
+      return false;
+    }
+
     const serviceUrlParsed = parseDomain(serviceUrlObj.hostname);
-    const browserUrlParsed = parseDomain(browserUrlObj.hostname);
+    const browserUrlParsed = browser.getParsed();
 
     if (serviceUrlParsed.type === ParseResultType.Ip || browserUrlParsed.type === ParseResultType.Ip) {
       return serviceUrlParsed.hostname === browserUrlParsed.hostname;
@@ -417,6 +494,7 @@ class URIMatcher {
     }
 
     const domainCredentials = [];
+    const preparedBrowser = this.prepareBrowserDomain(tabUrl, true);
 
     try {
       items.forEach(item => {
@@ -450,7 +528,7 @@ class URIMatcher {
 
           const matcherFunction = this.MATCHER_FUNCTIONS[matcher];
           
-          if (matcherFunction && matcherFunction(text, tabUrl, true)) {
+          if (matcherFunction && matcherFunction(text, tabUrl, true, preparedBrowser)) {
             domainCredentials.push(item);
           }
         });

@@ -11,6 +11,7 @@ import getConfiguredBoolean from '@/partials/sessionStorage/configured/getConfig
 import checkPromptCS from '@/partials/contentScript/checkPromptCS';
 import tabIsInternal from '@/partials/functions/tabIsInternal';
 import { sendDomainToPopupWindow, setBadgeLocked, setBadgeIcon, setBadgeText } from '../utils';
+import countMatchedItems from '../utils/countMatchedItems';
 
 /** 
 * Function to handle tab activation in the browser.
@@ -63,20 +64,22 @@ const onTabActivated = async ({ tabId }) => {
       isTabIsPopupWindow(tabId).catch(() => false)
     ]);
 
+    // The vault is matched against the page once; the badge and the context menu get the count.
+    const count = tab?.url ? countMatchedItems(items, tab.url) : null;
+
     if (tab?.url) {
-      await setBadgeText(configured, items, tab.url, tabId).catch(e => CatchError(e));
+      await setBadgeText(configured, items, tab.url, tabId, count).catch(e => CatchError(e));
     }
 
     if (!isPopupWindow) {
       const tasks = [
         sendDomainToPopupWindow(tabId).catch(() => {}),
-        updateNoAccountItem(tabId, items).catch(() => {})
+        updateNoAccountItem(tabId, items, { url: tab?.url, count }).catch(() => {})
       ];
 
-      // onTabUpdated injects prompt.js only into a tab that is active at status 'complete',
-      // so a tab that finished loading in the background gets it on activation. A tab that
-      // is still loading is left to onTabUpdated (it will be active when it completes).
-      if (tab.status === 'complete' && !tab.discarded && !tabIsInternal(tab)) {
+      // The page of a tab gets prompt.js when its DOM is parsed or the tab completes, but only while the tab is
+      // active: a tab loaded (or still loading) in the background gets it on activation.
+      if (!tab.discarded && !tabIsInternal(tab)) {
         tasks.push(checkPromptCS(tabId).catch(() => {}));
       }
 

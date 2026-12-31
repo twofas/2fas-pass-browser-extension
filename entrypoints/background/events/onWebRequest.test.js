@@ -417,6 +417,30 @@ describe('onWebRequest — waits for the response', () => {
     expect(utils.savePromptAction).toHaveBeenCalledTimes(1);
   });
 
+  it('marks the action of a login answered with 202 as waiting for the next step', async () => {
+    const utils = await import('../utils');
+    const { completeSavePromptRequest } = await import('../utils/savePrompt/pendingSavePromptRequests');
+    const pending = new Map();
+
+    await prepare(utils);
+    await onWebRequest(postDetails({ frameType: 'outermost_frame', requestId: 'r1' }), newTabsInputData(), [], pending);
+    await completeSavePromptRequest(pending, 'r1', true, 202);
+
+    expect(utils.addSavePromptAction.mock.calls[0][4]).toEqual({ awaitsNextStep: true });
+  });
+
+  it('does not mark the action of a login answered with 200', async () => {
+    const utils = await import('../utils');
+    const { completeSavePromptRequest } = await import('../utils/savePrompt/pendingSavePromptRequests');
+    const pending = new Map();
+
+    await prepare(utils);
+    await onWebRequest(postDetails({ frameType: 'outermost_frame', requestId: 'r1' }), newTabsInputData(), [], pending);
+    await completeSavePromptRequest(pending, 'r1', true, 200);
+
+    expect(utils.addSavePromptAction.mock.calls[0][4]).toEqual({ awaitsNextStep: false });
+  });
+
   it('shows no prompt when the request failed', async () => {
     const utils = await import('../utils');
     const { completeSavePromptRequest } = await import('../utils/savePrompt/pendingSavePromptRequests');

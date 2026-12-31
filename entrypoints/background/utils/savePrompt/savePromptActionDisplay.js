@@ -66,7 +66,10 @@ export const markSavePromptActionDisplayed = (tabId, savePromptActions, now = Da
 
 /**
 * Function to drop the save prompt action of a tab that starts a navigation after the prompt was on screen
-* longer than the redirect grace period, so the prompt does not reappear on the next pages of the site.
+* longer than the redirect grace period, so the prompt does not reappear on the next pages of the site. An action
+* waiting for the next step of the login (awaitsNextStep) is kept through one navigation, whatever the time on
+* screen: its prompt appeared while the user was busy with the second step (a one-time code), and counts as not yet
+* displayed, so it is shown on the page that step leads to and released from there as usual.
 * @param {number} tabId - The ID of the tab.
 * @param {Array} savePromptActions - The list of save prompt actions.
 * @param {number} [now=Date.now()] - The current time in milliseconds.
@@ -83,7 +86,16 @@ export const releaseIgnoredSavePromptAction = (tabId, savePromptActions, now = D
     return false;
   }
 
-  const { displayedAt } = savePromptActions[actionIndex];
+  const action = savePromptActions[actionIndex];
+
+  if (action.awaitsNextStep) {
+    action.awaitsNextStep = false;
+    delete action.displayedAt;
+
+    return false;
+  }
+
+  const { displayedAt } = action;
 
   if (typeof displayedAt !== 'number' || now - displayedAt <= SAVE_PROMPT_REDIRECT_GRACE_MS) {
     return false;

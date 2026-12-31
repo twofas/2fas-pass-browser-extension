@@ -44,6 +44,71 @@ describe('isInLoginForm', () => {
     expect(isInLoginForm(document.getElementById('b'), tracked())).toBe(true);
   });
 
+  // Design-system fields keep the real input in an open shadow root: input.form is null and form.contains(input) is
+  // false, so the click on the form's button was not taken for a login submit.
+  describe('fields inside shadow roots', () => {
+    /**
+    * Adds a password input inside the open shadow root of a host element.
+    * @param {string} hostId - The id of the host element.
+    * @return {HTMLInputElement} The password input.
+    */
+    const shadowPassword = hostId => {
+      const input = document.createElement('input');
+
+      input.type = 'password';
+      document.getElementById(hostId).attachShadow({ mode: 'open' }).append(input);
+
+      return input;
+    };
+
+    it('matches a button of the form whose password field is in a shadow root', () => {
+      make('<form><x-input id="h"></x-input><button id="b" type="button"><span id="s">Log In</span></button></form>');
+      const inputs = [shadowPassword('h')];
+
+      expect(isInLoginForm(document.getElementById('b'), inputs)).toBe(true);
+      expect(isInLoginForm(document.getElementById('s'), inputs)).toBe(true);
+      expect(isInLoginForm(document.querySelector('form'), inputs)).toBe(true);
+    });
+
+    it('matches a button inside a shadow root of the form', () => {
+      make('<form><x-input id="h"></x-input><x-button id="hb"></x-button></form>');
+      const inputs = [shadowPassword('h')];
+      const button = document.createElement('button');
+
+      document.getElementById('hb').attachShadow({ mode: 'open' }).append(button);
+
+      expect(isInLoginForm(button, inputs)).toBe(true);
+    });
+
+    it('matches a form-less button close to a password field in a shadow root', () => {
+      make('<div><div><x-input id="h"></x-input></div><div><button id="b">Sign in</button></div></div>');
+
+      expect(isInLoginForm(document.getElementById('b'), [shadowPassword('h')])).toBe(true);
+    });
+
+    it('matches a button and a password field of one shadow root', () => {
+      make('<x-login id="h"></x-login>');
+      const input = shadowPassword('h');
+      const button = document.createElement('button');
+
+      input.getRootNode().append(button);
+
+      expect(isInLoginForm(button, [input])).toBe(true);
+    });
+
+    it('ignores a button of another form', () => {
+      make('<form><x-input id="h"></x-input></form><form><input type="search"><button id="b">Search</button></form>');
+
+      expect(isInLoginForm(document.getElementById('b'), [shadowPassword('h')])).toBe(false);
+    });
+
+    it('ignores a form-less button far from the password field in a shadow root', () => {
+      make('<div><div><div><div><div><div><div><button id="b">Accept</button></div></div></div></div></div></div></div><div><x-input id="h"></x-input></div>');
+
+      expect(isInLoginForm(document.getElementById('b'), [shadowPassword('h')])).toBe(false);
+    });
+  });
+
   it('ignores a button of another form', () => {
     make('<form><input type="password"></form><form><input type="search"><button id="b">Search</button></form>');
 

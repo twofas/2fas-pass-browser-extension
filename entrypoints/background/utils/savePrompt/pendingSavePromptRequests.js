@@ -18,6 +18,14 @@ export const PENDING_SAVE_PROMPT_REQUEST_TTL_MS = 60000;
 export const isFailedResponseStatus = statusCode => typeof statusCode === 'number' && statusCode >= 400;
 
 /**
+* Function to tell whether a response status says the login goes on with another step: 202 Accepted (reddit.com
+* answers the password that way when it then asks for a one-time code).
+* @param {number} [statusCode] - The response status code.
+* @return {boolean} True when the status is 202.
+*/
+export const isAcceptedResponseStatus = statusCode => statusCode === 202;
+
+/**
 * Function to show the prompt of a request once both its decision and its outcome are known.
 * @async
 * @param {Map} pending - The pending requests, keyed by request ID.
@@ -34,7 +42,7 @@ const settle = async (pending, requestId) => {
   pending.delete(requestId);
 
   if (entry.succeeded && typeof entry.show === 'function') {
-    await entry.show();
+    await entry.show({ statusCode: entry.statusCode });
   }
 };
 
@@ -61,7 +69,8 @@ export const trackSavePromptRequest = (pending, requestId, now = Date.now()) => 
 * @async
 * @param {Map} pending - The pending requests, keyed by request ID.
 * @param {string} requestId - The ID of the web request.
-* @param {Function|null} show - Shows the save prompt, or null when the request does not qualify.
+* @param {Function|null} show - Shows the save prompt, or null when the request does not qualify. It is called with
+* the outcome of the request ({ statusCode }).
 * @return {Promise<void>}
 */
 export const resolveSavePromptRequest = async (pending, requestId, show) => {
@@ -87,9 +96,10 @@ export const resolveSavePromptRequest = async (pending, requestId, show) => {
 * @param {Map} pending - The pending requests, keyed by request ID.
 * @param {string} requestId - The ID of the web request.
 * @param {boolean} succeeded - False when the request failed or its response has an error status.
+* @param {number} [statusCode] - The response status code.
 * @return {Promise<void>}
 */
-export const completeSavePromptRequest = async (pending, requestId, succeeded) => {
+export const completeSavePromptRequest = async (pending, requestId, succeeded, statusCode) => {
   const entry = pending.get(requestId);
 
   if (!entry) {
@@ -102,6 +112,7 @@ export const completeSavePromptRequest = async (pending, requestId, succeeded) =
   }
 
   entry.succeeded = true;
+  entry.statusCode = statusCode;
 
   await settle(pending, requestId);
 };

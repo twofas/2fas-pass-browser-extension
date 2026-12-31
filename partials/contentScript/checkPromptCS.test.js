@@ -113,7 +113,7 @@ describe('checkPromptCS', () => {
   // tabs.onActivated and tabs.onUpdated can both reach checkPromptCS for the same tab at
   // the same moment; only one injection may run.
   describe('concurrent calls', () => {
-    it('shares one injection for concurrent calls on the same tab', async () => {
+    it('never runs two injections of one tab at the same time', async () => {
       vi.stubEnv('BROWSER', 'chrome');
       await storage.setItem('local:savePrompt', 'default');
       let release;
@@ -125,10 +125,53 @@ describe('checkPromptCS', () => {
       const second = checkPromptCS(5);
 
       await vi.waitFor(() => expect(injectPromptCSIntoFrames).toHaveBeenCalledTimes(1));
-      release();
-      await Promise.all([first, second]);
+      await new Promise(resolve => setTimeout(resolve, 20));
 
       expect(injectPromptCSIntoFrames).toHaveBeenCalledTimes(1);
+
+      release();
+      await Promise.all([first, second]);
+    });
+
+    // The running check read the frames of the tab before the call arrived: a frame parsed since then (an iframe of a
+    // page that is still loading) would be missed if the call only joined it.
+    it('checks the tab once more after a check that was running when calls arrived', async () => {
+      vi.stubEnv('BROWSER', 'chrome');
+      await storage.setItem('local:savePrompt', 'default');
+      let release;
+      injectPromptCSIntoFrames.mockImplementationOnce(() => new Promise(resolve => {
+        release = resolve;
+      }));
+
+      const first = checkPromptCS(5);
+      const second = checkPromptCS(5);
+      const third = checkPromptCS(5);
+
+      await vi.waitFor(() => expect(injectPromptCSIntoFrames).toHaveBeenCalledTimes(1));
+      release();
+      await Promise.all([first, second, third]);
+
+      expect(injectPromptCSIntoFrames).toHaveBeenCalledTimes(2);
+    });
+
+    it('still checks once more when the running check fails', async () => {
+      vi.stubEnv('BROWSER', 'chrome');
+      await storage.setItem('local:savePrompt', 'default');
+      let fail;
+      injectPromptCSIntoFrames.mockImplementationOnce(() => new Promise((resolve, reject) => {
+        fail = reject;
+      }));
+
+      const first = checkPromptCS(5);
+      const second = checkPromptCS(5);
+
+      await vi.waitFor(() => expect(injectPromptCSIntoFrames).toHaveBeenCalledTimes(1));
+      fail(new Error('Frame was removed'));
+
+      await expect(first).rejects.toThrow('Frame was removed');
+      await second;
+
+      expect(injectPromptCSIntoFrames).toHaveBeenCalledTimes(2);
     });
 
     it('runs again once the previous call has finished', async () => {

@@ -38,6 +38,41 @@ describe('savePromptActionDisplay', () => {
     expect(actions).toHaveLength(1);
   });
 
+  // A login with a second step (reddit.com answers the password with 202 and asks for a one-time code) shows the prompt
+  // on the code screen. The user is busy with the code for longer than the grace period, and the page the site opens
+  // after the code is the first one where the prompt can be answered.
+  it('keeps an action waiting for the next step of the login through one navigation', () => {
+    const actions = [{ tabId: 1, displayedAt: 1000, awaitsNextStep: true }];
+
+    expect(releaseIgnoredSavePromptAction(1, actions, 1000 + SAVE_PROMPT_REDIRECT_GRACE_MS + 20_000)).toBe(false);
+    expect(actions).toHaveLength(1);
+    expect(actions[0].awaitsNextStep).toBe(false);
+    expect(actions[0].displayedAt).toBeUndefined();
+  });
+
+  it('keeps it through the redirects of that navigation and drops it once the next page showed it long enough', () => {
+    const actions = [{ tabId: 1, displayedAt: 1000, awaitsNextStep: true }];
+
+    releaseIgnoredSavePromptAction(1, actions, 30_000);
+    expect(releaseIgnoredSavePromptAction(1, actions, 30_300)).toBe(false);
+
+    markSavePromptActionDisplayed(1, actions, 31_000);
+
+    expect(releaseIgnoredSavePromptAction(1, actions, 31_000 + SAVE_PROMPT_REDIRECT_GRACE_MS + 1)).toBe(true);
+    expect(actions).toHaveLength(0);
+  });
+
+  it('uses the extra navigation only once, also when the login moved on quickly', () => {
+    const actions = [{ tabId: 1, displayedAt: 1000, awaitsNextStep: true }];
+
+    expect(releaseIgnoredSavePromptAction(1, actions, 2000)).toBe(false);
+    expect(actions[0].awaitsNextStep).toBe(false);
+
+    markSavePromptActionDisplayed(1, actions, 2500);
+
+    expect(releaseIgnoredSavePromptAction(1, actions, 2500 + SAVE_PROMPT_REDIRECT_GRACE_MS + 1)).toBe(true);
+  });
+
   it('expires an action older than its time to live', () => {
     expect(isSavePromptActionExpired({ createdAt: 1000 }, 1000 + SAVE_PROMPT_ACTION_TTL_MS + 1)).toBe(true);
     expect(isSavePromptActionExpired({ createdAt: 1000 }, 1000 + SAVE_PROMPT_ACTION_TTL_MS)).toBe(false);

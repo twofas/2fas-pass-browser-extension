@@ -52,6 +52,16 @@ describe('savePromptAction', () => {
     vi.useRealTimers();
   });
 
+  // A login sent with fetch from a page that a slow resource keeps loading: the prompt waited for the tab to complete.
+  it('shows the prompt while the tab is still loading once its document is parsed', async () => {
+    browser.tabs.get.mockResolvedValue({ id: 9, status: 'loading', url: 'https://example.com/login' });
+    vi.spyOn(browser.scripting, 'executeScript').mockResolvedValue([{ result: 'interactive' }]);
+
+    await savePromptAction({ tabId: 9, initiator: 'https://example.com' }, { type: 'newService' }, {}, { username: 'u', password: 'p' }, []);
+
+    expect(sendSavePromptToTab).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps the values the next page captured after the login request (login re-rendered with a pre-filled username)', async () => {
     const requestTime = 1_800_000_000_000;
     const tabsInputData = {

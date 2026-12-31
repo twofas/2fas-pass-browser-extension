@@ -8,14 +8,9 @@ import sendSavePromptToTab from '../sendSavePromptToTab';
 import injectCSIfNotAlready from '@/partials/contentScript/injectCSIfNotAlready';
 import { getPageUrl } from '@/partials/functions';
 import { markSavePromptActionDisplayed } from './savePromptActionDisplay';
+import waitForTabDocumentParsed from './waitForTabDocumentParsed';
 
 // FUTURE - Try to check initial inputs list? Probably request to content_script?
-/**
-* How often the tab is checked for the end of loading before the prompt is shown.
-* @type {number}
-*/
-const TAB_STATUS_POLL_MS = 25;
-
 /**
 * Function to remove the input data a login request used. Values captured after the request started belong to the next
 * page (e.g. a login form rendered again with the username pre-filled) and stay, so the next submit can still be
@@ -65,22 +60,12 @@ const removePreviousAndCurrentTabInputData = async (tabId, tabsInputData, reques
 * @return {Promise<void>} A promise that resolves when the save prompt action is complete.
 */
 const savePromptAction = async (details, serviceTypeData, tabsInputData, values, savePromptActions) => {
-  let tabData;
-  
-  try {
-    tabData = await browser.tabs.get(details?.tabId);
-  } catch {
-    return;
-  }
-  
-  while (tabData?.status !== 'complete') {
-    await new Promise(resolve => setTimeout(resolve, TAB_STATUS_POLL_MS));
+  // The prompt is shown as soon as the document of the tab is parsed, not when the tab completes: a slow resource of
+  // the page would hold it back.
+  const tabData = await waitForTabDocumentParsed(details?.tabId);
 
-    try {
-      tabData = await browser.tabs.get(details?.tabId);
-    } catch {
-      break;
-    }
+  if (!tabData) {
+    return;
   }
 
   await injectCSIfNotAlready(details?.tabId, REQUEST_TARGETS.CONTENT);

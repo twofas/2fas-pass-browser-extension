@@ -9,6 +9,7 @@ import isTabIsPopupWindow from './isTabIsPopupWindow';
 import updateNoAccountItem, { hideNoAccountItem } from '../contextMenu/updateNoAccountItem';
 import getItems from '@/partials/sessionStorage/getItems';
 import getConfiguredBoolean from '@/partials/sessionStorage/configured/getConfiguredBoolean';
+import countMatchedItems from '../utils/countMatchedItems';
 
 /** 
 * Function to handle tab creation in the browser.
@@ -49,14 +50,17 @@ const onTabCreated = async tab => {
       isTabIsPopupWindow(tab.id).catch(() => false)
     ]);
 
+    // The vault is matched against the page once; the badge and the context menu get the count.
+    const count = tab?.url ? countMatchedItems(items, tab.url) : null;
+
     if (tab?.url && tab?.id) {
-      await setBadgeText(configured, items, tab.url, tab.id).catch(e => CatchError(e));
+      await setBadgeText(configured, items, tab.url, tab.id, count).catch(e => CatchError(e));
     }
 
     if (!isPopupWindow) {
       await Promise.all([
         sendDomainToPopupWindow(tab.id),
-        updateNoAccountItem(tab.id, items)
+        updateNoAccountItem(tab.id, items, { url: tab?.url, count })
       ]).catch(e => CatchError(e));
     }
 

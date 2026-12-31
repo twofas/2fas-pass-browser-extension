@@ -24,6 +24,7 @@ import flushPendingInputs, { BEACON_URL } from './prompt/flushPendingInputs';
 import sendPromptInputs from './prompt/sendPromptInputs';
 import createLocalKeyFreshnessCheck from './prompt/createLocalKeyFreshnessCheck';
 import withoutMaskedPasswordBoxes from './prompt/withoutMaskedPasswordBoxes';
+import claimPromptInstance from './prompt/promptInstance';
 
 /**
 * Idle time after which the first interaction fetches the local key again (the key rotates on every lock).
@@ -37,6 +38,10 @@ export default defineContentScript({
   matchAboutBlank: true,
   registration: 'runtime',
   async main (ctx) {
+    if (!claimPromptInstance(ctx)) {
+      return;
+    }
+
     const localKey = { data: null, keyId: null };
     const timers = {};
     const ignore = { value: false };

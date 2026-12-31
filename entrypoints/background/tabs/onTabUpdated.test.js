@@ -32,7 +32,11 @@ vi.mock('@/partials/contentScript/injectCSIfNotAlready', () => ({ default: vi.fn
 vi.mock('@/partials/sessionStorage/getItems', () => ({ default: vi.fn(async () => []) }));
 vi.mock('@/partials/sessionStorage/configured/getConfiguredBoolean', () => ({ default: vi.fn(async () => true) }));
 
-import onTabUpdated from './onTabUpdated.js';
+import onTabUpdated, { onTabDomContentLoaded } from './onTabUpdated.js';
+import { setBadgeText, sendDomainToPopupWindow } from '../utils';
+import updateNoAccountItem from '../contextMenu/updateNoAccountItem';
+import checkPromptCS from '@/partials/contentScript/checkPromptCS';
+import getItems from '@/partials/sessionStorage/getItems';
 import { sendSavePromptToTab } from '../utils';
 
 describe('onTabUpdated — save-prompt context carries per-field encryption flags (finding #41)', () => {
@@ -146,6 +150,28 @@ describe('onTabUpdated — a save prompt does not follow the user across the sit
     expect(actions).toHaveLength(0);
   });
 
+  // reddit.com: the password is answered with 202, the prompt appears on the one-time code screen and the site opens
+  // the home page only after the code was typed, long after the grace period.
+  it('shows the prompt on the page opened after the second step of a login, then lets it go', async () => {
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    const actions = [{ ...action(), displayedAt: 1_000_000, awaitsNextStep: true }];
+    const tabUpdateData = { [tabId]: { url: 'https://example.com/login', savePromptVisible: true } };
+
+    sendSavePromptToTab.mockResolvedValue(true);
+
+    now.mockReturnValue(1_025_000);
+    await navigate('https://example.com/?logging_in=true', actions, tabUpdateData);
+
+    expect(sendSavePromptToTab).toHaveBeenCalledTimes(1);
+    expect(actions).toHaveLength(1);
+
+    now.mockReturnValue(1_045_000);
+    await navigate('https://example.com/products', actions, tabUpdateData);
+
+    expect(sendSavePromptToTab).toHaveBeenCalledTimes(1);
+    expect(actions).toHaveLength(0);
+  });
+
   it('keeps the action when only a frame of the page loads (no url change)', async () => {
     vi.spyOn(Date, 'now').mockReturnValue(1_100_000);
     const actions = [{ ...action(), displayedAt: 1_000_000 }];
@@ -221,5 +247,117 @@ describe('onTabUpdated — save prompt turned off by a fetch & autofill', () => 
     await onTabUpdated(78, { status: 'loading', url: 'https://other.com/' }, [], {});
 
     expect(await storage.getItem(KEY)).toBeNull();
+  });
+});
+
+// Everything a page needs from the background waited for the tab to complete, i.e. for its last resource. On a page a
+// slow resource keeps loading, the badge, the context menu and the popup window showed the previous page meanwhile,
+// prompt.js was missing and a save prompt taken along from the login page was not shown.
+describe('onTabDomContentLoaded — the page is served as soon as its DOM is parsed', () => {
+  const tabId = 91;
+  const url = 'https://example.com/account';
+  const PAGE = { tabId, frameId: 0, parentFrameId: -1, url };
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    sendSavePromptToTab.mockResolvedValue(true);
+    vi.spyOn(browser.tabs, 'get').mockResolvedValue({ id: tabId, active: true, url, status: 'loading' });
+    await storage.setItem('local:savePrompt', 'default');
+    await storage.removeItem(`session:savePromptContext-${tabId}`);
+  });
+
+  afterEach(async () => {
+    await storage.removeItem(`session:savePromptContext-${tabId}`);
+    await storage.removeItem('local:savePrompt');
+    vi.restoreAllMocks();
+  });
+
+  it('refreshes the badge, the context menu and the popup window and injects prompt.js while the tab is loading', async () => {
+    await onTabDomContentLoaded(PAGE, [], {});
+
+    expect(setBadgeText).toHaveBeenCalledWith(true, [], url, tabId, 0);
+    expect(updateNoAccountItem).toHaveBeenCalledWith(tabId, [], { url, count: 0 });
+    expect(sendDomainToPopupWindow).toHaveBeenCalledWith(tabId);
+    expect(checkPromptCS).toHaveBeenCalledWith(tabId);
+  });
+
+  it('shows the save prompt taken along from the login page, and not again when the tab completes', async () => {
+    const actions = [{ tabId, url: 'https://example.com', tabUrl: 'https://example.com/login', username: 'u', password: 'p', serviceTypeData: { type: 'newService' } }];
+    const tabUpdateData = {};
+
+    await onTabDomContentLoaded(PAGE, actions, tabUpdateData);
+
+    expect(sendSavePromptToTab).toHaveBeenCalledTimes(1);
+
+    await onTabUpdated(tabId, { status: 'complete' }, actions, tabUpdateData);
+
+    expect(sendSavePromptToTab).toHaveBeenCalledTimes(1);
+  });
+
+  // Reading the vault and matching it against the page is the heavy part of serving it. The page served when its DOM
+  // was parsed is the one that completes, so that part is not repeated.
+  it('does not read and match the vault again when the same page completes', async () => {
+    const tabUpdateData = {};
+
+    await onTabDomContentLoaded(PAGE, [], tabUpdateData);
+    await onTabUpdated(tabId, { status: 'complete' }, [], tabUpdateData);
+
+    expect(getItems).toHaveBeenCalledTimes(1);
+    expect(setBadgeText).toHaveBeenCalledTimes(1);
+    expect(updateNoAccountItem).toHaveBeenCalledTimes(1);
+    expect(sendDomainToPopupWindow).toHaveBeenCalledTimes(1);
+    expect(checkPromptCS).toHaveBeenCalledTimes(2);
+  });
+
+  it('serves the page in full when the tab completes again later (an iframe navigated)', async () => {
+    const tabUpdateData = {};
+
+    await onTabDomContentLoaded(PAGE, [], tabUpdateData);
+    await onTabUpdated(tabId, { status: 'complete' }, [], tabUpdateData);
+    await onTabUpdated(tabId, { status: 'complete' }, [], tabUpdateData);
+
+    expect(setBadgeText).toHaveBeenCalledTimes(2);
+    expect(updateNoAccountItem).toHaveBeenCalledTimes(2);
+  });
+
+  it('serves the page in full when the tab completes on another address than the one served', async () => {
+    const tabUpdateData = {};
+
+    await onTabDomContentLoaded(PAGE, [], tabUpdateData);
+    browser.tabs.get.mockResolvedValue({ id: tabId, active: true, url: 'https://example.com/account#/settings', status: 'complete' });
+    await onTabUpdated(tabId, { status: 'complete' }, [], tabUpdateData);
+
+    expect(setBadgeText).toHaveBeenCalledTimes(2);
+    expect(setBadgeText).toHaveBeenLastCalledWith(true, [], 'https://example.com/account#/settings', tabId, 0);
+  });
+
+  it('serves the page in full when it completes without having been served before (no DOM event, tab was in the background)', async () => {
+    const tabUpdateData = {};
+
+    browser.tabs.get.mockResolvedValue({ id: tabId, active: false, url, status: 'loading' });
+    await onTabDomContentLoaded(PAGE, [], tabUpdateData);
+    browser.tabs.get.mockResolvedValue({ id: tabId, active: true, url, status: 'complete' });
+    await onTabUpdated(tabId, { status: 'complete' }, [], tabUpdateData);
+
+    expect(setBadgeText).toHaveBeenCalledTimes(1);
+    expect(updateNoAccountItem).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores iframes and pages the browser prerenders in the background', async () => {
+    await onTabDomContentLoaded({ ...PAGE, frameId: 7, parentFrameId: 0 }, [], {});
+    await onTabDomContentLoaded({ ...PAGE, documentLifecycle: 'prerender' }, [], {});
+    await onTabDomContentLoaded(undefined, [], {});
+
+    expect(browser.tabs.get).not.toHaveBeenCalled();
+    expect(setBadgeText).not.toHaveBeenCalled();
+  });
+
+  it('leaves a background tab alone', async () => {
+    browser.tabs.get.mockResolvedValue({ id: tabId, active: false, url, status: 'loading' });
+
+    await onTabDomContentLoaded(PAGE, [], {});
+
+    expect(setBadgeText).not.toHaveBeenCalled();
+    expect(checkPromptCS).not.toHaveBeenCalled();
   });
 });

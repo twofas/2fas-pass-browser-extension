@@ -51,12 +51,14 @@ describe('onTabActivated — prompt.js for tabs loaded in the background', () =>
     expect(checkPromptCS).toHaveBeenCalledWith(42);
   });
 
-  it('leaves a still-loading tab to onTabUpdated (it is active at status complete)', async () => {
+  // A tab opened in the background whose DOM was parsed before it was activated got prompt.js only when it completed:
+  // a login made while a slow resource kept it loading was not captured.
+  it('injects it into an activated tab that is still loading', async () => {
     mockTab({ status: 'loading' });
 
     await onTabActivated({ tabId: 42 });
 
-    expect(checkPromptCS).not.toHaveBeenCalled();
+    expect(checkPromptCS).toHaveBeenCalledWith(42);
   });
 
   it('does not inject into browser internal pages', async () => {
@@ -124,7 +126,7 @@ describe('onTabActivated — the "no accounts" context menu item', () => {
 
     await onTabActivated({ tabId: 42 });
 
-    expect(updateNoAccountItem).toHaveBeenCalledWith(42, []);
+    expect(updateNoAccountItem).toHaveBeenCalledWith(42, [], { url: 'https://example.com/login', count: 0 });
     expect(hideNoAccountItem).not.toHaveBeenCalled();
   });
 });
